@@ -6,6 +6,8 @@ dist/
 docs/.vitepress/dist/
 docs/.vitepress/cache/
 .cache/
+__pycache__/
+*.py[cod]
 
 # Environment variables
 .env
