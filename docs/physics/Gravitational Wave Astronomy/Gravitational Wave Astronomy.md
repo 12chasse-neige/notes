@@ -243,3 +243,140 @@ $$
 
 
 
+## 双星系统的辐射
+
+### 辐射功率
+
+\[
+\dv{E}{t} = \dv{}{t} \left(- \frac{\mu M}{2a}\right) = P_{\rm GW}
+\]
+
+把辐射角分布积分，得到
+\[
+\dv{E}{t} = - \frac{32}{5} \frac{\mu^{2} M^{3}}{a^{5}} = - \frac{32}{5} (M \Omega)^{10/3} \frac{\mu^{2}}{M^{2}}
+\]
+所以能量和角动量的变化率就是
+$$
+\frac{dE}{dt}=\frac{d}{dt}(-\frac{\mu M}{2a})=\frac{d}{dt}\left[-\frac{1}{2}\mu(M\Omega)^{3}/2\right]\\
+\frac{dL}{dt}=\frac{d}{dt}(H a^{2}\Omega)=\frac{d}{dt}\left[\mu(M\Omega)^{2}/2\right]
+$$
+积分可以得到 inspiral 过程中角速度的变化
+\[
+\Omega = \left(\frac{5}{256}\frac{1}{\mu M^{2/3}} \frac{1}{t_{0} - t}\right)^{3/8}
+\]
+
+### PN 展开
+
+在轨道半径减小的时候，后期速度接近光速，需要引入 PN 修正来表示相对论带来的影响
+\[
+E = E_{0} + E_{1} v^{2} + E_{2} v^{4} + \cdots
+\]
+
+\[
+P = P_{0} + P_{1} v^{2} + P_{2} v^{4} + \cdots
+\]
+
+对于 1PN，修正因子为
+$$
+E_{0}+v^{2}E_{1}=-\frac{1}{2}\mu v^{2}-\frac{1}{8}\mu v^{4}(5-3\eta)
+$$
+其中 $\eta = \frac{\mu}{M}$，辐射功率即为
+$$
+P_{0}+v^{2}P_{1}=\frac{32}{5}\eta^{2}v^{10}\left[1-v^{2}\left(\frac{2927}{336}+\frac{5}{4}\eta\right)\right]
+$$
+辐射反作用是 2.5 PN 效应
+
+>  如何判断一项属于多少 PN：看周期的比值和典型速度的多少次方成正比
+
+### Inspiral 部分的引力波波型
+
+<img src="./Gravitational%20Wave%20Astronomy.assets/image-20261117200310275.png" alt="image-20261117200310275" style="zoom:50%;" />
+
+如何重构引力波的波型？一般在频域上展开
+\[
+\tilde{h} (f) = \int \dd{t} h(t) e^{i 2 \pi f t} = A (f) e^{i \psi(f)}
+\]
+考虑
+$$
+h_{+}(t)=A(t)_{\text{rec}} \cos\Phi(t)_{\text{ret}},\,t_{\text{rec}}=t-r
+$$
+
+\[
+A(t)=\frac{1}{r}\left(M_{c}\right)^{\frac{5}{4}}\left(\frac{5}{t_{0}-t}\right)^{\frac{1}{4}}\left(\frac{1+\cos^{2} \theta}{2}\right)
+\]
+
+\[
+\Phi(t)=2\int_{t_{i}}^{t}dt^{\prime}w(t^{\prime})
+\]
+
+对其作 FT，得到
+\[
+\tilde{h}(f) = \int \dd{t} \, A(t)_{\mathrm{ret}} \cos (\Phi(t)) \, e^{i2\pi f t} = \frac{1}{2} e^{i2\pi f r} \int \dd{t}_{ret} \, A(t_{ret}) \, (e^{i\Phi(t_{ret})} + e^{-i\Phi(t_{ret})}) \, e^{i2\pi f t_{ret}}
+\]
+采用 stationaty phase 近似，即忽略掉相位上震荡导致相互抵消的部分，上述表达式可以近似为
+\[
+\tilde{h}(f) \approx \frac{1}{2} e^{i2\pi fr} \int dt' A(t') e^{i [2\pi f t' - \Phi(t')]}
+\]
+上式的主要贡献来自 $2 \pi f = \dot{\Phi}$ 的时候，我们假设这个时间是 $t = t_{1}$ ，那么波型在频域上的分量可以如下展开
+\[
+\Phi(t)=\Phi(t_{1})+2\pi f(t-t_{1})+\frac{\ddot{\Phi}(t_{1})}{2}(t-t_{1})^{2}+\cdots
+\]
+定义 $x = \sqrt{\frac{\ddot{\Phi}(t_{1})}{2}(t-t_{1})^{2}}$，那么之前的积分就是
+\[
+\tilde{h} (f) = \frac{1}{2} e^{i2\pi f r} A(t_{1}) e^{i k\pi f t_{1} - \Phi(t_{1})} \sqrt{\frac{2}{\ddot{\Phi}(t_{1})}} \int_{-\infty}^{\infty} dx e^{-ix^{2}}\\ 
+= \frac{1}{2} e^{i\psi_{+}} A(t_{1}) \left( \frac{2\pi}{\Phi(t_{1})} \right)^{1/2}
+\]
+其中 $\psi_{+}=2\pi f(t_{1}+r/c)-\Phi(t_{1})-\pi/4$，利用 inspiral 的角速度关系反解上述时间，得到
+\[
+t_{0}-t_{1}=\frac{5}{256}M_{c}^{-5/3}(\pi f)^{-8/3}
+\]
+另一方面，带入得到 $h_{+}$的振幅  $A_{+}(f)$ 等于
+
+\[
+A_{+} (f) = \frac{1}{2} A(t_{1}) \left[ \frac{2\pi}{\Phi(t_{1})} \right]^{\frac{1}{2}} = \left( \frac{5}{24} \right)^{\frac{1}{2}} \frac{1}{\pi^{2/3}} \frac{M_{c}^{5/6}}{r} f^{-7/6} \left( \frac{1 + \cos^{3}\theta}{2} \right)
+\]
+
+### Ringdown 部分的引力波波型
+
+从扭曲的黑洞到旋转黑洞，在 Kerr 度规的基础上作微扰
+\[
+g_{\mu \nu} = g_{\rm kerr} + \epsilon h_{\mu \nu}
+\]
+场方程给出
+\[
+G_{\mu \nu} (g) = G_{\mu \nu} (g_{\rm kerr}) + \epsilon G^{(1)} (h_{\mu \nu}) + \epsilon^{2} G^{(2)} + \cdots = 0
+\]
+仅考虑线性项，为了简化，假设背景是史瓦西的，并且仅仅研究标量场的传播
+\[
+\Phi_{1 \alpha} {}^{\alpha} = 0 \Rightarrow \frac{1}{f} \pdv[2]{\Phi}{t} +  \frac{1}{r^{2}\sin^{2} \theta} \pdv[2]{\Phi}{\varphi} + \frac{1}{r^{2}} \left(r^{2} f \pdv{\Phi}{r}\right) + \frac{1}{r^{2} \sin \theta} \pdv{}{\theta} \left(\sin \theta \pdv{\Phi}{\theta}\right) = 0
+\]
+其中 $f = 1 - \frac{2m}{r}$，所以分离变量之后得到解的形式为
+$$
+\Phi(t,r, \theta, \varphi)=e^{-i\omega t}e^{i m\varphi}R(r)T(\theta)
+$$
+分离变量后的方程是
+$$
+\frac{1}{\sin \theta}\frac{d}{d r}\left(\sin \theta\frac{d Y}{d\theta}\right)+\left(A-\frac{m^{2}}{\sin^{2}\theta}\right)Y=0 \\ 
+f\frac{d}{d r}\left(f\frac{d u}{d r}\right)+\left[\omega^{2}-f\left(\frac{A}{r^{2}}+\frac{2M}{r^{3}}\right)\right]u=0
+$$
+其中 $u = Rr$，显然 $\theta$ 方向的本征函数是球谐函数，对于径向来说，在 Eddinton 坐标下，径向方程可以改写为
+\[
+\dv[2]{u}{r_{*}} + \left\{\omega^{2} - f \left[\frac{l(l+1)}{r^{2}} + \frac{2M}{r^{3}}\right]\right\}u = 0
+\]
+在 $r_{*} \to -\infty$ 以及 $r_{*} \to \infty$ 处，上述方程的近似形式给出边界条件为
+$$
+u\rightarrow e^{i\omega r_{*}},\quad r\rightarrow\infty
+$$
+
+$$
+u\rightarrow e^{- i w r_{*}}, \quad r\rightarrow2m
+$$
+
+满足这些边界条件的 $\omega$ 是分立的，可以解得这些本征频率为
+\[
+\omega_{nlm} = \omega_{R} - i \omega_{I}
+\]
+现在能测到的大多是衰减最慢的 220 模
+\[
+h_{QNN}=A_{220}e^{-i\omega_{220}t}
+\]
