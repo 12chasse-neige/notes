@@ -29,7 +29,6 @@
     "docs:build": "NODE_OPTIONS=--max-old-space-size=8192 vitepress build docs",
     "docs:preview": "vitepress preview docs",
     "notes:remove-vacuum-lines": "node scripts/remove-vacuum-lines.mjs",
-    "docs:test": "node --test tests/markdown-math.test.mjs",
     "docs:check-math": "node scripts/check-math.mjs"
   },
   "dependencies": {

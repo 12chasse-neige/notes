@@ -2,17 +2,8 @@
 layout: home
 title: Chasse_neige
 homeHero:
-  eyebrow: 'A personal notebook · Op. I'
-  name: "Chasse_neige's"
-  title: 'Personal Page'
-  quote: 'Chasse-neige in B♭ minor'
-  quoteLabel: 'Now playing · Franz Liszt'
+  lead: 'A living notebook of physics, mathematics, and code, with lecture notes, derivations, and working problems.'
   quoteLink: 'https://classical.music.apple.com/us/recording/franz-liszt-1811-pp48-1440779332'
-  lead: 'A living notebook of mathematics, physics, and code — every derivation, lecture, and project, one click away.'
-  primaryText: 'Browse notes'
-  primaryLink: '/physics/'
-  secondaryText: 'View on GitHub'
-  secondaryLink: 'https://github.com/12chasse-neige/notes'
 ---
 
 <script setup>
@@ -22,6 +13,16 @@ import { data as coding } from './coding/posts.data.ts'
 import HomeCollections from './.vitepress/theme/components/HomeCollections.vue'
 import RecentProjects from './.vitepress/theme/components/RecentProjects.vue'
 import recentData from './.vitepress/data/recent_projects.json'
+
+const liveNotes = [...physics, ...maths, ...coding].flatMap(subject => subject.notes)
+const recentProjects = recentData.flatMap(project => {
+  const file = project.link.split('/').pop() + '.html'
+  const section = project.link.split('/')[1]
+  const exact = liveNotes.find(note => note.url === project.link + '.html')
+  const sameTitle = liveNotes.filter(note => note.url.startsWith('/' + section + '/') && note.url.endsWith('/' + file))
+  const note = exact ?? (sameTitle.length === 1 ? sameTitle[0] : undefined)
+  return note ? [{ ...project, link: note.url }] : []
+})
 
 const collections = [
   {
@@ -44,4 +45,4 @@ const collections = [
 
 <HomeCollections :collections="collections" />
 
-<RecentProjects :projects="recentData" />
+<RecentProjects :projects="recentProjects" />

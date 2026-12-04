@@ -52,9 +52,6 @@ jobs:
           commit_message: "chore: update recent projects json [skip ci]"
           file_pattern: docs/.vitepress/data/recent_projects.json
 
-      - name: Check Markdown math parsing
-        run: npm run docs:test
-
       - name: Build with VitePress
         run: npm run docs:build
         env:

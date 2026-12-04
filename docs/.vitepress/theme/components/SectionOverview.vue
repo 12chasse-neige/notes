@@ -1,327 +1,221 @@
 <script setup lang="ts">
-import { computed } from 'vue'
-import { withBase } from 'vitepress'
+import { computed, nextTick, ref, watch } from 'vue'
+import { useData, withBase } from 'vitepress'
+import type { NoteKind, NoteLink, SubjectOverview } from '../../data/section-overview'
 
-interface NoteLink {
-  title: string
-  url: string
+const props = defineProps<{ subjects: SubjectOverview[] }>()
+const { frontmatter } = useData()
+
+const kinds = {
+  all: 'All',
+  lecture: 'Lectures & Topics',
+  exercise: 'Exercises',
+  project: 'Projects & Reviews'
+}
+const kindLabels: Record<NoteKind, string> = { lecture: 'Lecture', exercise: 'Exercise', project: 'Project' }
+const query = ref('')
+const kind = ref<keyof typeof kinds>('all')
+const display = ref<'ledger' | 'grid'>('ledger')
+const openSubjects = ref(new Set<string>())
+const selectedUrl = ref('')
+const previewCard = ref<HTMLElement | null>(null)
+
+const allNotes = computed(() => props.subjects.flatMap(subject => subject.notes))
+const counts = computed(() => ({
+  all: allNotes.value.length,
+  lecture: allNotes.value.filter(note => note.kind === 'lecture').length,
+  exercise: allNotes.value.filter(note => note.kind === 'exercise').length,
+  project: allNotes.value.filter(note => note.kind === 'project').length
+}))
+
+const visibleSubjects = computed(() => {
+  const words = query.value.toLowerCase().trim().split(/\s+/).filter(Boolean)
+  return props.subjects.flatMap((subject, index) => {
+    const notes = subject.notes.filter(note => {
+      if (kind.value !== 'all' && kind.value !== note.kind) return false
+      const searchable = [subject.name, note.subgroup, note.title, ...note.headings].join(' ').toLowerCase()
+      return words.every(word => searchable.includes(word))
+    })
+    return notes.length ? [{ ...subject, index, notes }] : []
+  })
+})
+
+const preview = computed(() => {
+  for (const subject of visibleSubjects.value) {
+    const note = subject.notes.find(note => note.url === selectedUrl.value)
+    if (note) return { subject: subject.name, note }
+  }
+  const first = visibleSubjects.value[0]
+  return first ? { subject: first.name, note: first.notes[0] } : undefined
+})
+
+const allExpanded = computed(() => visibleSubjects.value.every(subject => openSubjects.value.has(subject.name)))
+
+watch(visibleSubjects, (subjects, previous) => {
+  if (!previous || query.value.trim() || kind.value !== 'all') {
+    openSubjects.value = new Set(
+      (previous ? subjects : subjects.slice(0, 1)).map(subject => subject.name)
+    )
+  }
+}, { immediate: true })
+
+function toggleSubject(name: string) {
+  if (openSubjects.value.has(name)) openSubjects.value.delete(name)
+  else openSubjects.value.add(name)
 }
 
-interface SubjectOverview {
-  name: string
-  url: string
-  hasIndex: boolean
-  count: number
-  notes: NoteLink[]
+function toggleAll() {
+  if (allExpanded.value) {
+    visibleSubjects.value.forEach(subject => openSubjects.value.delete(subject.name))
+  } else {
+    visibleSubjects.value.forEach(subject => openSubjects.value.add(subject.name))
+  }
 }
 
-const props = defineProps<{
-  subjects: SubjectOverview[]
-}>()
-
-const totalNotes = computed(() =>
-  props.subjects.reduce((total, subject) => total + subject.count, 0)
-)
-
-function previewNotes(subject: SubjectOverview) {
-  return subject.notes.slice(0, 4)
+function noteGroups(notes: NoteLink[]) {
+  const groups = new Map<string, NoteLink[]>()
+  for (const note of notes) {
+    const group = groups.get(note.subgroup) ?? []
+    group.push(note)
+    groups.set(note.subgroup, group)
+  }
+  return [...groups].sort(([left], [right]) => left.localeCompare(right))
 }
 
-const ROMAN = [
-  'I',
-  'II',
-  'III',
-  'IV',
-  'V',
-  'VI',
-  'VII',
-  'VIII',
-  'IX',
-  'X',
-  'XI',
-  'XII',
-  'XIII',
-  'XIV',
-  'XV'
-]
-
-function numeral(index: number) {
-  return ROMAN[index] ?? String(index + 1).padStart(2, '0')
+async function openPreview(url: string) {
+  selectedUrl.value = url
+  await nextTick()
+  previewCard.value?.focus({ preventScroll: true })
+  previewCard.value?.scrollIntoView({ block: 'nearest' })
+}
+function moveBetweenNotes(event: KeyboardEvent) {
+  const current = event.target
+  if (!(current instanceof HTMLElement) || !current.matches('.toc-note-row__link')) return
+  const workspace = event.currentTarget as HTMLElement
+  const links = [...workspace.querySelectorAll<HTMLElement>('.toc-note-row__link')]
+    .filter(link => link.getClientRects().length > 0)
+  const index = links.indexOf(current)
+  const next = links[index + (event.key === 'ArrowDown' ? 1 : -1)]
+  if (next) {
+    event.preventDefault()
+    next.focus()
+  }
 }
 </script>
 
 <template>
-  <div class="section-overview">
-    <p class="overview-meta">
-      <span>{{ subjects.length }} {{ subjects.length === 1 ? 'subject' : 'subjects' }}</span>
-      <span class="meta-dot" aria-hidden="true">·</span>
-      <span>{{ totalNotes }} {{ totalNotes === 1 ? 'note' : 'notes' }}</span>
-    </p>
+  <main class="manuscript-catalogue" aria-labelledby="catalogue-title">
+    <header class="catalogue-hero">
+      <div class="catalogue-hero__meta">
+        <span>{{ frontmatter.volume }}</span>
+        <span>{{ subjects.length }} subjects · {{ counts.all }} notes</span>
+      </div>
+      <h1 id="catalogue-title" class="catalogue-hero__title ink-heavy">{{ frontmatter.title }}</h1>
+      <p class="catalogue-hero__lead">{{ frontmatter.description }}</p>
+    </header>
 
-    <div class="subject-grid">
-      <article
-        v-for="(subject, index) in subjects"
-        :key="subject.name"
-        class="subject-card"
-        :style="{ '--reveal-delay': `${Math.min(index, 8) * 55}ms` }"
-        data-glow
-        data-reveal
-      >
-        <div class="subject-head">
-          <span class="subject-index" aria-hidden="true">{{ numeral(index) }}</span>
-          <span
-            class="subject-count"
-            :aria-label="`${subject.count} ${subject.count === 1 ? 'note' : 'notes'}`"
-          >
-            {{ subject.count }}
-          </span>
-        </div>
+    <div class="catalogue-toolbar">
+      <div class="filter-pills" role="group" aria-label="Filter catalogue by note type">
+        <button
+          v-for="(label, key) in kinds"
+          :key="key"
+          type="button"
+          class="ink-pill"
+          :class="{ 'is-active': kind === key }"
+          :aria-pressed="kind === key"
+          @click="kind = key"
+        >{{ label }} <span>{{ counts[key] }}</span></button>
+      </div>
 
-        <a class="subject-title" :href="withBase(subject.url)">
-          {{ subject.name }}
-        </a>
-
-        <ul class="note-list">
-          <li v-for="note in previewNotes(subject)" :key="note.url">
-            <a :href="withBase(note.url)" :title="note.title">
-              <span class="note-marker" aria-hidden="true" />
-              <span class="note-title">{{ note.title }}</span>
-            </a>
-          </li>
-        </ul>
-
-        <a class="subject-more" :href="withBase(subject.url)">
-          {{ subject.hasIndex ? 'Open subject' : 'Start reading' }}
-          <span class="more-arrow" aria-hidden="true">→</span>
-        </a>
-
-      </article>
+      <div class="catalogue-controls">
+        <input v-model="query" class="ledger-search__input" type="search"
+          aria-label="Search this catalogue" placeholder="Find a note or section…" />
+        <button
+          v-if="display === 'ledger'"
+          class="tool-btn"
+          type="button"
+          :disabled="!visibleSubjects.length"
+          @click="toggleAll"
+        >{{ allExpanded ? 'Collapse all' : 'Expand all' }}</button>
+        <button
+          class="tool-btn"
+          type="button"
+          aria-label="Use grid view"
+          :aria-pressed="display === 'grid'"
+          @click="display = display === 'ledger' ? 'grid' : 'ledger'"
+        >{{ display === 'ledger' ? 'Grid view' : 'Ledger view' }}</button>
+      </div>
     </div>
-  </div>
+
+    <div v-if="visibleSubjects.length" class="catalogue-workspace" :class="{ 'is-grid-mode': display === 'grid' }"
+      @keydown.up="moveBetweenNotes" @keydown.down="moveBetweenNotes">
+      <div :class="display === 'grid' ? 'catalogue-grid-cards' : 'subject-ledger'">
+        <section
+          v-for="subject in visibleSubjects"
+          :key="subject.name"
+          :class="display === 'grid' ? 'grid-subject-box' : 'subject-block'"
+        >
+          <h2>
+            <button
+              v-if="display === 'ledger'"
+              type="button"
+              class="subject-header"
+              :aria-expanded="openSubjects.has(subject.name)"
+              :aria-controls="'subject-notes-' + subject.index"
+              @click="toggleSubject(subject.name)"
+            >
+              <span class="subject-header__title">{{ subject.name }}</span>
+              <span class="subject-header__right">
+                {{ subject.notes.length }} {{ subject.notes.length === 1 ? 'note' : 'notes' }}
+                <span class="subject-header__chevron" aria-hidden="true">▸</span>
+              </span>
+            </button>
+            <span v-else class="subject-header__title">{{ subject.name }}</span>
+          </h2>
+          <div v-show="display === 'grid' || openSubjects.has(subject.name)"
+            :id="'subject-notes-' + subject.index" class="subject-body">
+            <a v-if="subject.hasIndex" class="subject-index-link" :href="withBase(subject.url)">Subject index →</a>
+            <div v-for="[subgroup, notes] in noteGroups(subject.notes)" :key="subgroup">
+              <h3 v-if="subgroup" class="subgroup-label">{{ subgroup }}</h3>
+              <ul class="catalogue-notes">
+                <li v-for="note in notes" :key="note.url" class="toc-note-row"
+                  :class="{ 'is-selected': display === 'ledger' && preview?.note.url === note.url }">
+                  <a class="toc-note-row__link" :href="withBase(note.url)"
+                    @focus="selectedUrl = note.url" @pointerenter="selectedUrl = note.url">
+                    <span class="toc-note-row__title">{{ note.title }}</span>
+                    <span class="kind-badge" :class="'kind-badge--' + note.kind">{{ kindLabels[note.kind] }}</span>
+                  </a>
+                  <button v-if="display === 'ledger'" type="button" class="preview-trigger"
+                    :aria-label="'Preview ' + note.title" @click="openPreview(note.url)">Preview</button>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <aside
+        v-if="preview && display === 'ledger'"
+        ref="previewCard"
+        class="reading-slip"
+        aria-label="Reading slip"
+        tabindex="-1"
+      >
+        <div class="reading-slip__label">
+          <span aria-hidden="true">❧</span>
+          <span>Reading Slip</span>
+          <span class="kind-badge" :class="'kind-badge--' + preview.note.kind">{{ kindLabels[preview.note.kind] }}</span>
+        </div>
+        <div class="reading-slip__content">
+          <p class="reading-slip__crumb">{{ preview.subject }}<template v-if="preview.note.subgroup"> / {{ preview.note.subgroup }}</template></p>
+          <h2 class="reading-slip__title ink-medium">{{ preview.note.title }}</h2>
+          <div v-if="preview.note.previewHtml" class="reading-slip__preview" v-html="preview.note.previewHtml" />
+        </div>
+        <div class="reading-slip__foot">
+          <a class="tool-btn reading-slip__open" :href="withBase(preview.note.url)">Open this note →</a>
+        </div>
+      </aside>
+    </div>
+    <p v-else role="status" class="ledger-empty">No notes match these filters.</p>
+  </main>
 </template>
-
-<style scoped>
-.section-overview {
-  margin: 2.6rem 0 1rem;
-}
-
-.overview-meta {
-  display: flex;
-  align-items: center;
-  gap: 0.55rem;
-  margin: 0 0 1.5rem;
-  color: var(--ink-3);
-  font-family: var(--font-sans);
-  font-size: 9.5px;
-  font-weight: 650;
-  letter-spacing: 0.16em;
-  line-height: 1.5;
-  text-transform: uppercase;
-}
-
-.meta-dot {
-  color: var(--line-strong);
-}
-
-.subject-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.05rem;
-}
-
-.subject-card {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  min-height: 300px;
-  overflow: hidden;
-  padding: 1.25rem 1.3rem 1.15rem;
-  border: 0;
-  border-radius: var(--radius-sm);
-  background-color: var(--paper-0);
-  background-image: linear-gradient(
-    var(--shade-angle, 125deg),
-    var(--section-soft),
-    transparent 60%,
-    color-mix(in srgb, var(--section-accent) 4%, transparent)
-  );  box-shadow: var(--shadow-s);
-  transition:
-    transform 0.45s var(--ease-out),
-    box-shadow 0.45s var(--ease-out);
-}
-
-.subject-card:hover {
-  box-shadow: var(--shade-x, 0px) var(--shade-y, 18px) 36px -20px rgba(39, 32, 21, .35);
-  transform: translateY(-4px);
-}
-
-.subject-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.7rem;
-}
-
-.subject-index {
-  color: var(--section-accent);
-  font-family: var(--font-display);
-  font-size: 1.05rem;
-  font-weight: 500;
-  letter-spacing: 0.04em;
-  line-height: 1;
-}
-
-.subject-count {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 25px;
-  height: 25px;
-  padding: 0 0.4rem;
-  border: 0;
-  border-radius: 50%;
-  background: var(--section-soft);
-  color: var(--ink-2);
-  font-family: var(--font-display);
-  font-size: 0.82rem;
-  font-weight: 600;
-  line-height: 1;
-}
-
-.subject-title {
-  display: block;
-  margin-top: 1.15rem;
-  color: var(--ink-1);
-  font-family: var(--font-display);
-  font-size: 1.55rem;
-  font-weight: 600;
-  letter-spacing: -0.018em;
-  line-height: 1.18;
-  overflow-wrap: anywhere;
-  text-decoration: none;
-  transition: color 0.25s var(--ease-out);
-}
-
-.subject-title:hover {
-  color: var(--section-accent);
-}
-
-.note-list {
-  display: flex;
-  flex-direction: column;
-  gap: 0.18rem;
-  margin: 1.1rem 0 1.2rem;
-  padding: 0;
-  list-style: none;
-}
-
-.note-list > li {
-  margin: 0;
-  padding: 0;
-  line-height: inherit;
-}
-
-.note-list > li::before {
-  display: none;
-}
-
-.note-list a {
-  display: flex;
-  gap: 0.55rem;
-  align-items: baseline;
-  padding: 0.18rem 0;
-  color: var(--ink-2);
-  font-family: var(--font-serif);
-  font-size: 0.85rem;
-  line-height: 1.5;
-  text-decoration: none;
-  transition: color 0.2s var(--ease-out);
-}
-
-.note-list a:hover {
-  color: var(--section-accent);
-}
-
-.note-marker {
-  flex: none;
-  width: 3px;
-  height: 3px;
-  margin-top: 0.58em;
-  background: var(--section-accent);
-  opacity: 0.5;
-  transform: rotate(45deg);
-  transition:
-    background-color 0.2s var(--ease-out),
-    opacity 0.2s var(--ease-out);
-}
-
-.note-list a:hover .note-marker {
-  opacity: 1;
-}
-
-.note-title {
-  min-width: 0;
-  overflow-wrap: anywhere;
-}
-
-.subject-more {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  margin-top: auto;
-  padding-top: 0.85rem;
-  color: var(--section-accent);
-  font-family: var(--font-sans);
-  font-size: 9.5px;
-  font-weight: 700;
-  letter-spacing: 0.13em;
-  line-height: 1.5;
-  text-decoration: none;
-  text-transform: uppercase;
-}
-
-.more-arrow {
-  font-size: 11px;
-  transition: transform 0.25s var(--ease-out);
-}
-
-.subject-more:hover .more-arrow {
-  transform: translateX(3px);
-}
-
-
-.subject-card :is(a):focus-visible {
-  border-radius: 3px;
-  outline: 2px solid var(--section-accent);
-  outline-offset: 3px;
-}
-
-@media (max-width: 1100px) {
-  .subject-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 680px) {
-  .subject-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .subject-card {
-    min-height: 0;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .subject-card,
-  .subject-more,
-  .more-arrow {
-    transition: none;
-  }
-
-  .subject-card:hover {
-    transform: none;
-  }
-}
-</style>

@@ -1,8 +1,14 @@
 import { createContentLoader } from 'vitepress'
 
+export type NoteKind = 'lecture' | 'exercise' | 'project'
+
 export interface NoteLink {
   title: string
   url: string
+  kind: NoteKind
+  subgroup: string
+  previewHtml: string
+  headings: string[]
 }
 
 export interface SubjectOverview {
@@ -64,6 +70,40 @@ function pageTitle(url: string, src?: string) {
   return cleanTitle(decode(file.replace(/\.html$/, ''))) || 'Untitled'
 }
 
+function noteKind(title: string, url: string): NoteKind {
+  const label = title + ' ' + decode(url).replace(/[-_]/g, ' ')
+  if (/\b(?:homework|exercises?|assignments?|problems?|solutions?|problem sets?)\b/i.test(label)) {
+    return 'exercise'
+  }
+  if (/\b(?:projects?|research notes?|literatures?|reports?)\b/i.test(label)) {
+    return 'project'
+  }
+  return 'lecture'
+}
+
+function previewSource(src = '') {
+  return src
+    .replace(/^---\r?\n[\s\S]*?\r?\n---(?=\r?\n|$)/, '')
+    .replace(/<!--[^]*?-->/g, '')
+    .replace(/<(script|style)\b[^>]*>[^]*?<\/\1>/gi, '')
+    .replace(/^ {0,3}(`{3,}|~{3,})[^\n]*\n[^]*?^ {0,3}\1[ \t]*$/gm, '')
+    .replace(/\$\$[^]*?\$\$|\\\[[^]*?\\\]/g, '')
+    .trim()
+}
+
+function previewHeadings(body: string) {
+  return [...body.matchAll(/^ {0,3}#{2,6}[ \t]+(.+?)[ \t]*#*$/gm)]
+    .map(match => match[1].replace(/\s*\{#[^}]+\}\s*$/, '').trim())
+    .filter(Boolean)
+}
+
+function previewInline(markdown: string) {
+  return markdown
+    .replace(/<\/?[A-Za-z][\w-]*(?=[\s/>])[^>]*>/g, '')
+    .replace(/[\u200b\ufeff]/g, '')
+    .trim()
+}
+
 function stripSubjectPrefix(title: string, subject: string) {
   const escaped = subject.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
   const shortened = title
@@ -86,6 +126,20 @@ function isIndexPage(url: string) {
 export function createSectionOverviewLoader(section: string) {
   return createContentLoader(`${section}/**/*.md`, {
     includeSrc: true,
+    excerpt(file) {
+      const body = previewSource(file.content)
+      const paragraph = body.split(/\r?\n\s*\r?\n/)
+        .filter(block => !/^\s*(?:[#>|<]|(?:[-+*]|\d+\.)\s|!\[|:::)/.test(block))
+        .map(previewInline)
+        .find(block => /\p{L}/u.test(block)) ?? ''
+      const outline = previewHeadings(body).slice(0, 5)
+        .map(heading => `- ${previewInline(heading)}`)
+        .join('\n')
+
+      // VitePress renders this excerpt with the same Markdown and MathJax
+      // settings as the note. A complete paragraph keeps TeX delimiters intact.
+      file.excerpt = [paragraph, outline].filter(Boolean).join('\n\n')
+    },
     transform(raw) {
       const groups = new Map<
         string,
@@ -107,7 +161,14 @@ export function createSectionOverviewLoader(section: string) {
         } else if (segments.length >= 3) {
           const title = pageTitle(page.url, page.src)
           if (!group.notes.some((note) => note.url === page.url)) {
-            group.notes.push({ title, url: page.url })
+            group.notes.push({
+              title,
+              url: page.url,
+              kind: noteKind(title, page.url),
+              subgroup: segments.slice(2, -1).map(decode).join(' / '),
+              previewHtml: page.excerpt?.replace(/<img\b[^>]*>|<\/?a\b[^>]*>/gi, '') ?? '',
+              headings: previewHeadings(previewSource(page.src)).map(cleanTitle).filter(Boolean)
+            })
           }
         }
 

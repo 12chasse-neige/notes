@@ -1,5 +1,5 @@
-/* The Night Atlas — styles are split by concern. */
 @import './tokens.css';
 @import './base.css';
 @import './doc.css';
 @import './home.css';
+@import './catalogue.css';

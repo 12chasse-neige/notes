@@ -1,367 +1,162 @@
-/* ==========================================================================
-   The Night Atlas — reading room
-   ========================================================================== */
-
-/* Layout ------------------------------------------------------------------ */
-.VPDoc {
-  --reading-width: 100%;
-  --outline-width: clamp(256px, 21vw, 352px);
-  padding: 48px 32px 8px;
-  /* Equations and tables own their scrollers. Keep SVG overhangs inside the
-     reading canvas while fonts and formula measurements settle. */
+/* The reading desk uses VitePress's sidebar and live outline around the folio. */
+.Layout .VPDoc {
+  --outline-width: clamp(184px, 14vw, 270px);
+  padding: var(--reading-top-space) var(--folio-gutter) 3rem;
   overflow-x: clip;
 }
 
-.VPDoc .vp-doc {
-  animation: doc-enter 0.62s var(--ease-out) both;
+.Layout .VPDoc > .container {
+  max-width: var(--folio-width);
 }
 
-@keyframes doc-enter {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .VPDoc .vp-doc {
-    animation: none;
-  }
-}
-
-@media (min-width: 960px) {
-  .VPDoc {
-    padding: 56px 40px 24px;
-  }
-}
-
-.Layout .VPDoc.has-sidebar .content,
-.Layout .VPDoc .content {
+.Layout .VPDoc > .container > .content {
   flex: 1;
   min-width: 0;
-  max-width: 100%;
-}
-
-.Layout .VPDoc.has-aside .content-container,
-.Layout .VPDoc .content-container {
-  width: 100%;
-  max-width: 100%;
+  max-width: var(--reading-width);
   margin-inline: auto;
+  padding: 0;
 }
 
-/* VitePress mounts an aside even when there are no outline headings. Release
-   that column automatically, including after client-side route navigation. */
-.VPDoc:not(:has(.VPDocAsideOutline.has-outline)) .aside {
+.Layout .VPDoc > .container > .content > .content-container {
+  width: 100%;
+  max-width: var(--reading-width);
+}
+
+.Layout .VPDoc:not(:has(.VPDocAsideOutline.has-outline)) .aside {
   display: none;
 }
 
 .Layout .VPDoc .aside {
-  flex: 0 0 calc(var(--outline-width) + 28px);
-  width: calc(var(--outline-width) + 28px);
-  max-width: calc(var(--outline-width) + 28px);
-  padding-left: 28px;
+  flex: 0 0 calc(var(--outline-width) + 2rem);
+  width: calc(var(--outline-width) + 2rem);
+  max-width: calc(var(--outline-width) + 2rem);
+  padding-inline: 2rem 0;
 }
 
-.Layout .VPDoc .aside-container,
-.Layout .VPDoc .aside-curtain {
+.Layout .VPDoc .aside-container {
   width: var(--outline-width);
+  padding-top: calc(var(--vp-nav-height) + var(--reading-top-space));
 }
 
-/* Doc masthead ------------------------------------------------------------ */
 .doc-masthead {
   display: flex;
   align-items: center;
-  gap: 9px;
-  min-height: 22px;
-  margin: 0 0 1.15rem;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.55rem 1rem;
+  margin-bottom: 1.45rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid var(--rule-strong);
   color: var(--ink-3);
-  font-family: var(--font-sans);
-  font-size: 9.5px;
-  font-weight: 650;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  animation: doc-masthead-in 0.8s var(--ease-out) both;
+  font-family: var(--font-sc);
+  font-size: 0.88rem;
+  line-height: 1.45;
 }
 
-.doc-masthead__section {
+.doc-masthead__trail {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.45rem;
+}
+
+.doc-masthead__trail a {
   color: var(--ink-2);
 }
 
-.doc-masthead__sep {
-  color: var(--line-strong);
-  margin: 0 1px;
+.doc-masthead__trail a:hover {
+  color: var(--rubric);
 }
 
-.doc-masthead__subject {
-  max-width: 42ch;
-  overflow: hidden;
-  color: var(--ink-3);
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.doc-masthead__year {
-  flex: none;
-  color: var(--gold);
-  font-family: var(--font-mono);
-  font-size: 9px;
-  font-weight: 500;
-  letter-spacing: 0.12em;
-}
-
-@keyframes doc-masthead-in {
-  from {
-    opacity: 0;
-    transform: translateY(-6px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-/* Base typography --------------------------------------------------------- */
-.vp-doc {
-  color: var(--ink-1);
+.VPDoc .vp-doc {
+  color: var(--ink);
   font-family: var(--font-serif);
   font-size: 17.5px;
-  line-height: 1.9;
-  letter-spacing: 0.003em;
+  line-height: 1.88;
   line-break: strict;
   overflow-wrap: break-word;
-  text-wrap: pretty;
 }
 
-.vp-doc > div,
-.vp-doc.main {
-  font: inherit;
-}
-
-/* Heading ladder ----------------------------------------------------------
-   Body copy is a serif at reading size; for Chinese both the headings and the
-   prose fall back to Songti, so rank cannot ride on family alone. Each level
-   carries one device and grows weaker as it descends: h1 a gilded horizon,
-   h2 a full-width plate rule, h3 a hanging diamond, h4 plain bold display,
-   h5/h6 sans micro-labels. Accent rules and gems take the section colour. */
-.vp-doc :is(h1, h2, h3, h4, h5, h6) {
-  position: relative;
-  max-width: var(--reading-width);
-  color: var(--ink-1);
+.VPDoc .vp-doc :is(h1, h2, h3, h4, h5, h6) {
+  color: var(--ink);
   font-family: var(--font-display);
-  font-weight: 700;
-  line-height: 1.22;
-  letter-spacing: -0.01em;
-  text-wrap: balance;
-  scroll-margin-top: calc(var(--vp-nav-height) + 28px);
+  letter-spacing: normal;
 }
 
-/* h1 — the plate title, signed with a diamond and its gilded trail. */
-.vp-doc h1 {
-  margin: 0 0 1.2rem;
-  padding-bottom: 1.6rem;
-  font-size: clamp(2.8rem, 4.4vw, 4.05rem);
-  font-weight: 500;
-  line-height: 1.03;
-  letter-spacing: -0.028em;
-}
-
-.vp-doc h1::before {
-  position: absolute;
-  bottom: -3.5px;
-  left: -1.1rem;
-  width: 8px;
-  height: 8px;
-  background: var(--section-accent);
-  content: '';
-  transform: rotate(45deg);
-}
-
-.vp-doc h1::after {
-  position: absolute;
-  bottom: 0;
-  left: 1px;
-  width: 118px;
-  height: 1px;
-  background: linear-gradient(90deg, var(--section-accent), transparent);
-  content: '';
-}
-
-/* h2 — a ruled plate; the rule is the section break read from any distance. */
-.vp-doc h2 {
-  margin: 4rem 0 1.3rem;
-  border-top: 0;
-  padding-top: 1.5rem;
-  font-size: clamp(1.95rem, 2.55vw, 2.35rem);
-  line-height: 1.16;
-  letter-spacing: -0.008em;
-}
-
-.vp-doc h2::before {
-  position: absolute;
-  top: 0;
-  right: 0;
-  left: 1px;
-  height: 1px;
-  background: linear-gradient(
-    90deg,
-    var(--section-accent) 0,
-    var(--line-strong) 14%,
-    var(--line) 46%,
-    transparent 100%
-  );
-  content: '';
-}
-
-.vp-doc h2::after {
-  position: absolute;
-  top: -4px;
-  left: -1.125rem;
-  width: 9px;
-  height: 9px;
-  background: var(--section-accent);
-  content: '';
-  transform: rotate(45deg);
-}
-
-/* The home page reuses h2 for its section titles; article ornaments must not
-   follow them there (home.css styles .home-title in its own right). */
-.vp-doc .home-title::before,
-.vp-doc .home-title::after {
-  display: none;
-}
-
-/* h3 — a catalogue entry, marked by the diamond that doubles as its link. */
-.vp-doc h3 {
-  margin: 2.9rem 0 0.9rem;
-  font-size: 1.5rem;
-  line-height: 1.34;
-  letter-spacing: -0.004em;
-}
-
-/* h4 — bold display without ornament: weight carries the rank. */
-.vp-doc h4 {
-  margin: 2.1rem 0 0.62rem;
-  font-size: 1.3rem;
-  line-height: 1.44;
-  letter-spacing: 0;
-}
-
-/* h5/h6 — the micro-label tier, in sans and tracked caps. */
-.vp-doc h5,
-.vp-doc h6 {
-  margin: 1.75rem 0 0.5rem;
-  color: var(--ink-2);
-  font-family: var(--font-sans);
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  line-height: 1.5;
-  text-transform: uppercase;
-}
-
-.vp-doc h5::before {
-  position: absolute;
-  top: 0.78em;
-  left: -1.2rem;
-  width: 12px;
-  height: 1px;
-  background: var(--section-accent);
-  content: '';
-  opacity: 0.6;
-}
-
-.vp-doc h6 {
-  color: var(--ink-3);
-  font-size: 0.75rem;
-  letter-spacing: 0.18em;
-}
-
-/* The permalink survives in the margin at every level; on h3 it is drawn as
-   the level's diamond, so the marker is also the way back to the anchor. */
-.vp-doc :is(h1, h2, h3, h4, h5, h6) .header-anchor {
-  color: var(--section-accent);
-  font-family: var(--font-serif);
-  font-size: 0.72em;
+.VPDoc .vp-doc h1 {
+  margin-bottom: 1.45rem;
+  font-size: clamp(2.3rem, 4.1vw, 3.25rem);
   font-weight: 400;
-  opacity: 0;
-  text-decoration: none;
-  transition: opacity 0.2s var(--ease-out);
+  line-height: 1.08;
 }
 
-.vp-doc :is(h1, h2, h3, h4, h5, h6):hover .header-anchor,
-.vp-doc .header-anchor:focus-visible {
-  opacity: 0.75;
+.VPDoc .vp-doc h1,
+.VPDoc .vp-doc :is(h2, h3):not(:has(mjx-container)) {
+  filter: url(#quill-ink-medium);
 }
 
-.vp-doc h2 .header-anchor {
-  top: 1.5rem;
+.VPDoc .vp-doc h2 {
+  margin: 2.35rem 0 0.9rem;
+  padding: 0 0 0.42rem;
+  border: 0;
+  border-bottom: 1px solid var(--rule-strong);
+  font-size: 1.78rem;
+  font-weight: 600;
+  line-height: 1.25;
 }
 
-.vp-doc h4 .header-anchor {
-  top: 0.1rem;
+.VPDoc .vp-doc h3 {
+  margin: 1.9rem 0 0.68rem;
+  font-size: 1.42rem;
+  line-height: 1.3;
 }
 
-.vp-doc h3 .header-anchor {
-  top: 0.2em;
-  width: 24px;
-  height: 24px;
-  margin-left: -1.6rem;
-  padding: 0;
-  background: none;
-  opacity: 1;
-  transition: none;
+.VPDoc .vp-doc :is(h4, h5, h6) {
+  margin: 1.5rem 0 0.52rem;
+  color: var(--rubric);
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+  line-height: 1.45;
 }
 
-.vp-doc h3 .header-anchor::before {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 6px;
-  height: 6px;
-  margin: -3px 0 0 -3px;
-  background: var(--section-accent);
-  content: '';
-  opacity: 0.55;
-  transform: rotate(45deg);
-  transition:
-    opacity 0.2s var(--ease-out),
-    transform 0.2s var(--ease-out);
+.VPDoc .vp-doc h5 {
+  font-style: italic;
 }
 
-.vp-doc h3:hover .header-anchor {
-  opacity: 1;
+.VPDoc .vp-doc h6 {
+  font-size: 1rem;
 }
 
-.vp-doc h3:hover .header-anchor::before,
-.vp-doc h3 .header-anchor:focus-visible::before {
-  opacity: 1;
-  transform: rotate(45deg) scale(1.15);
+.VPDoc .vp-doc h2 + p:not(:has(mjx-container, img, code, > a:only-child))::first-letter {
+  float: left;
+  padding: 0.16rem 0.48rem 0 0;
+  color: var(--rubric);
+  font-family: var(--font-display);
+  font-size: 2.85rem;
+  line-height: 0.98;
 }
 
-.vp-doc h3 .header-anchor:focus-visible {
-  border-radius: 2px;
-  outline: 2px solid var(--section-accent);
-  outline-offset: 1px;
-  opacity: 1;
+.VPDoc .vp-doc mjx-container[display='true']:not(.is-scrollable) {
+  filter: url(#quill-ink-body);
 }
 
-/* A plate title that opens straight into a section hands the ruling to that
-   section: the h2 rule becomes the title's horizon and the h1 flourish drops. */
-.vp-doc h1:has(+ h2) {
-  padding-bottom: 0;
-  margin-bottom: 0;
+@media (max-width: 767px) {
+  .VPDoc .vp-doc {
+    font-size: 16.5px;
+  }
+
+  .VPDoc .vp-doc h2 {
+    font-size: 1.52rem;
+  }
+
+  .VPDoc .vp-doc h3 {
+    font-size: 1.27rem;
+  }
 }
 
-.vp-doc h1:has(+ h2)::before,
-.vp-doc h1:has(+ h2)::after {
-  content: none;
-}
-
-.vp-doc h1 + h2 {
-  margin-top: 2.4rem;
-}
-
-/* Code inside a heading keeps its own weight instead of inheriting bold. */
-.vp-doc :is(h1, h2, h3, h4, h5, h6) code {
-  font-weight: 500;
+@media (forced-colors: active) {
+  .VPDoc .vp-doc :is(h1, h2, h3, mjx-container) {
+    filter: none !important;
+  }
 }
 
 /* Prose ------------------------------------------------------------------- */
@@ -396,7 +191,7 @@
   font-weight: inherit;
   text-decoration: underline;
   text-decoration-thickness: 1px;
-  text-decoration-color: rgba(42, 95, 90, 0.35);
+  text-decoration-color: color-mix(in srgb, var(--prussian) 50%, transparent);
   text-underline-offset: 3px;
   transition:
     color 0.2s var(--ease-out),
@@ -406,14 +201,6 @@
 .vp-doc a:hover {
   color: var(--gold);
   text-decoration-color: var(--gold);
-}
-
-.dark .vp-doc a {
-  text-decoration-color: rgba(138, 197, 185, 0.35);
-}
-
-.dark .vp-doc a:hover {
-  color: var(--gold-bright);
 }
 
 .vp-doc :not(pre) > code {
@@ -551,14 +338,15 @@
   background: linear-gradient(90deg, transparent, var(--line-strong), transparent);
 }
 
-.vp-doc img {
+.VPDoc .vp-doc img {
   display: block;
   margin-inline: auto;
   max-width: 100%;
   height: auto;
-  border: 0;
-  border-radius: var(--radius-xs);
-  background: var(--paper-0);
+  box-sizing: border-box;
+  padding: clamp(4px, 0.55vw, 10px);
+  border: 3px double var(--rule-strong);
+  background: var(--paper-slip);
   box-shadow: var(--shadow-s);
 }
 
@@ -632,95 +420,53 @@
   text-transform: uppercase;
 }
 
-/* Tables ------------------------------------------------------------------ */
+/* Booktabs-style tables retain an independent horizontal scroll area. */
 .table-scroll {
-  max-width: 100%;
-  margin: 1.8rem 0;
+  width: 100%;
+  margin: 1.65rem 0;
   overflow-x: auto;
-  border-radius: var(--radius-xs);
+  overscroll-behavior-x: contain;
   scrollbar-width: thin;
-  scrollbar-color: var(--line-strong) transparent;
-  -webkit-overflow-scrolling: touch;
-}
-
-.table-scroll::-webkit-scrollbar {
-  height: 6px;
+  scrollbar-color: var(--rule-strong) transparent;
 }
 
 .vp-doc table {
   display: table;
   width: 100%;
-  max-width: 100%;
-  margin: 1.8rem 0;
-  border: 0;
-  border-radius: var(--radius-xs);
-  border-collapse: separate;
-  border-spacing: 0;
-  background: rgba(255, 255, 255, 0.18);
-  font-family: var(--font-serif);
-  font-size: 0.92em;
+  margin: 1.65rem 0;
+  border-collapse: collapse;
+  border-top: 2px solid var(--ink);
+  border-bottom: 2px solid var(--ink);
+  font-size: 0.94rem;
   line-height: 1.65;
-  overflow: hidden;
-}
-
-.dark .vp-doc table {
-  background: rgba(255, 255, 255, 0.015);
 }
 
 .table-scroll > table {
   margin: 0;
-  min-width: 100%;
-  width: 100%;
-  max-width: none;
 }
 
-.vp-doc thead {
-  background: linear-gradient(180deg, var(--section-soft), transparent);
-}
-
-.vp-doc tr {
-  border-top: 0;
+.vp-doc tr,
+.vp-doc tr:nth-child(2n),
+.vp-doc :is(th, td) {
+  border: 0;
   background: transparent;
 }
 
-.vp-doc tr:nth-child(2n) {
-  background: rgba(93, 84, 66, 0.035);
-}
-
-.dark .vp-doc tr:nth-child(2n) {
-  background: rgba(236, 228, 211, 0.025);
-}
-
 .vp-doc th {
-  border: 0;
-  padding: 0.78rem 1rem;
-  color: var(--ink-2);
-  font-family: var(--font-sans);
-  font-size: 0.68em;
-  font-weight: 700;
-  letter-spacing: 0.1em;
+  padding: 0.65rem 0.85rem;
+  border-bottom: 1px solid var(--ink-2);
+  color: var(--ink);
   text-align: left;
-  text-transform: uppercase;
-  white-space: nowrap;
 }
 
 .vp-doc td {
-  border: 0;
-  padding: 0.72rem 1rem;
-  color: var(--ink-1);
-  font-size: 0.95em;
-  line-height: 1.7;
+  padding: 0.58rem 0.85rem;
+  color: var(--ink-2);
   vertical-align: top;
 }
 
-.vp-doc th:first-child,
-.vp-doc td:first-child {
-  padding-left: 1.15rem;
-}
-
-.vp-doc th:last-child,
-.vp-doc td:last-child {
-  padding-right: 1.15rem;
+.vp-doc tbody tr + tr td {
+  border-top: 1px dashed var(--rule);
 }
 
 /* Mathematics ------------------------------------------------------------- */
@@ -893,31 +639,7 @@
   border: 0;
   border-radius: var(--radius-xs);
   background: var(--vp-code-block-bg);
-  box-shadow: var(--shadow-s);
-}
-
-.vp-doc div[class*='language-']::before {
-  position: absolute;
-  top: 15px;
-  left: 15px;
-  z-index: 2;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #c37f6f;
-  box-shadow:
-    11px 0 0 #cda55d,
-    22px 0 0 #6f9f97;
-  content: '';
-  opacity: 0.72;
-  pointer-events: none;
-}
-
-.dark .vp-doc div[class*='language-']::before {
-  background: #c37f6f;
-  box-shadow:
-    11px 0 0 #cda55d,
-    22px 0 0 #6f9f97;
+  outline: 1px solid var(--rule);
 }
 
 .vp-doc div[class*='language-'] > span.lang {
@@ -978,8 +700,9 @@
 .vp-doc .custom-block {
   margin: 1.8rem 0;
   border: 0;
-  border-radius: var(--radius-xs);
-  background: var(--section-soft);
+  border-left: 2px solid var(--rubric);
+  border-radius: 0;
+  background: var(--rubric-soft);
   padding: 1rem 1.2rem 0.95rem;
   color: var(--ink-1);
   font-family: var(--font-serif);
@@ -988,33 +711,21 @@
 }
 
 .vp-doc .custom-block .custom-block-title {
-  margin-bottom: 0.45rem;
-  color: var(--section-accent);
-  font-family: var(--font-sans);
-  font-size: 0.68em;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  margin-bottom: 0.35rem;
+  color: var(--rubric);
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-style: italic;
+  font-weight: 400;
 }
 
 .vp-doc .custom-block.tip {
+  border-left-color: var(--prussian);
   background: var(--teal-soft);
 }
 
 .vp-doc .custom-block.tip .custom-block-title {
-  color: var(--teal);
-}
-
-.vp-doc .custom-block.warning {
-  background: rgba(198, 154, 84, 0.12);
-}
-
-.vp-doc .custom-block.danger {
-  background: var(--rose-soft);
-}
-
-.vp-doc .custom-block.danger .custom-block-title {
-  color: var(--rose);
+  color: var(--prussian);
 }
 
 .vp-doc .custom-block p {
@@ -1066,26 +777,21 @@
 }
 
 .VPDocFooter .prev-next {
-  border-top: 0;
+  border-top: 1px solid var(--rule-strong);
   padding-top: 20px;
   gap: 12px;
 }
 
 .VPDocFooter .pager-link {
-  border: 0;
+  border: 1px solid var(--rule);
   border-radius: var(--radius-xs);
-  background: var(--paper-0);
+  background: var(--paper-surface);
   padding: 14px 16px 16px;
-  transition:
-    background-color 0.25s var(--ease-out),
-    box-shadow 0.25s var(--ease-out),
-    transform 0.25s var(--ease-out);
 }
 
 .VPDocFooter .pager-link:hover {
-  background: var(--section-soft);
-  box-shadow: var(--shadow-s);
-  transform: translateY(-2px);
+  border-color: var(--rubric);
+  background: var(--rubric-soft);
 }
 
 .VPDocFooter .pager-link .desc {
@@ -1104,134 +810,4 @@
   font-weight: 600;
   line-height: 1.3;
   padding-top: 4px;
-}
-
-/* End mark ---------------------------------------------------------------- */
-.doc-end {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  max-width: var(--reading-width);
-  margin: 64px 0 8px;
-  color: var(--gold);
-}
-
-.doc-end__word {
-  color: var(--gold);
-  font-family: var(--font-display);
-  font-size: 1.1rem;
-  font-style: italic;
-  letter-spacing: 0.06em;
-  line-height: 1;
-}
-
-/* 404 --------------------------------------------------------------------- */
-.NotFound .title {
-  font-family: var(--font-display);
-  font-size: clamp(4rem, 12vw, 7rem);
-  font-weight: 500;
-  color: var(--section-accent);
-}
-
-.NotFound .text {
-  font-family: var(--font-serif);
-  font-size: 1.1rem;
-  color: var(--ink-2);
-}
-
-.NotFound .link {
-  border-radius: var(--radius-xs);
-  background: var(--ink-1);
-  color: var(--paper-1);
-  font-family: var(--font-sans);
-  font-size: 10px;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-}
-
-@media (max-width: 767px) {
-  .VPDoc {
-    padding: 34px 20px 8px;
-  }
-
-  .VPDoc .content-container {
-    max-width: 100%;
-  }
-
-  .vp-doc {
-    font-size: 16.5px;
-    line-height: 1.86;
-  }
-
-  /* The mobile gutter is 20px: the gems hang 8px in from the edge and the
-     h3 link box stops at the text edge instead of covering the first glyph. */
-  .vp-doc h1 {
-    padding-bottom: 1.35rem;
-    margin-bottom: 1rem;
-    font-size: clamp(2.35rem, 9vw, 3rem);
-  }
-
-  .vp-doc h1::before {
-    left: -0.75rem;
-  }
-
-  .vp-doc h1::after {
-    width: 82px;
-  }
-
-  .vp-doc h2 {
-    margin-top: 2.9rem;
-    padding-top: 1.25rem;
-    font-size: clamp(1.6rem, 6vw, 1.95rem);
-  }
-
-  .vp-doc h2::after {
-    left: -0.78rem;
-  }
-
-  .vp-doc h2 .header-anchor {
-    top: 1.25rem;
-  }
-
-  .vp-doc h3 {
-    font-size: 1.34rem;
-  }
-
-  .vp-doc h3 .header-anchor {
-    width: 16px;
-    margin-left: -1rem;
-  }
-
-  .vp-doc h4 {
-    font-size: 1.2rem;
-  }
-
-  .vp-doc mjx-container[display='true'] {
-    margin: 1.5em 0 !important;
-    padding: 0.25rem 0.15rem 0.3rem;
-  }
-
-  .vp-doc th,
-  .vp-doc td {
-    padding: 0.6rem 0.7rem;
-  }
-
-  .doc-masthead {
-    margin-bottom: 0.9rem;
-  }
-
-  .doc-end {
-    margin-top: 48px;
-  }
-
-  .doc-end__word {
-    font-size: 1rem;
-  }
-}
-
-@media (min-width: 1600px) {
-  .vp-doc > :is(h1, h2, h3, h4, h5, h6, p, ul, ol, blockquote, .custom-block, details),
-  .vp-doc > div > :is(h1, h2, h3, h4, h5, h6, p, ul, ol, blockquote, .custom-block, details) {
-    max-width: var(--reading-width);
-  }
 }

@@ -385,7 +385,7 @@ export default defineConfig({
   base: '/notes/', // IMPORTANT: Matches your repo name
   appearance: true,
   title: 'Chasse_neige',
-  description: 'A personal notebook of physics, mathematics, and code — notes in B♭ minor.',
+  description: 'A personal notebook of physics, mathematics, and code.',
   buildConcurrency: 8,
 
   vite: {
@@ -400,7 +400,7 @@ export default defineConfig({
       'link',
       {
         rel: 'preload',
-        href: '/notes/fonts/newsreader.woff2',
+        href: '/notes/fonts/im-fell-dw-pica.woff2',
         as: 'font',
         type: 'font/woff2',
         crossorigin: ''
@@ -410,20 +410,17 @@ export default defineConfig({
       'link',
       {
         rel: 'preload',
-        href: '/notes/fonts/cormorant-garamond.woff2',
+        href: '/notes/fonts/im-fell-english.woff2',
         as: 'font',
         type: 'font/woff2',
         crossorigin: ''
       }
-    ],
-    [
-      'script',
-      {},
-      "document.documentElement.classList.add('js')"
     ]
   ],
 
   transformPageData(pageData) {
+    if (pageData.frontmatter.layout === 'page') return
+
     if (pageData.relativePath !== 'index.md' && pageData.relativePath.endsWith('index.md')) {
       const parts = pageData.relativePath.split('/')
       if (parts.length >= 2) {
@@ -453,12 +450,11 @@ export default defineConfig({
   },
 
   themeConfig: {
-    logo: '/logo.png',
     nav: [
       { text: 'Home', link: '/' },
-      { text: 'Physics', link: '/physics/' },
-      { text: 'Maths', link: '/maths/' },
-      { text: 'Coding', link: '/coding/' },
+      { text: 'Physics', link: '/physics/', activeMatch: '^/physics/' },
+      { text: 'Mathematics', link: '/maths/', activeMatch: '^/maths/' },
+      { text: 'Coding', link: '/coding/', activeMatch: '^/coding/' },
     ],
     sidebar: mySidebar,
     outline: { level: [2, 6], label: 'On this page' },
@@ -479,7 +475,7 @@ export default defineConfig({
       }
     },
     footer: {
-      message: 'Notes in B♭ minor · Set in Cormorant Garamond & Newsreader',
+      message: 'Notes in B♭ minor · Set in IM Fell English &amp; IM Fell DW Pica',
       copyright: '© 2026 Chasse_neige · Built with VitePress'
     }
   },

@@ -1,8 +1,10 @@
 # Fonts
 
-This directory contains the Latin subsets used by the site. Both families are
+This directory contains the Latin subsets used by the site. All families are
 licensed under the SIL Open Font License 1.1.
 
+- **IM Fell Types (IM Fell English, IM Fell English SC, IM Fell DW Pica)** —
+  Copyright Igino Marini (https://iginomarini.com/fell/). See `OFL-IMFell.txt`.
 - **Cormorant Garamond** — Copyright 2015 the Cormorant Project Authors
   (https://github.com/CatharsisFonts/Cormorant). See `OFL-Cormorant.txt`.
 - **Newsreader** — Copyright 2020 The Newsreader Project Authors

@@ -1,16 +1,20 @@
 <script setup lang="ts">
 import DefaultTheme from 'vitepress/theme'
 import { inBrowser, onContentUpdated, useData, withBase } from 'vitepress'
-import { computed, nextTick, onMounted, onUnmounted, watchEffect } from 'vue'
+import { computed, nextTick, onMounted, onUnmounted, ref, watchEffect } from 'vue'
 import Comment from './components/Comment.vue'
 import DocMasthead from './components/DocMasthead.vue'
 import HomeHero from './components/HomeHero.vue'
+import QuillInk from './components/QuillInk.vue'
 
 const { Layout } = DefaultTheme
 const { frontmatter, page } = useData()
 
 const isHome = computed(() => frontmatter.value.layout === 'home')
-const isDoc = computed(() => /^\/(physics|maths|coding)\//.test(page.value.relativePath ? `/${page.value.relativePath}` : ''))
+const section = computed(() => page.value.relativePath.split('/')[0])
+const catalogueLabels: Record<string, string> = { physics: 'Physics', maths: 'Mathematics', coding: 'Coding' }
+const isReading = computed(() => Boolean(catalogueLabels[section.value]) && (!frontmatter.value.layout || frontmatter.value.layout === 'doc'))
+const focusMode = ref(false)
 
 /* --------------------------------------------------------------------------
    Mathematics: mark only the equations that actually overflow. This lets the
@@ -129,168 +133,63 @@ function wrapTables() {
   }
 }
 
-/* --------------------------------------------------------------------------
-   Reveal on scroll. The `js` class is added in the document head, so content
-   remains fully visible when scripts are unavailable.
-   -------------------------------------------------------------------------- */
-let revealObserver: IntersectionObserver | undefined
-let revealFallback = 0
-
-function revealImmediately() {
-  for (const element of document.querySelectorAll<HTMLElement>('[data-reveal]')) {
-    element.classList.add('is-revealed')
-  }
-}
-
-function setupReveal() {
-  if (!inBrowser) return
-  window.clearTimeout(revealFallback)
-  revealObserver?.disconnect()
-
-  const elements = Array.from(
-    document.querySelectorAll<HTMLElement>('[data-reveal]:not(.is-revealed)')
-  )
-  if (!elements.length) return
-
-  if (!('IntersectionObserver' in window)) {
-    revealImmediately()
-    return
-  }
-
-  revealObserver = new IntersectionObserver(
-    (entries) => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting) continue
-        entry.target.classList.add('is-revealed')
-        revealObserver?.unobserve(entry.target)
-      }
-    },
-    { threshold: 0.08, rootMargin: '0px 0px -5% 0px' }
-  )
-
-  for (const element of elements) revealObserver.observe(element)
-
-  // Be forgiving: if a browser or extension prevents the observer from firing,
-  // the page should never remain blank.
-  revealFallback = window.setTimeout(revealImmediately, 2600)
-}
-
-/* --------------------------------------------------------------------------
-   Directional light and cast shadows follow the pointer on cards.
-   -------------------------------------------------------------------------- */
-function onPointerMove(event: PointerEvent) {
-  const target = event.target
-  if (!(target instanceof Element)) return
-  const card = target.closest<HTMLElement>('[data-glow]')
-  if (!card) return
-  const rect = card.getBoundingClientRect()
-  const nx = (event.clientX - rect.left) / rect.width - 0.5
-  const ny = (event.clientY - rect.top) / rect.height - 0.5
-  card.style.setProperty('--shade-angle', `${125 + nx * 100 + ny * 40}deg`)
-  card.style.setProperty('--shade-x', `${-nx * 20}px`)
-  card.style.setProperty('--shade-y', `${14 - ny * 16}px`)
-}
-
-/* -------------------------------------------------------------------------- */
-function updateSection() {
-  if (!inBrowser) return
-  const relative = page.value.relativePath ?? ''
-  const section = relative.split('/')[0]
-  const known = ['physics', 'maths', 'coding']
-  document.documentElement.dataset.section = known.includes(section) ? section : 'home'
-}
-
 function closeSidebarMenu() {
-  if (!inBrowser) return
   window.dispatchEvent(new KeyboardEvent('keyup', { key: 'Escape' }))
-}
-
-function updateVisibility() {
-  document.documentElement.dataset.pageHidden = String(document.hidden)
 }
 
 function refreshPage() {
   nextTick(() => {
-    updateSection()
     wrapTables()
     observeDoc()
-    setupReveal()
-    if (document.fonts?.ready) {
-      document.fonts.ready.then(scheduleMathMeasure)
-    }
+    document.fonts?.ready.then(scheduleMathMeasure)
   })
 }
 
 onContentUpdated(refreshPage)
 
 watchEffect(() => {
-  // Read the route's relative path so the effect reruns on navigation.
-  void page.value.relativePath
-  updateSection()
+  if (!inBrowser) return
+  document.documentElement.toggleAttribute('data-reading-focus', isReading.value && focusMode.value)
 })
 
 onMounted(() => {
-  document.documentElement.classList.add('js')
-  updateVisibility()
-  document.addEventListener('visibilitychange', updateVisibility)
   document.addEventListener('scroll', onMathScroll, true)
-  document.addEventListener('pointermove', onPointerMove, { passive: true })
   window.addEventListener('resize', scheduleMathMeasure, { passive: true })
-  window.addEventListener('home:reveal', setupReveal)
   refreshPage()
 })
 
 onUnmounted(() => {
   cancelAnimationFrame(frame)
-  document.removeEventListener('visibilitychange', updateVisibility)
-  window.clearTimeout(revealFallback)
   documentObserver?.disconnect()
-  revealObserver?.disconnect()
   document.removeEventListener('scroll', onMathScroll, true)
-  document.removeEventListener('pointermove', onPointerMove)
   window.removeEventListener('resize', scheduleMathMeasure)
-  window.removeEventListener('home:reveal', setupReveal)
+  document.documentElement.removeAttribute('data-reading-focus')
 })
 </script>
 
 <template>
   <Layout>
+    <template #layout-top>
+      <QuillInk />
+    </template>
+
     <template #home-hero-before>
       <HomeHero v-if="isHome" />
     </template>
 
     <template #sidebar-nav-before>
-      <button class="sidebar-close" type="button" @click="closeSidebarMenu">
-        <span>Close</span>
-        <span class="sidebar-close__icon" aria-hidden="true">×</span>
-      </button>
-      <div class="sidebar-staff" aria-hidden="true">
-        <span class="sidebar-staff__lines" />
-        <span class="sidebar-staff__note">♪</span>
-      </div>
+      <button class="tool-btn sidebar-close" type="button" @click="closeSidebarMenu">Close ×</button>
+      <a v-if="catalogueLabels[section]" class="sidebar-catalogue" :href="withBase('/' + section + '/')">
+        ← {{ catalogueLabels[section] }} Catalogue
+      </a>
     </template>
 
     <template #doc-before>
-      <DocMasthead v-if="isDoc" />
+      <DocMasthead v-if="isReading" :focused="focusMode" @toggle-focus="focusMode = !focusMode" />
     </template>
 
     <template #doc-after>
-      <div v-if="isDoc" class="doc-end" aria-hidden="true">
-        <span class="doc-end__word">Fine.</span>
-      </div>
       <Comment v-if="frontmatter.comments !== false" />
-    </template>
-
-    <template #nav-screen-content-after>
-      <div class="nav-screen-colophon">
-        <p class="nav-screen-colophon__line">
-          Mathematics, physics, and code — kept with care.
-        </p>
-        <a class="nav-screen-colophon__link" :href="withBase('/physics/')">
-          Browse the repertoire
-          <span aria-hidden="true">→</span>
-        </a>
-      </div>
     </template>
   </Layout>
 </template>

@@ -131,7 +131,7 @@ watch(isDark, (dark) => {
   min-height: 170px;
   padding: 1rem 1.1rem;
   border: 0;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-xs);
   background: rgba(255, 255, 255, 0.18);
   display: flex;
   align-items: center;
