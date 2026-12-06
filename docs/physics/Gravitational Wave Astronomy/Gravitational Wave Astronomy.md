@@ -380,3 +380,20 @@ $$
 \[
 h_{QNN}=A_{220}e^{-i\omega_{220}t}
 \]
+
+## 双中子星系统
+
+如何区分双中子星系统？一种方法是利用中子星的潮汐形变
+
+
+
+## 地面探测器和引力波数据
+
+### 地面探测器
+
+地面探测器的部分在[之前的笔记](./Gravitational%20Waves/Detecting%20Gravitiational%20Waves)已经讲得很清楚了
+
+### 引力波数据处理
+
+这一节对于随机过程，信噪比以及匹配滤波之类的分析也可以见[之前的笔记](./Gravitational%20Waves/Detecting%20Gravitiational%20Waves)
+

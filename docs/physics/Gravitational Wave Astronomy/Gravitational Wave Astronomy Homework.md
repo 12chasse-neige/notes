@@ -1337,3 +1337,761 @@ P(r) = P_c - 2\pi(\varepsilon_c+P_c)\left(\frac{\varepsilon_c}{3}+P_c\right)r^{2
 因此本题的计算能够支持：两个模型都是 TOV 方程的静态平衡解，A 是满足因果率的，B 的核心区域不满足因果率。
 
 不能支持：任何稳定性相关的结论。
+
+
+
+
+## 第三次作业
+
+### 约定与要求
+
+>  第五章至第七章。第 1–4 题为必做（50 分），第 5–6 题为选做（30 分）。除第 1 题使用无量纲变量外，保留 $G$, $c$。可引用讲义已证明的通式，须展示本题的计算与物理解释。数值题附程序、参数设置及收敛检查，图须标注坐标和单位。
+
+### 高斯势垒的拟正常模
+
+考虑无量纲波动方程的分离解 $\Phi(t, x) = e^{-i\omega t}\psi(x)$，其中
+
+\[
+\psi''(x) + \left[\omega^2 - V(x)\right]\psi(x) = 0, \quad V(x) = e^{-x^2/2}, \quad -\infty < x < \infty.
+\]
+
+我们要求两端均只有向外传播的波，并寻找 $\operatorname{Re}\omega > 0$、$\operatorname{Im}\omega < 0$ 的一个偶宇称模态。
+
+(a) (2分) 从完整的时空相位判断 $e^{+i\omega x}$ 与 $e^{-i\omega x}$ 的传播方向，写出左右两端各自的出射条件，以及在有限边界 $x = \pm L$ 上采用的近似导数条件。先对实频率判断方向，再延拓至复频率。
+
+对于 $e^{i \omega x}$，在这个坐标下这个平面波是向 $+x$ 方向传播的，对应着从视界射向无穷远；相反 $e^{-i\omega x}$ 的传播方向是从无穷远射向视界。左右两端各自的出射条件是左侧 $\psi(x) \sim e^{- i \omega x}$，右侧 $\psi(x) \sim e^{i \omega x}$，在有限边界下可以在右边界用  $e^{+i\omega x}$ 的导数关系
+$$
+\dv{}{x}e^{i\omega x}=i\omega e^{i\omega x}
+$$
+
+故
+
+$$
+\psi'(L)-i\omega\psi(L)=0
+$$
+
+在左边用  $e^{-i\omega x}$ 的导数关系
+
+$$
+\dv{}{x}e^{-i\omega x}=-i\omega e^{-i\omega x}
+$$
+
+故
+
+$$
+\psi^{\prime}(-L)+i\omega\psi(-L)=0
+$$
+
+也就是左右两端的出射边界条件为
+
+$$
+(\partial_{x}-i\omega)\psi\big|_{x=+L}=0,\quad(\partial_{x}+i\omega)\psi\big|_{x=-L}=0
+$$
+对于复频率的情形，$\omega = \omega_{R} + i \omega_{I}$ ，在端点处的时候振幅不仅有振动项，还有衰减项，所以对于复频率我们在处理的时候可以仍然按照上述边界来进行待定系数，但是需要把待定系数的方程改成复的。
+
+
+
+(b) (5分) 利用 $V(-x) = V(x)$，把偶宇称条件写在 $x = 0$ 处，数值求出一个复频率。可从右端向内积分，任取 $\psi(L) = 1$，以出射条件给定 $\psi'(L)$，对中心的复残差寻根。可从 $\omega = 1 - 0.3i$ 附近尝试。报告复频率、归一化方式和残差的定义。
+
+对于偶宇称，在原点处的条件可以表示为
+\[
+\psi'(0)=0
+\]
+所以上述待定系数可以展开为
+\[
+(\partial_{x}-i\omega)\psi\big|_{x=+L}=0, \quad \partial_{x} \psi \big|_{x = 0} = 0
+\]
+因为满足偶宇称，所以左右两个边界保留一个即可。数值求解得到的结果为 $\omega \approx 0.9749942625045449-0.3821554045911658i$ ，归一化方式是归一化 $\psi(0)=1$，残差的定义是
+\[
+R (\omega) = \frac{\psi'(0)}{\psi(0)}
+\]
+
+
+
+(c) (3分) 改变 $L$（例如比较 6, 7, 8），并在固定 $L$ 时减半步长或收紧容限，检查复频率的相对变化达到 $10^{-4}$ 以内。绘出有限区间上的 $|\psi(x)|$。解释为什么衰减模的空间函数可在远端增长，以及为何不能把边界条件改成 $\psi(\pm L) = 0$。参考值取 $L=12$、$h=2.5\times10^{-4}$，即 $\omega_{\rm ref}=0.974994262502-0.382155404586i$。
+
+(i) 固定 $h=10^{-3}$，改变 $L$
+
+| $L$ | $\operatorname{Re}\omega$ | $\operatorname{Im}\omega$ | $\lvert R\rvert$ | $\lvert\Delta\omega\rvert/\lvert\omega\rvert$ | $e^{-L^2/2}$ |
+|:---:|:---:|:---:|:---:|:---:|:---:|
+| $3$ | $0.977684857289$ | $-0.375045588957$ | $9.7\times10^{-14}$ | $7.3\times10^{-3}$ | $1.1\times10^{-2}$ |
+| $4$ | $0.974592786646$ | $-0.382102703907$ | $3.4\times10^{-14}$ | $3.9\times10^{-4}$ | $3.4\times10^{-4}$ |
+| $5$ | $0.974995541746$ | $-0.382163179412$ | $1.9\times10^{-14}$ | $7.5\times10^{-6}$ | $3.7\times10^{-6}$ |
+| $6$ | $0.974994314044$ | $-0.382155377826$ | $1.9\times10^{-14}$ | $5.6\times10^{-8}$ | $1.5\times10^{-8}$ |
+| $7$ | $0.974994262388$ | $-0.382155404480$ | $7.5\times10^{-14}$ | $1.5\times10^{-10}$ | $2.3\times10^{-11}$ |
+| $8$ | $0.974994262505$ | $-0.382155404591$ | $9.4\times10^{-14}$ | $5.4\times10^{-12}$ | $1.3\times10^{-14}$ |
+
+相对变化与 $e^{-L^2/2}$ 同量级（只差一个 $O(1)$ 系数），说明这部分误差完全来自截断处的 $V(\pm L)\neq0$，与积分精度无关。题目要求的 $10^{-4}$ 在 $L=5$ 已满足。
+
+(ii) 固定 $L=8$，减半步长
+
+| $h$ | $\operatorname{Re}\omega$ | $\operatorname{Im}\omega$ | $\lvert R\rvert$ | $\lvert\Delta\omega\rvert/\lvert\omega\rvert$ |
+|:---:|:---:|:---:|:---:|:---:|
+| $8\times10^{-3}$ | $0.974994262510$ | $-0.382155404573$ | $5.4\times10^{-14}$ | $1.8\times10^{-11}$ |
+| $4\times10^{-3}$ | $0.974994262505$ | $-0.382155404590$ | $5.6\times10^{-14}$ | $1.2\times10^{-12}$ |
+| $2\times10^{-3}$ | $0.974994262505$ | $-0.382155404591$ | $9.0\times10^{-14}$ | $6.8\times10^{-14}$ |
+| $10^{-3}$ | $0.974994262504$ | $-0.382155404591$ | $7.3\times10^{-14}$ | $7.2\times10^{-14}$ |
+| $5\times10^{-4}$ | $0.974994262505$ | $-0.382155404591$ | $3.4\times10^{-14}$ | $1.6\times10^{-13}$ |
+
+(iii) 固定 $L=8$、$h=10^{-3}$，收紧求根容限。容限从 $10^{-8}$ 收紧到 $10^{-12}$，复频率的 12 位有效数字完全不变
+
+结果：取 $L=8$、$h=10^{-3}$
+\[
+\omega = 0.9749942625-0.3821554046i
+\]
+
+归一化 $\psi(0)=1$，$|\psi|$ 由中心的 $1$ 增长到 $\pm L$ 处的 $14.21$。可以画出 $|\psi(x)|$ 的图像
+
+![qnm-mode](./Gravitational%20Wave%20Astronomy%20Homework.assets/qnm-mode.png)
+
+
+
+### 双星周期的变化与累计轨道时刻偏移
+
+以 Hulse–Taylor 系统的尺度为参照，考虑一个等质量、圆轨道的教学模型。给定初始轨道周期 $P_0 = 7.7513877$ h、两星中心间距 $a_0 = 1.950100 \times 10^{6}$ km，取 $m_1 = m_2$。这里 $a_0$ 是相对轨道半径。以下按给定模型计算，忽略外部引力场和宇宙学红移。可引用
+
+\[
+\Omega^2 = \frac{GM}{a^3}, \quad E = -\frac{G\mu M}{2a}, \quad F = \frac{32G^4\mu^2M^3}{5c^5a^5}, \quad \dot{E} = -F,
+\]
+
+其中 $M = m_1 + m_2$、$\mu = m_1m_2/M$、$P = 2\pi/\Omega$。常数取 $G = 6.67430 \times 10^{-11}\ \mathrm{m^3\,kg^{-1}\,s^{-2}}$，$c = 2.99792458 \times 10^{8}\ \mathrm{m\,s^{-1}}$，$M_\odot = 1.98847 \times 10^{30}\ \mathrm{kg}$，$1\ \mathrm{yr} = 365.25 \times 86400\ \mathrm{s}$。
+
+(a) (3分) 由 $P_0$, $a_0$ 求总质量与单星质量，并计算初始相对轨道速度与 $c$ 的比值。
+
+角速度和轨道半长轴的关系是
+\[
+\Omega^{2} = \frac{G M}{a^{3}}
+\]
+所以
+\[
+\frac{4 \pi^{2}}{P_{0}^{2}} = \frac{G M}{a_{0}^{3}}
+\]
+ 带入数据反解得到
+\[
+M = \frac{4\pi^{2}a_{0}^{3}}{G P_{0}^{2}} = 5.6333\times10^{30}\ \mathrm{kg} = 2.8330\,M_{\odot}
+\]
+
+\[
+m_{1} = m_{2} = 2.8166\times10^{30}\ \mathrm{kg} = 1.4165\,M_{\odot}
+\]
+
+初始相对轨道速度就是两星的相对速度 $v_{0} = \Omega_{0}a_{0} = 2\pi a_{0}/P_{0}$，于是
+\[
+\frac{v_{0}}{c} = \frac{2\pi a_{0}}{c P_{0}} = 1.4647\times10^{-3}
+\]
+
+
+
+(b) (4分) 求初始 $\dot{P}_0$，估计 $T = 25$ yr 后周期的变化 $\Delta P$，用秒表示并保留符号。用 $|\dot{P}_0|T/P_0$ 检查将 $\dot{P}$ 视为常量的近似。
+
+利用圆轨道引力波辐射功率的关系
+\[
+\dv{}{t} \left(-\frac{G\mu M}{2a}\right) = - \frac{32G^{4}\mu^{2}M^{3}}{5c^{5}a^{5}}
+\]
+这里取总能量就是轨道能量 $E=-G\mu M/(2a)$
+\[
+\dot{a} = -\frac{2Fa^{2}}{G\mu M} = - \frac{64 G^{3} \mu M^{2}}{5 c^{5} a^{3}}
+= -9.4706\times10^{-9}\ \mathrm{m \cdot s^{-1}}
+\]
+变量换成周期就是，由 $P=2\pi a^{3/2}/\sqrt{GM}$ 得 $\dot{P} = \frac{3}{2}\frac{P}{a}\dot{a}$，
+\[
+\dot{P} = -\frac{96G^{3}\mu M^{2}P}{5c^{5}a^{4}}
+= -\frac{96}{5}\frac{G^{3}\mu M^{2}}{c^{5}}\left(\frac{4\pi^{2}}{GMP^{2}}\right)^{4/3}P
+\]
+代入 $P_{0}$、$a_{0}$ 得到
+\[
+\dot{P}_{0} = -2.0328\times10^{-13}\ \mathrm{s\,s^{-1}} = -6.415\times10^{-6}\ \mathrm{s\,yr^{-1}}
+\]
+
+积分得到 $T = 25 \, \rm yr$ 之后的周期变化大约为
+\[
+\Delta P = \dot{P}_{0}T = -1.604\times10^{-4}\ \mathrm{s} = -0.160\ \mathrm{ms}
+\]
+$|\dot{P}_0|T/P_0$ 检查得到
+\[
+|\dot{P}_0|T/P_0 = 5.75\times10^{-9}
+\]
+
+
+
+(c) (3分) 以 $N(t) = \int_0^t \mathrm{d}t'/P(t')$ 定义连续累计轨道周数，令 $N(t^*) = T/P_0$。求 $\delta t = t^* - T$ 的领先项及数值，解释它与 $\Delta P$ 测量的物理量有何不同。
+
+取 $P(t) = P_{0}+\dot{P}_{0}t$ 并把它在 $t\in[0,T]$ 内当作线性，则
+\[
+N(t) = \int_{0}^{t}\frac{\dd t'}{P_{0}+\dot{P}_{0}t'}
+= \frac{1}{\dot{P}_{0}}\ln\left(1+\frac{\dot{P}_{0}t}{P_{0}}\right)
+\]
+由 $N(t^{*}) = T/P_{0}$ 解出
+\[
+t^{*} = \frac{P_{0}}{\dot{P}_{0}}\left(e^{\dot{P}_{0}T/P_{0}}-1\right)
+= T\left[1+\frac{\dot{P}_{0}T}{2P_{0}}+O\!\left(\left(\frac{\dot{P}_{0}T}{P_{0}}\right)^{2}\right)\right]
+\]
+于是
+\[
+\delta t = t^{*}-T \approx \frac{\dot{P}_{0}T^{2}}{2P_{0}}
+= \frac{T}{2P_{0}}\,\Delta P
+\]
+代入数值
+\[
+\delta t \approx -2.267\ \mathrm{s},\quad \frac{\delta t}{P_{0}} \approx -8.12\times10^{-5}
+\]
+它与 $\Delta P$ 的区别是 $\Delta P$ 是“周期本身”在两端之差，量级 $10^{-4}$ s；$\delta t$ 是累计的到达时刻的偏移，量级 $10^{0}$ s。
+
+
+
+### 多方星的内部形状与潮汐 Love 数
+
+考虑牛顿流体星 $P = K\rho^{1+1/n}$，$K > 0$。令
+
+\[
+r = \alpha s, \quad \rho = \rho_c\theta^n, \quad \alpha^2 = \frac{(n+1)K}{4\pi G}\rho_c^{1/n-1}, \quad \theta'' + \frac{2}{s}\theta' + \theta^n = 0,
+\]
+
+其中 $\theta$, $f$ 的撇号均表示对 $s$ 求导，$\theta(0) = 1$, $\theta'(0) = 0$，第一正零点为 $s_1$，$R = \alpha s_1$。可沿用第二次作业的 Lane–Emden 程序，并引用
+
+\[
+\theta = 1 - \frac{s^2}{6} + \frac{n s^4}{120} - \frac{n(8n-5)s^6}{15120} + O(s^8), \quad D(s) = \frac{\rho}{\bar\rho} = -\frac{s\theta^{n}}{3\theta'}.
+\]
+
+形状变量。以 $P_0$, $\rho_0$ 表示未扰动背景。用 $\zeta_{\ell m} = r f_{\ell m}(r)$ 表示等压面的径向形状扰动，它在 $\mathrm{d}\rho_0/\mathrm{d}r \neq 0$ 处也给出等密度面的位移。$\xi$ 专指流体元位移，二者的联系须由流体运动的条件确定。令 $y_\ell = s f'_{\ell m}/f_{\ell m}$，可直接使用 Clairaut 方程及表面匹配公式
+
+\[
+s^2 f'' + 6D\left(s f' + f\right) - \ell(\ell+1)f = 0, \quad k_\ell = \frac{\ell + 1 - y_\ell(s_1)}{2\left[\ell + y_\ell(s_1)\right]}.
+\]
+
+这里采用 $\lambda = 2k_2R^5/(3G)$ 的归一化。
+
+(a) (6分) 从上面的中心展开求 $D(s) = 1 + d_2s^2 + d_4s^4 + O(s^6)$。再把 Clairaut 方程改写为 $y_\ell$ 的一阶方程，选取中心正则支，求 $y_\ell(s) = y_0 + a_\ell s^2 + b_\ell s^4 + O(s^6)$ 的各系数。可用 $d_2$, $d_4$, $\ell$ 表示 $a_\ell$, $b_\ell$，并列出 $\ell = 2$ 时的结果。
+
+我们假设径向位移为
+\[
+\xi (r, \theta, \phi) = \sum_{lm} f_{lm} (r) Y_{lm} (\theta, \phi)
+\]
+此时 Clairaut 方程可以表示为
+\[
+s^{2} f''_{lm} + 6 D(s) (s f'_{lm} + f_{lm}) - l(l+1) f_{lm} = 0
+\]
+对于一个多方模型假设下的球对称系统
+\[
+\theta = 1 - \frac{s^2}{6} + \frac{n s^4}{120} - \frac{n(8n-5)s^6}{15120} + O(s^8)
+\]
+
+\[
+\theta' = - \frac{s}{3} + \frac{n}{30} s^{3} - \frac{n(8n - 5)}{2520} s^{5} + O (s^{7})
+\]
+
+展开
+\[
+\theta^{n} = 1 - \frac{n s^{2}}{6} + \frac{n(8n-5)}{360} s^{4} + O(s^{6})
+\]
+\[
+D = \frac{\theta^{n}}{1 - \frac{n}{10}s^{2} + \frac{n(8n-5)}{840}s^{4}}
+\approx \left(1 - \frac{n s^{2}}{6} + \frac{n(8n-5)}{360}s^{4}\right)\left(1 + \frac{n}{10}s^{2} + \left(\frac{n^{2}}{100} - \frac{n(8n-5)}{840}\right)s^{4}\right)
+\]
+所以得到系数为
+\[
+d_{2} = -\frac{n}{15}, \quad
+d_{4} = \frac{n(8n-5)}{630} - \frac{n^{2}}{150} = \frac{n(19n-25)}{3150}
+\]
+
+我们也可以通过坐标变换把 Clairaut 方程改写为 $y_\ell$ 的一阶方程
+\[
+y_{l} = \frac{s f'_{l m}}{f_{l m}}, \quad y'_{l} = \frac{(sf''_{lm} + f'_{lm}) f_{lm} - s f_{lm}^{\prime 2}}{f^{2}_{lm}}
+\]
+所以
+\[
+\frac{s^{2} f''_{lm}}{f_{lm}} = sy'_{l} + y_{l}^{2} - y_{l}
+\]
+我们把 Clairaut 方程化为
+\[
+s^{2} \frac{f''_{lm}}{f_{lm}} + 6 D(s) (s \frac{f'_{lm}}{f_{lm}} + 1) - l(l+1) = 0
+\]
+所以
+\[
+s y'_{l} + y^{2}_{l} - y_{l} + 6 D (s) (y_{l} + 1) - l(l + 1)  = 0
+\]
+即 $y_{l}$ 的一阶方程的形式。我们利用 $D(s)$ 在中心的展开，可以把上述方程写为
+\[
+y'_{l} \approx \frac{l(l+1) + y_{l} - y^{2}_{l} - 6 (1 + d_{2} s^{2} + d_{4} s^{4} + O(s^{6})) (y_{l} + 1)}{s} \\ \approx
+\frac{l(l+1) - 6}{s} - 6 d_{2} s - 6 d_{4} s^{3} - \frac{5 y_{l} + y_{l}^{2}}{s} - 6 d_{2} y_{l} s - 6 d_{4} y_{l} s^{3}
+\]
+所以我们可以待定系数得到各项系数的解，对于零阶
+\[
+l(l+1) - 6 -5 y_{0} - y_{0}^{2} = 0
+\]
+解得
+\[
+y_{0} = l - 2 \quad \text{or}  \quad -l-3
+\]
+我们舍去 $-l-3$ 的根，因为它可能会在中心引起发散。
+
+把 $y = y_{0} + a_{l}s^{2} + b_{l}s^{4}$ 与 $D = 1 + d_{2}s^{2} + d_{4}s^{4}$ 一起代入，逐阶比较。二阶项给出
+\[
+2a_{l} + 2y_{0}a_{l} - a_{l} + 6a_{l} + 6(1+y_{0})d_{2} = 0
+\]
+即 $(7+2y_{0})a_{l} = -6(1+y_{0})d_{2}$，用 $1+y_{0}=l-1$，$7+2y_{0}=2l+3$ 得
+\[
+a_{l} = -\frac{6(l-1)}{2l+3}d_{2}
+\]
+四阶项给出
+\[
+4b_{l} + 2y_{0}b_{l} + a_{l}^{2} - b_{l} + 6b_{l} + 6(1+y_{0})d_{4} + 6a_{l}d_{2} = 0
+\]
+即 $(9+2y_{0})b_{l} = -\left[a_{l}^{2} + 6a_{l}d_{2} + 6(1+y_{0})d_{4}\right]$，于是
+\[
+b_{l} = -\frac{a_{l}^{2} + 6a_{l}d_{2} + 6(l-1)d_{4}}{2l+5}
+\]
+对于 $l=2$，$y_{0}=0$，代入 $d_{2}$, $d_{4}$ 得
+\[
+y_{0} = 0, \quad a_{2} = -\frac{6}{7}d_{2} = \frac{2n}{35}
+\]
+\[
+b_{2} = -\frac{a_{2}^{2} + 6a_{2}d_{2} + 6d_{4}}{9} = \frac{175n - 61n^{2}}{33075}
+\]
+
+
+
+(b) (8分) 联立求解背景与 $\ell = 2$ 形状方程，分别计算 $n = 3/2$ 和 $n = 3$ 的 $s_1$, $y_2(s_1)$, $k_2$。画出 $D$ 与 $y_2$ 随 $r/R$ 的曲线，并报告零点定位方法。用 $n = 1$ 的解析值 $k_2 = (15 - \pi^2)/(2\pi^2)$ 核验程序。改变初始半径和积分容限，检查 $k_2$ 的相对稳定性达到 $10^{-4}$。对 $n = 3/2$，应妥善处理星面附近的分数幂。
+
+求解此方程的程序见同目录下的 `love_number.py` ，求出来的数值结果是
+
+| $n$  | $s_{1}$ | $y_{2} (s_{1})$ | $k_{2}$ |
+| :--: | :-----: | :-------------: | :-----: |
+| $3/2$ | $3.653753736$ | $1.886339973$ | $0.143278771$ |
+|  $3$  | $6.896848619$ | $2.859625111$ | $0.014442975$ |
+
+$n=3/2$ 与 $n=3$ 的 $s_1$ 分别与 Lane–Emden 零点的标准值 $3.65375$、$6.89685$ 一致。零点定位的做法是：把 $\theta=0$ 写成 `solve_ivp` 的向下穿越事件，并且用 `DOP853` 的稠密输出插值求根。
+
+$n=1$ 的核验：程序给出的结果是
+\[
+k_2 = 0.259908877317,\quad
+\frac{15-\pi^{2}}{2\pi^{2}} = 0.259908877318
+\]
+相对差 $7.9\times10^{-13}$，同时 $s_1 = 3.141592653590$ 与 $\pi$ 相符。$D$ 与 $y_{2}$ 随着 $r/R$ 的曲线为
+
+![love-number-profiles](./Gravitational%20Wave%20Astronomy%20Homework.assets/love-number-profiles.png)
+
+稳定性检测给出：固定 $n$，分别改变中心起始半径 $s_0$ 与积分容限 $\mathrm{rtol}$，观察 $k_2$ 相对参考运行（$s_0=10^{-6}$、$\mathrm{rtol}=10^{-12}$）的变化。
+
+| $s_{0}$ | $\mathrm{rtol}$ | $k_{2}$ ($n=3/2$) | 相对变化 | $k_{2}$ ($n=3$) | 相对变化 |
+| :---: | :---: | :---: | :---: | :---: | :---: |
+| $10^{-2}$ | $10^{-8}$ | $0.1432787711$ | $3.7\times10^{-9}$ | $0.0144429753$ | $1.4\times10^{-8}$ |
+| $10^{-2}$ | $10^{-10}$ | $0.1432787706$ | $2.9\times10^{-10}$ | $0.0144429773$ | $1.5\times10^{-7}$ |
+| $10^{-2}$ | $10^{-12}$ | $0.1432787706$ | $2.5\times10^{-11}$ | $0.0144429751$ | $2.4\times10^{-9}$ |
+| $10^{-4}$ | $10^{-8}$ | $0.1432787561$ | $1.0\times10^{-7}$ | $0.0144429771$ | $1.4\times10^{-7}$ |
+| $10^{-4}$ | $10^{-10}$ | $0.1432787707$ | $3.9\times10^{-10}$ | $0.0144429757$ | $4.5\times10^{-8}$ |
+| $10^{-4}$ | $10^{-12}$ | $0.1432787706$ | $1.9\times10^{-11}$ | $0.0144429750$ | $4.9\times10^{-9}$ |
+| $10^{-6}$ | $10^{-8}$ | $0.1432787749$ | $3.0\times10^{-8}$ | $0.0144429722$ | $2.0\times10^{-7}$ |
+| $10^{-6}$ | $10^{-10}$ | $0.1432787707$ | $6.1\times10^{-10}$ | $0.0144429753$ | $1.1\times10^{-8}$ |
+| $10^{-6}$ | $10^{-12}$ | $0.1432787706$ | $0$ | $0.0144429751$ | $0$ |
+
+最大相对变化为 $1.0\times10^{-7}$（$n=3/2$）与 $2.0\times10^{-7}$（$n=3$），都远低于 $10^{-4}$ 的要求。
+
+
+
+(c) (4分) 解释为何本题的 $k_2$ 与密度尺度 $\rho_c$ 和长度尺度 $\alpha$ 无关。将两种模型缩放到相同总质量与半径后，比较它们的 $k_2$ 和 $\lambda$，
+
+联系密度的中心集中程度解释结果。
+
+$k_{2}$ 和密度尺度 $\rho_{c}$ 以及长度尺度 $\alpha$ 无关的原因是 Clairaut 方程里与物态有关的量只有 $D(s) = \rho/\bar{\rho}$，而它完全由 $\theta(s)$ 决定
+
+\[
+D(s) = -\frac{s\,\theta^{n}}{3\theta'}
+\]
+$\theta$ 满足的 Lane–Emden 方程在无量纲变量 $s = r/\alpha$ 下是
+\[
+\theta'' + \frac{2}{s}\theta' + \theta^{n} = 0, \quad \theta(0) = 1, \quad \theta'(0) = 0
+\]
+与 $\rho_c$ 和 $\alpha$ 无关。因此 $\theta$、$D$ 只是 $n$ 的函数，$y_2$ 的方程
+\[
+s\,y_2' = -y_2^{2} + 5y_2 + 6D(s)(y_2 + 1) - 6, \quad y_2(0) = 0
+\]
+以及 $k_{2} (y_{2})$ 也只依赖 $n$。$\rho_c$ 只决定密度的整体标度，$\alpha$ 只决定长度单位，二者都不进入任何无量纲方程，所以 $k_2 = k_2(n)$。
+
+把两个模型缩放到相同的总质量 $M$ 与半径 $R$ 后 $k_2$ 只依赖 $n$，缩放在这里不改变它，而
+\[
+\frac{\lambda_{3/2}}{\lambda_{3}} = \frac{k_2(3/2)}{k_2(3)} = \frac{0.143279}{0.0144430} = 9.920,
+\quad \lambda = \frac{2}{3}k_2\frac{R^{5}}{G}
+\]
+两种模型的中心集中度用 $\rho_c/\bar{\rho} = -s_1/[3\theta'(s_1)]$ 度量
+
+| $n$ | $s_1$ | $\theta'(s_1)$ | $\rho_c/\bar{\rho}$ | $k_2$ | $\lambda$ |
+| :--: | :--: | :--: | :--: | :--: | :--: |
+| $3/2$ | $3.653754$ | $-0.203301$ | $5.9907$ | $0.143279$ | $9.920$ |
+| $3$ | $6.896849$ | $-0.042430$ | $54.1825$ | $0.0144430$ | $1$ |
+
+$n=3$ 的密度比 $n=3/2$ 向中心集中得多，其质量集中在很小的中心区，外层的质量少，能参与潮汐形变的质量比例小，$k_2$ 因而小；$n=3/2$ 的密度分布更接近均匀，$k_2$ 大。所以 $\lambda$ 的排序与中心集中度的排序相反。
+
+
+
+(d) (2分) 在 $0 < r < R$ 且 $\mathrm{d}P_0/\mathrm{d}r \neq 0$ 处，用 $\zeta = -\delta P/(\mathrm{d}P_0/\mathrm{d}r)$ 和 $\Delta P = \delta P + \xi_r\,\mathrm{d}P_0/\mathrm{d}r$ 写出 $\Delta P$ 与 $\xi_r - \zeta$ 的关系。说明内部等压面随流体元径向运动需要满足什么条件，以及求本题的静态 $k_2$ 为什么只用等压面形状就足够。
+
+由定义
+\[
+\Delta P = \delta P + \xi_r\frac{\mathrm{d}P_0}{\mathrm{d}r} = -\zeta\frac{\mathrm{d}P_0}{\mathrm{d}r} + \xi_r\frac{\mathrm{d}P_0}{\mathrm{d}r}
+\]
+即
+\[
+\Delta P = \frac{\mathrm{d}P_0}{\mathrm{d}r}(\xi_r - \zeta)
+\]
+
+内部等压面随流体元一起径向运动，条件是 $\Delta P = 0$，即 $\xi_r = \zeta$。静态 $k_2$ 只需要等压面形状的原因是静态潮汐中流体在每个瞬时都处于流体静平衡，没有动力学自由度。等压面形状 $f(r)$ 一旦由 Clairaut 方程定出，$\xi_r$ 与 $\delta P$ 就由静平衡的扰动方程代数地确定，外部 $\ell$ 极引力势由 $f$ 在表面的值给出。
+
+### 偏振基旋转与测量方向
+
+一列平面引力波沿 $+z$ 传播。令 $u = t - z/c$，$h^{\mathrm{TT}} = h_+ e_+ + h_\times e_\times$，$e_+ = e_x \otimes e_x - e_y \otimes e_y$，$e_\times = e_x \otimes e_y + e_y \otimes e_x$。可直接引用讲义的基旋转关系
+
+\[
+e'_x = \cos\psi\, e_x + \sin\psi\, e_y, \qquad e'_y = -\sin\psi\, e_x + \cos\psi\, e_y, \qquad h'_+ + ih'_\times = e^{-2i\psi}(h_+ + ih_\times).
+\]
+
+定义横向平面内的两个正交方向 $a = (\cos\beta, \sin\beta, 0)$、$b = (-\sin\beta, \cos\beta, 0)$，并以 $s_\beta = \frac{1}{2}(a_ia_j - b_ib_j)h^{\mathrm{TT}}_{ij}$ 定义理想测量通道。
+
+(a) (3分) 求 $s_\beta$ 与 $h_+$, $h_\times$ 的关系。在被动旋转偏振基时，写出同一物理通道的新角度，验证测得的 $s_\beta$ 不随坐标基改变。
+
+\[
+s_{\beta} = (\cos^{2} \beta - \sin^{2}\beta) h_{+} + 2 \cos \beta \sin \beta h_{\cross} \\ =
+\cos (2 \beta) h_{+} + \sin (2 \beta) h_{\cross}
+\]
+在旋转通道的时候，新坐标下
+\[
+a = (\cos (\beta - \psi), \sin (\beta - \psi), 0), \quad b = (- \sin (\beta - \psi), \cos (\beta - \psi), 0)
+\]
+此时的可观测量为
+\[
+s_{\beta} = \cos (2 (\beta - \psi)) h'_{+} + \sin (2 (\beta - \psi)) h'_{\cross}
+\]
+在新坐标系下
+\[
+e'_{+} = \cos (2 \psi) e_{+} + \sin (2 \psi) e_{\cross} \\
+e'_{\cross} = -\sin (2 \psi) e_{+} + \cos (2 \psi) e_{\cross}
+\]
+所以
+\[
+h'_{+} = \cos (2 \psi) h_{+} + \sin (2 \psi) h_{\cross} \\
+h'_{\cross} = - \sin (2 \psi) h_{+} + \cos(2 \psi) h_{\cross}
+\]
+带入得到
+\[
+s'_{\beta} = (\cos (2 (\beta - \psi)) \cos(2 \psi) - \sin (2 (\beta - \psi)) \sin (2 \psi)) h_{+} + (\sin (2 (\beta - \psi)) \cos(2 \psi) + \cos(2 (\beta - \psi)) \sin(2 \psi)) h_{\cross} = s_{\beta}
+\]
+即测得的 $s_\beta$ 不随坐标基改变。
+
+
+
+(b) (4分) 取 $h_+ = A\cos\omega u$、$h_\times = B\sin\omega u$，其中 $A \ge B \ge 0$ 且 $A > 0$。求 $\sqrt{\langle s_\beta^2 \rangle}$ 对 $\beta$ 的最大值、最小值及相应方向。什么条件下存在一个固定旋转角，使 $h'_\times(u)$ 对所有时刻都为零？
+
+\[
+\langle s^{2}_{\beta} \rangle = \langle (\cos (2 \beta) h_{+} + \sin (2 \beta) h_{\cross})^{2} \rangle = \langle (\frac{A + B}{2} \cos(2 \beta - \omega u) + \frac{A - B}{2} \cos(2 \beta + \omega u))^{2} \rangle \\ =
+\langle \frac{(A + B)^{2}}{4} \cos^{2} (2 \beta - \omega u) + \frac{(A - B)^{2}}{4} \cos^{2} (2 \beta + \omega u) + \frac{A^{2} - B^{2}}{2} \cos (2 \beta + \omega u) \cos(2 \beta - \omega u) \rangle
+\]
+利用平均的结论
+\[
+\langle \cos^{2} (2\beta - \omega u) \rangle = \langle \cos^{2} (2 \beta + \omega u) \rangle = \frac{1}{2}, \quad \langle \cos (2 \beta + \omega u) \cos (2 \beta - \omega u) \rangle =  \frac{1}{2} \cos (4 \beta)
+\]
+所以
+\[
+\langle s^{2}_{\beta} \rangle = \left(\frac{A^{2} + B^{2}}{4} + \frac{A^{2} - B^{2}}{4} \cos (4 \beta) \right)
+\]
+ $\sqrt{\langle s_\beta^2 \rangle}$ 对 $\beta$ 的最大值、最小值分别为 $\frac{\sqrt{2}}{2} A$ 以及 $\frac{\sqrt{2}}{2} B$ ，对应方向分别在
+\[
+\beta = \frac{k \pi}{2}, \quad (k = 0, 1, 2, \cdots)
+\]
+以及
+\[
+\beta = \frac{\pi}{4} + \frac{k \pi}{2}, \quad (k = 0, 1, 2, \cdots)
+\]
+存在一个固定旋转角，使 $h'_\times(u)$ 对所有时刻都为零的条件是
+\[
+h'_{\cross} (u) = - \sin (2 \psi) h_{+} + \cos(2 \psi) h_{\cross} = -A \sin (2 \psi) \cos(\omega u) + B \cos (2 \psi) \sin (\omega u)
+\]
+所以让 $\cross$ 分量实时为 $0$ 的条件是
+\[
+B = 0, \quad \psi = \frac{k \pi}{2}, \quad (k = 0, 1, 2, \cdots)
+\]
+
+
+
+(c) (3分) 两个通道的方向分别为 $\beta$ 与 $\beta + \pi/4$，其输出为 $s_1(u)$, $s_2(u)$。写出重建 $h_+(u)$, $h_\times(u)$ 的公式。对 $h_+ = A\cos\omega u$, $h_\times = \pm A\sin\omega u$ 两个圆偏振态，仅比较各通道的均方根，能否确定旋向？需要保留怎样的时间信息？
+\[
+s_1(u) = \cos(2\beta)h_+ + \sin(2\beta)h_\times, \quad
+s_2(u) = -\sin(2\beta)h_+ + \cos(2\beta)h_\times 
+\]
+写成矩阵形式
+\[
+\begin{pmatrix} s_1 \\ s_2 \end{pmatrix}
+= \begin{pmatrix} \cos 2\beta & \sin 2\beta \\ -\sin 2\beta & \cos 2\beta \end{pmatrix}
+\begin{pmatrix} h_+ \\ h_\times \end{pmatrix}
+\]
+直接求逆得
+\[
+h_+ = \cos(2\beta)s_1 - \sin(2\beta)s_2, \quad
+h_\times = \sin(2\beta)s_1 + \cos(2\beta)s_2
+\]
+圆偏振态：$h_+ = A\cos\omega u$、$h_\times = \pm A\sin\omega u$，代入得
+\[
+s_1 = A\cos(2\beta)\cos\omega u \pm A\sin(2\beta)\sin\omega u = A\cos(\omega u \mp 2\beta)
+\]
+\[
+s_2 = -A\sin(2\beta)\cos\omega u \pm A\cos(2\beta)\sin\omega u = \pm A\sin(\omega u \mp 2\beta)
+\]
+两路都是纯单色振荡，均方根
+\[
+\sqrt{\langle s_1^{2}\rangle} = \sqrt{\langle s_2^{2}\rangle} = \frac{A}{\sqrt{2}}
+\]
+只比较两路各自的 RMS 不能确定旋向。
+
+旋向需要的是两路之间的相对相位，看 $s_2$ 相对 $s_1$ 是超前还是滞后 $\pi/2$。这要求保留 $s_1(u)$ 与 $s_2(u)$ 的时间关系或者它们的互相关，单个 RMS 已经对时间平均掉，恰好把相位信息抹掉了。
+
+
+
+### 四极辐射的角分布与相干叠加（选做）
+
+给定源的时变对称无迹四极矩
+
+\[
+Q_{ij}(t) = q_0\left[
+\begin{pmatrix} 1 & 0 & 0 \\ 0 & -1 & 0 \\ 0 & 0 & 0 \end{pmatrix}\cos\omega t
++ \begin{pmatrix} 0 & 1 & 0 \\ 1 & 0 & 0 \\ 0 & 0 & 0 \end{pmatrix}\sin\omega t
+\right], \qquad q_0 > 0.
+\]
+
+观测方向为 $n = (\sin\theta\cos\phi, \sin\theta\sin\phi, \cos\theta)$。令 $P_{ij} = \delta_{ij} - n_in_j$，$(\Lambda Q)_{ij} = \left(P_{ik}P_{jl} - \frac{1}{2}P_{ij}P_{kl}\right)Q_{kl}$。可直接使用
+
+\[
+h^{\mathrm{TT}}_{ij}(t, r, n) = \frac{2G}{c^4r}(\Lambda Q)_{ij}(t - r/c), \quad \frac{\mathrm{d}F}{\mathrm{d}\Omega} = \frac{c^3r^2}{32\pi G}\left\langle \dot{h}^{\mathrm{TT}}_{ij}\dot{h}^{\mathrm{TT}}_{ij} \right\rangle
+\]
+
+(a) (8分) 求周期平均的 $\mathrm{d}F/\mathrm{d}\Omega$，说明其为何与 $\phi$ 无关，并积分求总功率。用 $F = \frac{G}{5c^5}\langle \dddot{Q}_{ij}\dddot{Q}_{ij} \rangle$ 独立核验。计算中可引用讲义的 TT 投影缩并恒等式和球面角积分。
+
+记 $Q_{ij} = q_0\left[A_{ij}\cos\omega t + B_{ij}\sin\omega t\right]$，其中 $A = \mathrm{diag}(1,-1,0)$，$B$ 是 $xy$ 面内的对称非对角矩阵，二者都无迹，并且
+\[
+A^{2} = B^{2} = \mathrm{diag}(1,1,0), \quad AB + BA = 0
+\]
+
+由 $\dot{h} = \frac{2G}{c^{4}r}\Lambda Q^{(3)}$
+\[
+\frac{\mathrm{d}F}{\mathrm{d}\Omega} = \frac{c^{3}r^{2}}{32\pi G}\left\langle \dot{h}^{\mathrm{TT}}_{ij}\dot{h}^{\mathrm{TT}}_{ij}\right\rangle
+= \frac{G}{8\pi c^{5}}\left\langle (\Lambda Q^{(3)})_{ij}(\Lambda Q^{(3)})_{ij}\right\rangle 
+\]
+对任意对称无迹的 $\mathcal{Q}$ 有缩并恒等式
+\[
+(\Lambda\mathcal{Q})_{ij}(\Lambda\mathcal{Q})_{ij} = \mathcal{Q}_{ij}\mathcal{Q}_{ij} - 2\,n_i\mathcal{Q}^{2}_{ij}n_j + \frac{1}{2}\left(n_i\mathcal{Q}_{ij}n_j\right)^{2}
+\]
+它由 $\Lambda^{2} = \Lambda$ 与 $\mathcal{Q}:\Lambda\mathcal{Q} = \Lambda\mathcal{Q}:\Lambda\mathcal{Q}$ 得到。取 $\mathcal{Q} = Q^{(3)} = q_0\omega^{3}\left[A\sin\omega u - B\cos\omega u\right]$，逐项计算
+\[
+\left\langle \mathcal{Q}_{ij}\mathcal{Q}_{ij}\right\rangle = q_0^{2}\omega^{6}\left(\frac{1}{2}\mathrm{tr}A^{2} + \frac{1}{2}\mathrm{tr}B^{2}\right) = 2q_0^{2}\omega^{6}
+\]
+\[
+\mathcal{Q}^{2} = q_0^{2}\omega^{6}\left(A^{2}\sin^{2}\omega u + B^{2}\cos^{2}\omega u\right) = q_0^{2}\omega^{6}\,\mathrm{diag}(1,1,0)
+\;\Longrightarrow\; n_i\mathcal{Q}^{2}_{ij}n_j = q_0^{2}\omega^{6}\sin^{2}\theta
+\]
+\[
+s \equiv n_i\mathcal{Q}_{ij}n_j = q_0\omega^{3}\sin^{2}\theta\,\sin(\omega u - 2\phi)
+\;\Longrightarrow\; \left\langle s^{2}\right\rangle = \frac{1}{2}q_0^{2}\omega^{6}\sin^{4}\theta
+\]
+于是
+\[
+\left\langle (\Lambda Q^{(3)})^{2}\right\rangle = q_0^{2}\omega^{6}\left[2 - 2\sin^{2}\theta + \frac{1}{4}\sin^{4}\theta\right]
+= \frac{q_0^{2}\omega^{6}}{4}\left(1 + 6\cos^{2}\theta + \cos^{4}\theta\right)
+\]
+\[
+\frac{\mathrm{d}F}{\mathrm{d}\Omega} = \frac{Gq_0^{2}\omega^{6}}{32\pi c^{5}}\left(1 + 6\cos^{2}\theta + \cos^{4}\theta\right)
+\]
+
+与 $\phi$ 无关的原因：$Q(t)$ 绕 $z$ 轴转 $\pi/2$ 并把 $t$ 平移 $\pi/(2\omega)$ 下不变，辐射场因此只可能有 $\theta$ 依赖
+
+总功率
+\[
+F = \frac{Gq_0^{2}\omega^{6}}{32\pi c^{5}}\int (1+6\cos^{2}\theta+\cos^{4}\theta)\,\mathrm{d}\Omega
+= \frac{Gq_0^{2}\omega^{6}}{32\pi c^{5}}\cdot 2\pi\int_{-1}^{1}(1+6x^{2}+x^{4})\,\mathrm{d}x
+= \frac{Gq_0^{2}\omega^{6}}{32\pi c^{5}}\cdot\frac{64\pi}{5}
+\]
+\[
+F = \frac{2Gq_0^{2}\omega^{6}}{5c^{5}} 
+\]
+
+独立核验
+\[
+Q^{(3)} = \omega^{3}q_0\left[-A\sin\omega t + B\cos\omega t\right]
+\]
+\[
+\left\langle Q^{(3)}_{ij}Q^{(3)}_{ij}\right\rangle = \omega^{6}q_0^{2}\left(\frac{1}{2}\mathrm{tr}A^{2} + \frac{1}{2}\mathrm{tr}B^{2}\right) = 2q_0^{2}\omega^{6}
+\]
+\[
+F = \frac{G}{5c^{5}}\left\langle Q^{(3)}_{ij}Q^{(3)}_{ij}\right\rangle = \frac{2Gq_0^{2}\omega^{6}}{5c^{5}}
+\]
+与角分布积分的结果一致。
+
+
+
+(b) (6分) 求两个极冠 $0 \le \theta \le \pi/3$ 和 $2\pi/3 \le \theta \le \pi$ 内辐射功率占总功率的比例，和它们占全天的固体角比例比较。
+
+极冠 $[0,\theta_0]$ 内的功率份额
+\[
+\frac{P(\theta_0)}{F} = \frac{\int_0^{\theta_0}(1+6\cos^{2}\theta+\cos^{4}\theta)\sin\theta\,\mathrm{d}\theta}{\int_0^{\pi}(1+6\cos^{2}\theta+\cos^{4}\theta)\sin\theta\,\mathrm{d}\theta}
+= \frac{\left[\cos\theta + 2\cos^{3}\theta + \frac{1}{5}\cos^{5}\theta\right]_{\cos\theta_0}^{1}}{32/5}
+\]
+取 $\theta_0 = \pi/3$，$c_0 = 1/2$
+\[
+c_0 + 2c_0^{3} + \frac{c_0^{5}}{5} = 0.5 + 0.25 + 0.00625 = 0.75625
+\]
+\[
+\frac{P(\pi/3)}{F} = \frac{3.2 - 0.75625}{6.4} = \frac{2.44375}{6.4} = 0.3818
+\]
+两个极冠由 $\theta \to \pi - \theta$ 对称，各占 $38.18\%$，合计 $76.37\%$。而它们占的立体角为
+\[
+\frac{1-\cos(\pi/3)}{2} = 0.25
+\]
+每个极冠 $25\%$，合计 $50\%$。功率份额与立体角份额之比 $38.18/25 = 1.53$，辐射沿 $z$ 轴明显集中。
+
+
+
+(c) (6分) 在同一源区再叠加一项 $\tilde{Q}_{ij}(t) = Q_{ij}(t + \delta/\omega)$，设两项振幅、频率相同且相位差 $\delta$ 恒定。求 $Q + \tilde{Q}$ 的总功率随 $\delta$ 的变化。哪些固定相位差使功率恰可相加？若相位差在观测中随机变化，怎样的平均条件使交叉项消失？
+
+\[
+\tilde{Q}_{ij}(t) = Q_{ij}(t+\delta/\omega) = q_0\left[A_{ij}\cos(\omega t+\delta) + B_{ij}\sin(\omega t+\delta)\right]
+\]
+和差化积
+\[
+Q + \tilde{Q} = q_0\left[A_{ij}\left(\cos\omega t + \cos(\omega t+\delta)\right) + B_{ij}\left(\sin\omega t + \sin(\omega t+\delta)\right)\right]
+\]
+\[
+= 2\cos\frac{\delta}{2}\,q_0\left[A_{ij}\cos\left(\omega t + \frac{\delta}{2}\right) + B_{ij}\sin\left(\omega t + \frac{\delta}{2}\right)\right]
+\]
+功率正比于振幅平方
+\[
+F(\delta) = 4\cos^{2}\frac{\delta}{2}\,F_0, \quad F_0 = \frac{2Gq_0^{2}\omega^{6}}{5c^{5}}
+\]
+当 $\delta = 0 \pmod{2\pi}$：$F = 4F_0$，两项同相，振幅相加
+
+当 $\delta = \pi \pmod{2\pi}$：$F = 0$，完全相消
+
+当 $\delta = \pm\pi/2$：$F = 2F_0$，交叉项为零，两功率相加
+
+随机相位的情形：$F = F_0 + F_0 + 2F_0\langle\cos\delta\rangle$。只要在观测时标内 $\delta$ 遍历 $0 \sim 2\pi$ 且分布均匀，交叉项消失，$F = 2F_0$
+
+
+
+### 弹簧振子的引力波（选做）
+
+两个质量为 $m_1, m_2$ 的质点由一根轻弹簧连接，沿 $z$ 轴运动，系统质心静止。弹簧的平衡长度为 $d_0 > 0$、劲度系数为 $k$，相对分离为
+
+\[
+d(t) = d_0 + a\cos\Omega t, \qquad 0 < a < d_0, \qquad \Omega^2 = \frac{k}{\mu}, \qquad \mu = \frac{m_1m_2}{m_1 + m_2}.
+\]
+
+两质点间的自引力相对弹力可忽略。系统孤立且作慢运动。取 $a\Omega \ll c$、$\Omega d_0 \ll c$，并使弹性内能相对 $m_1c^2$, $m_2c^2$ 很小。在领先质量四极阶用两质点的静质量计算 $Q_{ij}$，弹簧负责系统内的应力和动量交换。辐射反作用在一个振动周期内可忽略。
+
+观察者位于波区，距离 $r \gg c/\Omega$，方向为 $(\theta, \phi)$，偏振基取通常的球坐标单位矢量 $(e_\theta, e_\phi)$，并定义
+
+\[
+e_+ = e_\theta \otimes e_\theta - e_\phi \otimes e_\phi, \qquad e_\times = e_\theta \otimes e_\phi + e_\phi \otimes e_\theta, \qquad h_A = \frac{1}{2}e^{ij}_A h^{\mathrm{TT}}_{ij}.
+\]
+
+(a) (3分) 写出两质点在质心系中的位置及完整的 $Q_{ij}(t)$，说明单独取其中一个质点为什么不足以描述本题的孤立辐射源。
+
+质心系中（$M = m_1+m_2$，相对分离沿 $z$ 轴）
+\[
+\mathbf{r}_1 = -\frac{m_2}{M}\,d\,\hat{z}, \quad \mathbf{r}_2 = +\frac{m_1}{M}\,d\,\hat{z} 
+\]
+\[
+Q_{ij} = \sum_a m_a\left(r_{ai}r_{aj} - \frac{1}{3}r_a^{2}\delta_{ij}\right)
+= \frac{m_1m_2^{2} + m_2m_1^{2}}{M^{2}}\,d^{2}\left(\hat{z}_i\hat{z}_j - \frac{1}{3}\delta_{ij}\right)
+= \mu d^{2}\left(\hat{z}_i\hat{z}_j - \frac{1}{3}\delta_{ij}\right)
+\]
+即 $Q_{zz} = \frac{2}{3}\mu d^{2}$、$Q_{xx} = Q_{yy} = -\frac{1}{3}\mu d^{2}$，其余分量为零。
+
+单独取一个质点不够的原因是孤立源的辐射由整个质量分布的总四极矩决定，两个质点都贡献。只用其中一个质点会得到 $m_1(m_2d/M)^{2} = \mu^{2}d^{2}/m_1$ 这样的量，缺少另一个质点的部分。
+
+
+
+(b) (4分) 用四极矩公式求 $h_+(t, r, \theta, \phi)$ 与 $h_\times(t, r, \theta, \phi)$，保留 $d(t)^2$ 中的全部时间依赖。列出出现的两个频率及其振幅之比，判断在 $a/d_0 \ll 1$ 时哪个分量占主导。若只保留振幅 $a$ 的一次项，会丢失哪一部分？
+
+对 $Q_{ij} = f(t)\left(\hat{z}_i\hat{z}_j - \delta_{ij}/3\right)$（$f = \mu d^{2}$）作 TT 投影
+\[
+(\Lambda \hat{z}\hat{z})_{\theta\theta} = \frac{1}{2}\sin^{2}\theta, \quad
+(\Lambda \hat{z}\hat{z})_{\phi\phi} = -\frac{1}{2}\sin^{2}\theta, \quad
+(\Lambda \hat{z}\hat{z})_{\theta\phi} = 0
+\]
+迹的部分被 $\Lambda$ 消掉，所以 $-\delta_{ij}/3$ 不出现。于是
+\[
+h^{\mathrm{TT}}_{ij} = \frac{2G}{c^{4}r}(\Lambda Q)_{ij}
+\;\Longrightarrow\;
+h_+ = \frac{1}{2}\left[h_{\theta\theta} - h_{\phi\phi}\right] = \frac{G}{c^{4}r}\,f''(t - r/c)\,\sin^{2}\theta
+\]
+\[
+h_+ = \frac{G\mu}{c^{4}r}\,\frac{\mathrm{d}^{2}}{\mathrm{d}t^{2}}\left[d(t)^{2}\right]\sin^{2}\theta,
+\quad h_\times = 0
+\]
+$h_\times = 0$ 是因为源绕 $z$ 轴对称，只激发 $e_+$ 模式。保留 $d(t)^{2}$ 的全部时间依赖得到
+
+\[
+d^{2} = d_0^{2} + \frac{a^{2}}{2} + 2d_0a\cos\Omega t + \frac{a^{2}}{2}\cos 2\Omega t
+\]
+\[
+\frac{\mathrm{d}^{2}}{\mathrm{d}t^{2}}\left(d^{2}\right) = -2d_0a\Omega^{2}\cos\Omega t - 2a^{2}\Omega^{2}\cos 2\Omega t
+\]
+\[
+h_+ = -\frac{2G\mu\Omega^{2}a}{c^{4}r}\sin^{2}\theta\left[d_0\cos\Omega(t - r/c) + a\cos 2\Omega(t - r/c)\right]
+\]
+两个频率是 $\Omega$ 与 $2\Omega$，振幅比
+\[
+\frac{A_{2\Omega}}{A_{\Omega}} = \frac{a}{d_0}
+\]
+$a/d_0 \ll 1$ 时 $\Omega$ 分量主导。
+
+若只保留振幅 $a$ 的一次项：丢掉 $d^{2}$ 中的 $a^{2}/2$ 常数与 $(a^{2}/2)\cos 2\Omega t$，也就是丢掉二次谐波 $2\Omega$ 分量，以及四极矩的一个常数偏移。二次谐波虽小 $a/d_0$ 倍，却是这个源唯一的非刚性特征。
+
+
+
+(c) (3分) 求周期平均总功率，并将两个谐波的贡献分别写出。由 $E_{\mathrm{osc}} = \frac{1}{2}ka^2$ 估计 $E_{\mathrm{osc}}/F$，说明它与瞬时振幅衰减时标 $a/|\dot{a}|$ 的关系，并写出忽略单周期辐射反作用需要满足的条件。
+
+$Q_{ij}$ 的无迹形式给出 $Q^{(3)}_{ij}Q^{(3)}_{ij} = \frac{2}{3}\left[\frac{\mathrm{d}^{3}}{\mathrm{d}t^{3}}(d^{2})\right]^{2}$，所以
+\[
+F = \frac{G}{5c^{5}}\left\langle Q^{(3)}_{ij}Q^{(3)}_{ij}\right\rangle
+= \frac{2G\mu^{2}}{15c^{5}}\left\langle \left[\frac{\mathrm{d}^{3}}{\mathrm{d}t^{3}}(d^{2})\right]^{2}\right\rangle
+\]
+\[
+\frac{\mathrm{d}^{3}}{\mathrm{d}t^{3}}\left(d^{2}\right) = 2d_0a\Omega^{3}\sin\Omega t + 4a^{2}\Omega^{3}\sin 2\Omega t
+\]
+\[
+\left\langle\left[\frac{\mathrm{d}^{3}}{\mathrm{d}t^{3}}(d^{2})\right]^{2}\right\rangle
+= \Omega^{6}\left(2d_0^{2}a^{2} + 8a^{4}\right)
+\]
+其中交叉项 $\langle \sin\Omega t\,\sin 2\Omega t\rangle = 0$。因此
+\[
+F = \frac{4G\mu^{2}\Omega^{6}}{15c^{5}}\left(d_0^{2}a^{2} + 4a^{4}\right) = F_{\Omega} + F_{2\Omega}
+\]
+\[
+F_{\Omega} = \frac{4G\mu^{2}\Omega^{6}d_0^{2}a^{2}}{15c^{5}}, \quad
+F_{2\Omega} = \frac{16G\mu^{2}\Omega^{6}a^{4}}{15c^{5}}, \quad
+\frac{F_{2\Omega}}{F_{\Omega}} = 4\left(\frac{a}{d_0}\right)^{2}
+\]
+
+由 $E_{\mathrm{osc}} = \frac{1}{2}ka^{2} = \frac{1}{2}\mu\Omega^{2}a^{2}$
+\[
+\frac{E_{\mathrm{osc}}}{F} = \frac{15c^{5}}{8G\mu\Omega^{4}\left(d_0^{2} + 4a^{2}\right)}
+\approx \frac{15c^{5}}{8G\mu\Omega^{4}d_0^{2}} \quad (a \ll d_0)
+\]
+能量守恒要求 $\mathrm{d}E_{\mathrm{osc}}/\mathrm{d}t = \mu\Omega^{2}a\dot{a} = -F$，所以
+\[
+\dot{a} = -\frac{F}{\mu\Omega^{2}a}, \quad
+\frac{a}{|\dot{a}|} = \frac{\mu\Omega^{2}a^{2}}{F} = \frac{2E_{\mathrm{osc}}}{F}
+\]
+即 $a/|\dot{a}|$ 是 $E_{\mathrm{osc}}/F$ 的两倍。忽略单周期辐射反作用的条件是振幅在一个周期内的相对变化远小于 $1$
+
+\[
+\frac{|\dot{a}|}{a}\cdot\frac{2\pi}{\Omega} = \frac{\pi F}{E_{\mathrm{osc}}\Omega} \ll 1
+\]
+即 $\frac{E_{\rm osc}}{F} \gg \frac{\pi}{\Omega}$ 
+\[
+\frac{15c^{5}}{8G\mu\Omega^{4}d_0^{2}} \gg \frac{\pi}{\Omega}
+\]
+
+\[
+\Omega \ll \left(\frac{15c^{5}}{8G\pi \mu d_0^{2}}\right)^{1/3}
+\]
+
+
+
