@@ -704,5 +704,254 @@ Fast Radio Burst
 
 
 
-## 黑洞物理学
+## 恒星级黑洞
 
+### X射线双星
+
+#### 低质量X射线双星（LMXBs）
+
+伴星质量小（<~3倍太阳质量）
+
+洛希瓣超流（RLOF），稳定吸积，X射线强于光学辐射，寿命长（ $10^{7}-10^{9}$年）；
+
+已知绝大多数双星中黑洞（或候选体）属于此类。
+
+#### 大质量X射线双星（HMXBs）
+
+伴星质量大 (>~3倍太阳质量，一般为OB型星/超巨星， $>10M_{\text{sun}}$)；
+
+星风主导的吸积，光学辐射强于X射线辐射，寿命短（10^{5}-10^{7}年）；
+
+仅个别黑洞X射线双星属于此类。
+
+### 黑洞吸积：吸积率和能量转化率
+
+假设球对称吸积（总角动量为零的吸积）
+
+考虑温度T的介质处于质量M天体的引力场，可定义吸积半径 $R_{a}$，此处粒子（热运动）动能与引力势能之和为零。
+
+$$
+k T-\frac{G M m}{R_{\mathrm{a}}}\approx0\rightarrow R_{\mathrm{a}}\approx\frac{G M}{k T/m}\approx\frac{G M}{c_{\mathrm{s}}^{2}}
+$$
+
+此处 $c_{s}=\sqrt{P/\rho}$是介质声速。Bondi吸积率： $\dot{M} \approx \pi R_{a}^{2} c_{s}\rho$如介质有运动速度V（总角动量仍为零），用 $\sqrt{c_s^2 + V^2}$代替 $c_s$.
+
+例如HMXB星风吸积，孤立黑洞的吸积等。
+
+辐射压与引力平衡 $\rightarrow$爱丁顿光度
+
+$$
+L_{\mathrm{E d d}}\equiv\frac{4\pi G M m_{p}c}{\sigma_{T}}\approx\left\{\begin{aligned}&3\times10^{4}\left(\frac{M}{M_{\odot}}\right)L_{\odot}\\ &10^{38}\left(\frac{M}{M_{\odot}}\right)\mathrm{e r g/s}\end{aligned}\right.
+$$
+
+爱丁顿吸积率
+
+$$
+\dot{M}_{\mathrm{E d d}}\equiv\frac{4\pi G M m_{p}}{\epsilon\sigma_{T}c}\approx10^{-8}\left(\frac{\epsilon}{0.1}\right)^{-1}\left(\frac{M}{M_{\odot}}\right)\frac{M_{\odot}}{\mathrm{y r}}\\
+$$
+其中 $\epsilon$ 为吸积的能量转化率。
+
+### 辐射机制
+
+若引力能转化为一个光子（非热辐射极限）
+
+$$
+e_{1}\approx\frac{G M m_{\mathrm{p}}}{R}=137\Bigg(\frac{M}{M_{\odot}}\Bigg)\Bigg(\frac{R}{10\mathrm{k m}}\Bigg)^{-1}\mathrm{M e V}
+$$
+
+若引力能以黑体辐射形式释放（热辐射极限）
+
+$$
+e_{2}\approx k\left(\frac{L}{4\pi R^{2}\sigma}\right)^{1/4}=1.7\left(\frac{L}{L_{\mathrm{E d d}}}\right)^{1/4}\left(\frac{R}{10\mathrm{k m}}\right)^{-1/2}\mathrm{k e V}
+$$
+
+实际情况下，吸积粒子具有不充分的热化
+
+$$
+e_{2}<h\nu<e_{1}
+$$
+
+中子星/黑洞吸积产生高能辐射（X射线或 $\gamma$射线）
+
+### 黑洞吸积盘及分类
+
+#### 吸积盘的分类依据
+
+盘的几何特性：盘厚度相较盘径向的延展 (aspect ratio, H/r);
+
+盘的光学特性：盘厚度相较光子的平均自由程大小；
+
+<table><tr><td>种类</td><td>几何特性</td><td>光学特性</td></tr><tr><td>alpha
+  盘</td><td>薄</td><td>厚</td></tr><tr><td>SLE盘</td><td>薄</td><td>薄</td></tr><tr><td>slim盘</td><td>厚</td><td>厚</td></tr><tr><td>ADAF盘</td><td>厚</td><td>薄</td></tr></table>
+
+#### 标准吸积模型
+
+如果吸积能完全以黑体辐射形式释放
+
+$$
+T_{\mathrm{e f f}}\approx\left(\frac{G M\dot{M}}{4\pi\sigma r^{3}}\right)^{1/4}\propto r^{-3/4}
+$$
+
+考虑吸积盘的稳定性后
+
+$$
+\sigma T_{\mathrm{e f f}}^{4}=\frac{3G M\dot{M}}{8\pi r^{3}}\Biggl[1-\Biggl(\frac{r_{\mathrm{i n}}}{r}\Biggr)^{1/2}\Biggr]
+$$
+边缘：几何薄，光学厚 -> 黑体谱
+
+中心：类似晕，光子没有办法充分热化，光学薄 -> 幂律谱
+
+吸积盘总的热辐射
+$$
+{\cal L}_{\mathrm{d i s k}}=\int_{r_{\mathrm{i n}}}^{\infty}\sigma T_{\mathrm{e f f}}^{4}\cdot4\pi r d r=\frac{1}{2}\frac{G M\dot{M}}{r_{\mathrm{i n}}}
+$$
+剩下一半引力势能在中子星表面剧烈释放，而黑洞表面直接落入视界
+
+### 黑洞的 Mass Distribution
+
+X射线双星中的黑洞：质量集中在~5-10  $M_{\odot}$
+
+→黑洞质量间隙：
+
+低质量间隙（ $\sim2-5 M_{\odot}$）——最大质量中子星和最小质量黑洞之间存在“鸿沟”？
+
+高质量间隙（ $\sim50-130 M_{\odot}$）——对不稳定超新星爆发。
+
+高质量间隙来源：对不稳定性（pair instability）， $\gamma \rightarrow e^{-} + e^{+}$
+
+高能光子产生正负电子对 $\rightarrow$辐射压降低 $\rightarrow$引力塌缩，热核反应增强 $\rightarrow$更多高能光子产生...
+
+对不稳定性超新星爆发无致密星遗留。
+
+（微）引力透镜方法探测流浪黑洞。
+
+
+
+## 类星体和 AGN
+
+Carl Seyfert (1943)
+
+部分旋臂星系的核球区域存在明亮的氢发射线，线宽可达8500 km/s!
+
+~1-10%的星系为塞弗特星系。
+
+![image-20261130200047549](./Black%20Hole%20and%20Compact%20Objects.assets/image-20261130200047549.png)
+
+类星体的红移是宇宙学红移：不是多普勒，不然有蓝移；不是引力，不然会有对应展宽
+
+宇宙学距离的类星体意味着什么？
+
+距离远：
+
+$$
+D=\frac{cz}{H_{0}}\approx680\left(\frac{z}{0.158}\right)\left(\frac{H_{0}}{70\mathrm{k m}\mathrm{s}^{-1}\mathrm{M p c}^{-1}}\right)^{-1}\mathrm{M p c}
+$$
+
+远大于塞弗特星系距离 (~10Mpc) !
+
+光度大： $L \sim 10^{45-46}$ erg/s，与整个星系的亮度相当或更亮!
+
+### AGN 的观测性质
+
+光度极高，最高可达 $10^{48} erg/s$
+
+发射区域极小，约 $10^{-3}$ pc（由光变时标确定）
+
+在电磁波各个波段（从射电到伽马）都有辐射
+
+光度存在宇宙学演化
+
+### AGN 的统一模型
+
+超大质量黑洞：中心引擎；
+
+吸积盘：薄盘（几何薄光学厚），辐射峰值在UV波段；
+
+热冕：光学薄，高能辐射（X射线）；
+
+宽线区（BLR）/窄线区（NLR）：距离黑洞近/远、电子密度高/低，气体云团组成的区域 → 决定塞弗特星系类别；
+
+尘埃环（dust torus）：吸积盘外围（几何厚），红外辐射；
+
+（相对论性）喷流（jet，~10%）：辐射覆盖包括射电在内的多个波段 → 决定射电辐射与否
+
+![image-20261130201218938](./Black%20Hole%20and%20Compact%20Objects.assets/image-20261130201218938.png)
+
+电子同步辐射→射电波段辐射
+
+$$
+\nu=\frac{1}{2\pi}\frac{eB}{\gamma m_{e}c}\approx100\gamma^{-1}\left(\frac{B}{1G}\right)MHz
+$$
+
+#### 黑洞喷流的视超光速运动
+
+喷流的自行速度：
+
+$$
+\frac{v^{\prime}}{c}=\frac{\beta\sin\theta}{1-\beta\cos\theta}\leq\beta\gamma
+$$
+
+极值： $\cos\theta_{\max}=\beta$
+
+### 谱线
+
+热冕（ADAF，几何厚光学薄）产生幂律谱的非热辐射：逆康普顿散射。
+
+高能光子经（较冷）吸积盘反射，产生的反射能谱含有多条特征发射线，以铁K-alpha线最为显著。
+
+### 测量 AGN 中 SMBH 的质量
+
+#### 反响映射法
+
+$$
+M_{\mathrm{BH}}=f\frac{v_{\mathrm{BLR}}^{2}R_{\mathrm{BLR}}}{G}
+$$
+
+宽线区：Broad-Line Region (BLR)
+
+ $v_{BLR}$：宽线区的线宽
+
+ $f$：线性系数， $\sim1$，取决于几何和动力学模型
+
+$R_{BLR}$：宽线区的尺度
+
+$$
+R_{_{BLR}}=c\cdot\tau
+$$
+
+利用AGN的时变特征，测量连续谱和线谱之间的时间延迟 $\tau$
+
+
+
+## 临近宇宙的超大质量黑洞
+
+### 临近宇宙有多少 SMBH
+
+SMBH主要以吸积来获得质量 $\rightarrow$AGN光度正比于SMBH的质量增长速度 $\rightarrow$从AGN辐射的能量密度，可以估计SMBH的质量密度（Soltan论据）
+
+$$
+\rho_{\mathrm{SMBH}}^{\mathrm{QSO}}=\int_{0}^{\infty}dt\int_{0}^{\infty}\frac{(1-\epsilon)L}{\epsilon c^{2}}\Phi(L,t)dL
+$$
+星系的空间数密度：
+
+$$
+n_{\mathrm{Gal}}\approx6\times10^{-3}\mathrm{M p c}^{-3}
+$$
+
+星系光度服从Schechter函数分布（幂律函数+指数截断）；假定所有星系都与银河系质量类似。
+
+平均每个星系的SMBH质量为
+
+$$
+\mathrm{\frac{\rho_{SMBH}}{n_{Gal}}}\approx7\times10^{7}\mathrm{M_{\odot}}
+$$
+
+几乎每个星系都应该存在超大质量黑洞！
+
+### 对临近 SMBH 的搜索
+
+势力范围大约
+\[
+r_{\rm infl} \equiv \frac{GM_{\rm BH}}{\sigma^{2}} \approx 1 - 100 \, \rm pc
+\]
+需要极高的空间分辨率

@@ -609,13 +609,62 @@ T = \frac{P^{2} - P_{0}^{2}}{2P\dot{P}}.
 $$
 若 $P \gg P_{0}$，则有特征年龄 $T = \dfrac{P}{2\dot{P}}$。
 
+直接积分
+\[
+P = \frac{C}{\dot{P}}
+\]
+
+\[
+P \dd{P} = C \dd{t}
+\]
+
+积分结果是
+\[
+\frac{P_{0}^{2} - P^{2}}{2} = P \dot{P} T
+\]
+所以
+\[
+T = \frac{P^{2} - P_{0}^{2}}{2 P \dot{P}}
+\]
+若 $P \gg P_{0}$，则有特征年龄 $T = \dfrac{P}{2\dot{P}}$。
+
+
+
 b) 文件 [PSR_PPdot.csv](./Black%20Hole%20and%20Compact%20Objects%20Homework.assets/PSR_PPdot.csv)包含了已知脉冲星的自转周期和周期变慢速率。请作图画出脉冲星的“赫罗图”（参见“脉冲星”一讲课件）。请注意作图规范。
+
+![image-20261123115625933](./Black%20Hole%20and%20Compact%20Objects%20Homework.assets/image-20261123115625933.png)
 
 c) 选取脉冲星的典型物理参数（半径 $R = 10\ \mathrm{km}$，质量 $M = 1.4M_{\odot}$，磁倾角 $\alpha = 90^{\circ}$），写出特征年龄、自旋减慢光度和最低磁场强度随自转周期和周期变慢速率的表达式。在脉冲星“赫罗图”上标示出以下特征线：
 
 -   i. 特征年龄为 $10^{3}$、$10^{7}$、$10^{10}$ 年；
 -   ii. 自旋减慢光度为 $10^{30}$、$10^{34}$、$10^{38}\ \mathrm{erg/s}$；
 -   iii. 最低磁场强度为 $10^{8}$、$10^{10}$、$10^{12}$、$10^{14}$ 高斯。
+
+特征年龄随着自转周期以及变慢速率的关系是 $T = \dfrac{P}{2\dot{P}}$，关于特征年龄的特征线可以按照该关系标注
+
+自旋减慢光度关于自转周期以及变慢速率的关系是
+\[
+\dot{E}_{\rm rot} = - I \Omega \dot{\Omega} = \frac{2}{5} M R^{2} \frac{4 \pi^{2}}{P^{3}} \dot{P}
+\]
+
+
+根据自转供能模型，最低磁场强度和自转周期以及变慢速率的关系是（假设磁倾角为 $\frac{\pi}{2}$）
+\[
+\frac{2}{5} M R^{2} \frac{4 \pi^{2}}{P^{3}} \dot{P} = \frac{2}{3c^{3}}B^{2}R^{6} \frac{(2 \pi)^{4}}{P^{4}}
+\]
+得到
+\[
+B_{\rm min} = \sqrt{\frac{3 c^{3}}{5}\frac{M P  \dot{P}}{4 \pi^{2} R^{4}}}
+\]
+以下三张脉冲星“赫罗图”采用相同的样本和坐标范围，分别绘出等特征年龄线、等自旋减慢光度线和等最低磁场强度线。
+
+![脉冲星赫罗图上的等特征年龄线](./Black%20Hole%20and%20Compact%20Objects%20Homework.assets/pulsar-hr-characteristic-age.png)
+
+![脉冲星赫罗图上的等自旋减慢光度线](./Black%20Hole%20and%20Compact%20Objects%20Homework.assets/pulsar-hr-spin-down-luminosity.png)
+
+![脉冲星赫罗图上的等最低磁场强度线](./Black%20Hole%20and%20Compact%20Objects%20Homework.assets/pulsar-hr-minimum-magnetic-field.png)
+
+绘图代码见 [Jupyter Notebook](./Black%20Hole%20and%20Compact%20Objects%20Homework.assets/ns-HR-diagram.ipynb)。
 
 
 
@@ -663,16 +712,32 @@ t_{\mathrm{ev}} = 5120\pi t_{P}\left(\frac{M}{m_{P}}\right)^{3}.
 $$
 其中 $t_{P}$ 和 $m_{P}$ 分别为普朗克时间和普朗克质量。
 
+黑洞的蒸发可以用以下方程描述
+\[
+\dot{M} c^{2} = - 4 \pi R_{\rm BH}^{2} \sigma \left(\frac{\hbar c^{3}}{8 \pi G k M}\right)^{4}
+\]
+带入史瓦西的
+\[
+R_{\rm BH} = \frac{2 G M}{c^{2}}
+\]
+所以
+\[
+\dot{M} = 
+\]
+
+
 
 
 4. 处于稳态的黑洞吸积盘中，半径 $r$ 处的温度满足
 $$
-\sigma T_{\mathrm{eff}}^{4} \propto r^{-3}\left[1 - \left(\frac{r_{\mathrm{in}}}{r}\right)^{1/2}\right].
+\sigma T_{\mathrm{eff}}^{4} \propto r^{-3}\left[1 - \left(\frac{r_{\mathrm{in}}}{r}\right)^{1/2}\right]
 $$
 数值计算一个从 $r_{\mathrm{in}}$ 延伸到 $1000r_{\mathrm{in}}$ 的吸积盘的黑体谱。请注意作图规范，并提供相关可执行的计算程序（如 Jupyter Notebook）。已知给定温度 $T_{\mathrm{eff}}$ 的黑体辐射率随频率的关系由普朗克公式给出
 $$
-B_{\nu} \propto \frac{\nu^{3}}{\exp\left(h\nu/kT_{\mathrm{eff}}\right) - 1}.
+B_{\nu} \propto \frac{\nu^{3}}{\exp\left(h\nu/kT_{\mathrm{eff}}\right) - 1}
 $$
+
+
 
 
 
@@ -687,5 +752,4 @@ b) 请结合课程讲授内容和你所了解的其他内容，简单列举并�
 
 
 6. （附加题，+20 分）该 Jupyter Notebook（`ns-eos.ipynb`）给出了 cgs 单位制下中子星的“Sly”状态方程。其中采用了 [Read et al. (2009)](./Black%20Hole%20and%20Compact%20Objects%20Homework.assets/read-2009-eos-parametrization.pdf) 文章对中子星状态方程的参数化表达。请基于此程序并结合 PYTOV 程序（`PYTOV/PYTOV.py`），计算出四种状态方程（Sly, AP4, WFF3, WFF1）以及这些状态方程所对应的中子星质量-半径关系。相关参数见 Read et al. (2009) 文章的表格三。本题目的解答结果应以 Jupyter Notebook 形式提交。
-
 

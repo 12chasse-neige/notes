@@ -387,6 +387,9 @@ export default defineConfig({
   title: 'Chasse_neige',
   description: 'A personal notebook of physics, mathematics, and code.',
   buildConcurrency: 8,
+  // Notebooks are plain attachments, not pages: VitePress otherwise treats an
+  // `.ipynb` target as a route and reports it as a dead link.
+  ignoreDeadLinks: [/\.ipynb$/],
 
   vite: {
     build: {
