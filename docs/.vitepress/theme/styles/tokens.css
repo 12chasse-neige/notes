@@ -38,9 +38,9 @@
 
 :root {
   color-scheme: light;
-  --font-display: 'IM Fell English', 'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', Georgia, serif;
+  --font-display: 'IM Fell English', 'LXGW WenKai GB Screen', 'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', Georgia, serif;
   --font-sc: 'IM Fell English SC', var(--font-display);
-  --font-serif: 'IM Fell DW Pica', 'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', Georgia, serif;
+  --font-serif: 'IM Fell DW Pica', 'LXGW WenKai GB Screen', 'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', Georgia, serif;
   --font-sans: system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif;
   --font-mono: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
 

@@ -1,7 +1,8 @@
 # Fonts
 
-This directory contains the Latin subsets used by the site. All families are
-licensed under the SIL Open Font License 1.1.
+This directory contains the Latin subsets used by the site, alongside bundled
+CJK webfont slices for Chinese typography. All families are licensed under the
+SIL Open Font License 1.1.
 
 - **IM Fell Types (IM Fell English, IM Fell English SC, IM Fell DW Pica)** —
   Copyright Igino Marini (https://iginomarini.com/fell/). See `OFL-IMFell.txt`.
@@ -9,7 +10,11 @@ licensed under the SIL Open Font License 1.1.
   (https://github.com/CatharsisFonts/Cormorant). See `OFL-Cormorant.txt`.
 - **Newsreader** — Copyright 2020 The Newsreader Project Authors
   (https://github.com/productiontype/Newsreader). See `OFL-Newsreader.txt`.
+- **LXGW WenKai GB Screen (霞鹜文楷 GB 屏幕阅读版)** —
+  Copyright LXGW / Fontworks Inc. (https://github.com/lxgw/LxgwWenKai-Screen).
+  Delivered as build-time `unicode-range` WOFF2 subsets via the
+  `lxgw-wenkai-screen-web` npm package.
 
-The files are served locally so the site does not depend on a third-party font
-CDN at runtime. CJK glyphs intentionally fall back to the reader's system serif
-face (Songti SC, Noto Serif CJK, Source Han Serif, SimSun, …).
+The fonts are self-hosted in the VitePress build output so the site does not
+depend on any third-party font CDN at runtime. Rare or unsupported CJK glyphs
+still fall back gracefully to the reader's system fonts.

@@ -1,6 +1,7 @@
 import DefaultTheme from 'vitepress/theme'
 import Layout from './Layout.vue' // Import custom layout
 import RecentProjects from './components/RecentProjects.vue'
+import 'lxgw-wenkai-screen-web/lxgwwenkaigbscreen/result.min.css'
 import './styles/style.css'
 import { Theme } from 'vitepress'
 
