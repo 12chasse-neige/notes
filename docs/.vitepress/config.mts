@@ -400,8 +400,15 @@ export default defineConfig({
 
   head: [
     ['link', { rel: 'icon', href: '/notes/favicon.ico' }],
+    ['meta', { name: 'color-scheme', content: 'light dark' }],
+    ['meta', { name: 'darkreader-lock' }],
     ['meta', { name: 'theme-color', media: '(prefers-color-scheme: light)', content: '#e5d3b3' }],
     ['meta', { name: 'theme-color', media: '(prefers-color-scheme: dark)', content: '#19130d' }],
+    [
+      'script',
+      { id: 'sync-theme-state' },
+      `(()=>{try{const e=localStorage.getItem("vitepress-theme-appearance")||"auto",a=window.matchMedia("(prefers-color-scheme: dark)").matches,d=!e||e==="auto"?a:e==="dark";document.documentElement.dataset.theme=d?"dark":"light";let m=document.querySelector('meta[name="theme-color"][data-dynamic]');if(!m){document.querySelectorAll('meta[name="theme-color"]').forEach(n=>n.remove());m=document.createElement("meta");m.name="theme-color";m.dataset.dynamic="true";document.head.appendChild(m)}m.content=d?"#19130d":"#e5d3b3"}catch{}})();`
+    ],
     [
       'link',
       {

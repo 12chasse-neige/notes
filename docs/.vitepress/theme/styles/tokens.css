@@ -63,10 +63,15 @@
   --deckle-mid: rgba(126, 84, 36, 0.14);
   --ink-blend: multiply;
   --paper-texture: url('/parchment/light-heavy.webp');
-  --vignette: radial-gradient(ellipse 52% 44% at 18% 22%, rgba(255, 248, 232, 0.24), transparent 70%),
-    radial-gradient(ellipse 46% 50% at 82% 68%, rgba(146, 98, 44, 0.13), transparent 72%),
-    radial-gradient(ellipse 38% 34% at 74% 16%, rgba(138, 88, 38, 0.1), transparent 68%),
-    radial-gradient(ellipse 92% 88% at 50% 50%, transparent 52%, var(--deckle-mid) 80%, var(--deckle-outer) 100%);
+  --vignette: linear-gradient(
+    90deg,
+    var(--deckle-outer) 0%,
+    var(--deckle-mid) 6%,
+    transparent 16%,
+    transparent 84%,
+    var(--deckle-mid) 94%,
+    var(--deckle-outer) 100%
+  );
   --vignette-edge: inset 0 0 130px rgba(76, 43, 13, 0.38), inset 0 0 36px rgba(58, 31, 8, 0.26);
   --shadow-s: 0 2px 8px rgba(42, 24, 8, 0.16);
   --shadow-m: 0 14px 32px -12px rgba(42, 24, 8, 0.42);
@@ -187,8 +192,15 @@
   --deckle-mid: rgba(10, 7, 4, 0.32);
   --ink-blend: normal;
   --paper-texture: url('/parchment/dark-heavy.webp');
-  --vignette: radial-gradient(ellipse 58% 48% at 50% 26%, rgba(232, 182, 102, 0.075), transparent 68%),
-    radial-gradient(ellipse 92% 88% at 50% 50%, transparent 48%, var(--deckle-mid) 78%, var(--deckle-outer) 100%);
+  --vignette: linear-gradient(
+    90deg,
+    var(--deckle-outer) 0%,
+    var(--deckle-mid) 7%,
+    transparent 18%,
+    transparent 82%,
+    var(--deckle-mid) 93%,
+    var(--deckle-outer) 100%
+  );
   --vignette-edge: inset 0 0 145px rgba(0, 0, 0, 0.76), inset 0 0 36px rgba(0, 0, 0, 0.5);
   --shadow-s: 0 2px 8px rgba(0, 0, 0, 0.38);
   --shadow-m: 0 14px 32px -12px rgba(0, 0, 0, 0.7);
@@ -234,6 +246,83 @@
   --vp-local-search-highlight-text: var(--ink);
 }
 
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+    --paper-base: #1a140e;
+    --paper-surface: rgba(36, 28, 20, 0.76);
+    --paper-soft: #292017;
+    --paper-slip: #241c14;
+    --paper-header: rgba(25, 19, 13, 0.91);
+    --ink: #e8d9be;
+    --ink-2: #bca889;
+    --ink-3: #aa9475;
+    --rubric: #e2826d;
+    --rubric-soft: rgba(217, 116, 93, 0.14);
+    --prussian: #82b0ba;
+    --olive: #a6b278;
+    --amber-wash: rgba(208, 155, 68, 0.26);
+    --rule: rgba(232, 217, 190, 0.18);
+    --rule-strong: rgba(232, 217, 190, 0.4);
+    --deckle-outer: rgba(4, 3, 2, 0.72);
+    --deckle-mid: rgba(10, 7, 4, 0.32);
+    --ink-blend: normal;
+    --paper-texture: url('/parchment/dark-heavy.webp');
+    --vignette: linear-gradient(
+      90deg,
+      var(--deckle-outer) 0%,
+      var(--deckle-mid) 7%,
+      transparent 18%,
+      transparent 82%,
+      var(--deckle-mid) 93%,
+      var(--deckle-outer) 100%
+    );
+    --vignette-edge: inset 0 0 145px rgba(0, 0, 0, 0.76), inset 0 0 36px rgba(0, 0, 0, 0.5);
+    --shadow-s: 0 2px 8px rgba(0, 0, 0, 0.38);
+    --shadow-m: 0 14px 32px -12px rgba(0, 0, 0, 0.7);
+
+    --vp-c-bg: var(--paper-base);
+    --vp-c-bg-alt: var(--paper-slip);
+    --vp-c-bg-elv: var(--paper-slip);
+    --vp-c-bg-soft: var(--paper-soft);
+    --vp-c-bg-mute: var(--paper-soft);
+    --vp-c-text-1: var(--ink);
+    --vp-c-text-2: var(--ink-2);
+    --vp-c-text-3: var(--ink-3);
+    --vp-c-divider: var(--rule);
+    --vp-c-border: var(--rule);
+    --vp-c-gutter: var(--rule);
+    --vp-c-neutral: var(--ink);
+    --vp-c-neutral-inverse: var(--paper-slip);
+    --vp-c-default-1: rgba(232, 217, 190, 0.28);
+    --vp-c-default-2: rgba(232, 217, 190, 0.18);
+    --vp-c-default-3: rgba(232, 217, 190, 0.12);
+    --vp-c-default-soft: rgba(232, 217, 190, 0.1);
+    --vp-c-warning-1: #dca652;
+    --vp-c-warning-2: #e2b46a;
+    --vp-c-warning-3: #c48e3a;
+    --vp-c-warning-soft: rgba(208, 155, 68, 0.16);
+    --vp-input-border-color: var(--rule-strong);
+    --vp-input-bg-color: var(--paper-slip);
+    --vp-input-switch-bg-color: rgba(232, 217, 190, 0.16);
+    --vp-backdrop-bg-color: rgba(5, 3, 2, 0.72);
+    --vp-nav-bg-color: var(--paper-header);
+    --vp-nav-screen-bg-color: var(--paper-slip);
+    --vp-local-nav-bg-color: var(--paper-header);
+    --vp-sidebar-bg-color: var(--paper-slip);
+    --vp-code-block-bg: var(--paper-surface);
+    --vp-code-bg: var(--rubric-soft);
+    --vp-code-color: var(--prussian);
+    --vp-code-copy-code-bg: var(--paper-slip);
+    --vp-code-copy-code-hover-bg: var(--paper-soft);
+    --vp-local-search-bg: var(--paper-slip);
+    --vp-local-search-result-selected-bg: var(--rubric-soft);
+    --vp-local-search-result-selected-border: var(--rubric);
+    --vp-local-search-highlight-bg: var(--amber-wash);
+    --vp-local-search-highlight-text: var(--ink);
+  }
+}
+
 @media (max-width: 767px) {
   :root {
     --deckle-outer: rgba(88, 54, 20, 0.14);
@@ -245,6 +334,14 @@
     --deckle-outer: rgba(4, 3, 2, 0.42);
     --deckle-mid: rgba(10, 7, 4, 0.16);
     --vignette-edge: inset 0 0 32px rgba(0, 0, 0, 0.42), inset 0 0 10px rgba(0, 0, 0, 0.24);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme='light']) {
+      --deckle-outer: rgba(4, 3, 2, 0.42);
+      --deckle-mid: rgba(10, 7, 4, 0.16);
+      --vignette-edge: inset 0 0 32px rgba(0, 0, 0, 0.42), inset 0 0 10px rgba(0, 0, 0, 0.24);
+    }
   }
 }
 

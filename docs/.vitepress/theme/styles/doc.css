@@ -472,7 +472,10 @@
 /* Mathematics ------------------------------------------------------------- */
 .vp-doc mjx-container {
   color: var(--ink);
-  mix-blend-mode: var(--ink-blend);
+}
+
+.vp-doc mjx-container svg {
+  color: inherit;
 }
 
 .vp-doc mjx-container:not([display='true']) {

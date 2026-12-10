@@ -19,7 +19,7 @@ const scoreEdition = 'https://s9.imslp.org/files/imglnks/usimg/3/3f/IMSLP83042-P
           rel="noopener noreferrer"
         >
           <span class="liszt-footnote__clef" aria-hidden="true">♩</span>
-          <span>Franz Liszt · Étude d’exécution transcendante No. 12, “Chasse-neige” in B♭ minor ↗</span>
+          <span>Franz Liszt · Étude d’exécution transcendante No. 12, “Chasse-neige” in B♭ minor<svg class="liszt-footnote__arrow" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3.25 8.75L8.75 3.25M4.25 3.25H8.75V7.75" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
         </a>
       </div>
       <figure class="incipit-plate">

@@ -8,7 +8,7 @@ import HomeHero from './components/HomeHero.vue'
 import QuillInk from './components/QuillInk.vue'
 
 const { Layout } = DefaultTheme
-const { frontmatter, page } = useData()
+const { frontmatter, isDark, page } = useData()
 
 const isHome = computed(() => frontmatter.value.layout === 'home')
 const section = computed(() => page.value.relativePath.split('/')[0])
@@ -150,6 +150,21 @@ onContentUpdated(refreshPage)
 watchEffect(() => {
   if (!inBrowser) return
   document.documentElement.toggleAttribute('data-reading-focus', isReading.value && focusMode.value)
+})
+
+watchEffect(() => {
+  if (!inBrowser) return
+  const dark = isDark.value
+  document.documentElement.dataset.theme = dark ? 'dark' : 'light'
+  let themeMeta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"][data-dynamic]')
+  if (!themeMeta) {
+    document.querySelectorAll('meta[name="theme-color"]').forEach((node) => node.remove())
+    themeMeta = document.createElement('meta')
+    themeMeta.name = 'theme-color'
+    themeMeta.dataset.dynamic = 'true'
+    document.head.appendChild(themeMeta)
+  }
+  themeMeta.content = dark ? '#19130d' : '#e5d3b3'
 })
 
 onMounted(() => {

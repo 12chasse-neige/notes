@@ -89,6 +89,14 @@
   font-style: normal;
   font-size: 1.1rem;
 }
+.liszt-footnote__arrow {
+  display: inline-block;
+  width: 0.78em;
+  height: 0.78em;
+  margin-left: 0.22em;
+  vertical-align: -0.05em;
+  flex-shrink: 0;
+}
 
 /* Score plate */
 .incipit-plate {
