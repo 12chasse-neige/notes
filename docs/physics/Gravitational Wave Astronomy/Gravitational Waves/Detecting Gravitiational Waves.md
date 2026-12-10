@@ -3,6 +3,7 @@
 ## 探测器对引力波的响应
 
 <img src="./Detecting Gravitiational Waves.assets/image-20260211192111036.png" alt="image-20260211192111036" style="zoom:50%;" />
+
 (图示：展示了不同频率的引力波源，从量子涨落到双黑洞并合)
 
 目前人们主要关注的引力波集中在四个频率区间，而对应的探测手段也各有不同。

@@ -1,5 +1,6 @@
 /* Parchment, navigation, and controls shared by every page. */
 html {
+  background-color: var(--paper-base);
   scrollbar-color: var(--rule-strong) transparent;
 }
 
@@ -60,10 +61,55 @@ body::after {
   backdrop-filter: blur(6px);
 }
 
+.Layout .VPNavBar.screen-open {
+  background-color: var(--paper-slip);
+  border-bottom: 1px solid var(--rule-strong);
+}
+
 .Layout .VPNav .VPNavBar,
 .Layout .VPNavBar .content-body {
   position: static;
   background: transparent;
+}
+
+.Layout .VPNavScreen {
+  background-color: var(--paper-slip);
+}
+
+.Layout .VPNavScreenAppearance {
+  background-color: var(--paper-soft);
+  border: 1px solid var(--rule-strong);
+  border-radius: 1px;
+}
+
+.Layout .VPNavScreenAppearance .text {
+  color: var(--ink-2);
+}
+
+.Layout .VPMenu {
+  border-radius: 1px;
+  border: 1px solid var(--rule-strong);
+  border-top: 2px solid var(--rubric);
+  background-color: var(--paper-slip);
+  box-shadow: var(--shadow-m);
+}
+
+.Layout .VPSwitch {
+  border: 1px solid var(--rule-strong);
+  background-color: var(--vp-input-switch-bg-color);
+}
+
+.Layout .VPSwitch:hover {
+  border-color: var(--rubric);
+}
+
+.Layout .VPSwitch .check {
+  background-color: var(--paper-slip);
+  box-shadow: 0 1px 3px rgba(36, 22, 10, 0.25);
+}
+
+.Layout .VPSwitch .icon {
+  color: var(--ink);
 }
 
 .Layout .VPNavBar .divider {
@@ -197,6 +243,39 @@ body::after {
 
 .Layout .VPLocalNav {
   backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--rule-strong);
+}
+
+.Layout .VPLocalNavOutlineDropdown .items {
+  background-color: var(--paper-slip);
+  border: 1px solid var(--rule-strong);
+  border-top: 2px solid var(--rubric);
+  border-radius: 1px;
+  box-shadow: var(--shadow-m);
+}
+
+.Layout .VPLocalNavOutlineDropdown .header {
+  background-color: var(--paper-slip);
+  border-bottom: 1px solid var(--rule);
+}
+
+.Layout .VPLocalNavOutlineDropdown .outline {
+  background-color: var(--paper-slip);
+}
+
+.Layout .VPLocalNavOutlineDropdown .top-link {
+  color: var(--rubric);
+  font-family: var(--font-display);
+  font-style: italic;
+}
+
+.Layout .VPLocalNavOutlineDropdown .outline-link {
+  color: var(--ink-2);
+}
+
+.Layout .VPLocalNavOutlineDropdown .outline-link:hover,
+.Layout .VPLocalNavOutlineDropdown .outline-link.active {
+  color: var(--rubric);
 }
 
 .Layout .VPFooter {
@@ -241,6 +320,11 @@ body::after {
 
 .VPLocalSearchBox .title.main {
   font-family: var(--font-display);
+}
+
+.VPLocalSearchBox input[type='search']::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
 }
 
 @media (min-width: 768px) {
@@ -319,6 +403,12 @@ body::after {
 }
 
 @media (max-width: 959px) {
+  .Layout .VPSidebar {
+    background-color: var(--paper-slip);
+    border-right: 1px solid var(--rule-strong);
+    box-shadow: var(--shadow-m);
+  }
+
   .sidebar-close {
     display: block;
     margin: 0 0 1rem auto;

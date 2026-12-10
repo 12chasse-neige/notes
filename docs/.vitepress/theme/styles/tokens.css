@@ -46,6 +46,7 @@
 
   --paper-base: #e6d5b6;
   --paper-surface: rgba(244, 233, 211, 0.72);
+  --paper-soft: #f0e4cc;
   --paper-slip: #efe2c8;
   --paper-header: rgba(229, 211, 179, 0.9);
   --ink: #21160e;
@@ -99,18 +100,48 @@
   --vp-c-bg: var(--paper-base);
   --vp-c-bg-alt: var(--paper-slip);
   --vp-c-bg-elv: var(--paper-slip);
-  --vp-c-bg-soft: var(--paper-surface);
-  --vp-c-bg-mute: var(--paper-surface);
+  --vp-c-bg-soft: var(--paper-soft);
+  --vp-c-bg-mute: var(--paper-soft);
   --vp-c-text-1: var(--ink);
   --vp-c-text-2: var(--ink-2);
   --vp-c-text-3: var(--ink-3);
   --vp-c-divider: var(--rule);
   --vp-c-border: var(--rule);
   --vp-c-gutter: var(--rule);
+  --vp-c-neutral: var(--ink);
+  --vp-c-neutral-inverse: var(--paper-slip);
+  --vp-c-default-1: rgba(70, 51, 34, 0.34);
+  --vp-c-default-2: rgba(70, 51, 34, 0.22);
+  --vp-c-default-3: rgba(70, 51, 34, 0.14);
+  --vp-c-default-soft: rgba(70, 51, 34, 0.11);
   --vp-c-brand-1: var(--rubric);
   --vp-c-brand-2: var(--rubric);
   --vp-c-brand-3: var(--rubric);
   --vp-c-brand-soft: var(--rubric-soft);
+  --vp-c-tip-1: var(--prussian);
+  --vp-c-tip-2: var(--prussian);
+  --vp-c-tip-3: var(--prussian);
+  --vp-c-tip-soft: color-mix(in srgb, var(--prussian) 11%, transparent);
+  --vp-c-note-1: var(--rubric);
+  --vp-c-note-2: var(--rubric);
+  --vp-c-note-3: var(--rubric);
+  --vp-c-note-soft: var(--rubric-soft);
+  --vp-c-warning-1: #7d4e12;
+  --vp-c-warning-2: #8c5a18;
+  --vp-c-warning-3: #99641c;
+  --vp-c-warning-soft: rgba(188, 132, 42, 0.16);
+  --vp-c-danger-1: var(--rubric);
+  --vp-c-danger-2: var(--rubric);
+  --vp-c-danger-3: var(--rubric);
+  --vp-c-danger-soft: var(--rubric-soft);
+  --vp-c-important-1: var(--olive);
+  --vp-c-important-2: var(--olive);
+  --vp-c-important-3: var(--olive);
+  --vp-c-important-soft: color-mix(in srgb, var(--olive) 12%, transparent);
+  --vp-input-border-color: var(--rule-strong);
+  --vp-input-bg-color: var(--paper-slip);
+  --vp-input-switch-bg-color: rgba(70, 51, 34, 0.15);
+  --vp-backdrop-bg-color: rgba(28, 18, 8, 0.5);
   --vp-font-family-base: var(--font-serif);
   --vp-font-family-mono: var(--font-mono);
   --vp-nav-height: 64px;
@@ -124,7 +155,7 @@
   --vp-code-bg: var(--rubric-soft);
   --vp-code-color: var(--prussian);
   --vp-code-copy-code-bg: var(--paper-slip);
-  --vp-code-copy-code-hover-bg: var(--paper-slip);
+  --vp-code-copy-code-hover-bg: var(--paper-soft);
   --vp-code-copy-code-border-color: var(--rule);
   --vp-local-search-bg: var(--paper-slip);
   --vp-local-search-result-bg: transparent;
@@ -139,6 +170,7 @@
   color-scheme: dark;
   --paper-base: #1a140e;
   --paper-surface: rgba(36, 28, 20, 0.76);
+  --paper-soft: #292017;
   --paper-slip: #241c14;
   --paper-header: rgba(25, 19, 13, 0.91);
   --ink: #e8d9be;
@@ -160,6 +192,60 @@
   --vignette-edge: inset 0 0 145px rgba(0, 0, 0, 0.76), inset 0 0 36px rgba(0, 0, 0, 0.5);
   --shadow-s: 0 2px 8px rgba(0, 0, 0, 0.38);
   --shadow-m: 0 14px 32px -12px rgba(0, 0, 0, 0.7);
+
+  --vp-c-bg: var(--paper-base);
+  --vp-c-bg-alt: var(--paper-slip);
+  --vp-c-bg-elv: var(--paper-slip);
+  --vp-c-bg-soft: var(--paper-soft);
+  --vp-c-bg-mute: var(--paper-soft);
+  --vp-c-text-1: var(--ink);
+  --vp-c-text-2: var(--ink-2);
+  --vp-c-text-3: var(--ink-3);
+  --vp-c-divider: var(--rule);
+  --vp-c-border: var(--rule);
+  --vp-c-gutter: var(--rule);
+  --vp-c-neutral: var(--ink);
+  --vp-c-neutral-inverse: var(--paper-slip);
+  --vp-c-default-1: rgba(232, 217, 190, 0.28);
+  --vp-c-default-2: rgba(232, 217, 190, 0.18);
+  --vp-c-default-3: rgba(232, 217, 190, 0.12);
+  --vp-c-default-soft: rgba(232, 217, 190, 0.1);
+  --vp-c-warning-1: #dca652;
+  --vp-c-warning-2: #e2b46a;
+  --vp-c-warning-3: #c48e3a;
+  --vp-c-warning-soft: rgba(208, 155, 68, 0.16);
+  --vp-input-border-color: var(--rule-strong);
+  --vp-input-bg-color: var(--paper-slip);
+  --vp-input-switch-bg-color: rgba(232, 217, 190, 0.16);
+  --vp-backdrop-bg-color: rgba(5, 3, 2, 0.72);
+  --vp-nav-bg-color: var(--paper-header);
+  --vp-nav-screen-bg-color: var(--paper-slip);
+  --vp-local-nav-bg-color: var(--paper-header);
+  --vp-sidebar-bg-color: var(--paper-slip);
+  --vp-code-block-bg: var(--paper-surface);
+  --vp-code-bg: var(--rubric-soft);
+  --vp-code-color: var(--prussian);
+  --vp-code-copy-code-bg: var(--paper-slip);
+  --vp-code-copy-code-hover-bg: var(--paper-soft);
+  --vp-local-search-bg: var(--paper-slip);
+  --vp-local-search-result-selected-bg: var(--rubric-soft);
+  --vp-local-search-result-selected-border: var(--rubric);
+  --vp-local-search-highlight-bg: var(--amber-wash);
+  --vp-local-search-highlight-text: var(--ink);
+}
+
+@media (max-width: 767px) {
+  :root {
+    --deckle-outer: rgba(88, 54, 20, 0.14);
+    --deckle-mid: rgba(126, 84, 36, 0.05);
+    --vignette-edge: inset 0 0 26px rgba(76, 43, 13, 0.13), inset 0 0 8px rgba(58, 31, 8, 0.07);
+  }
+
+  :root.dark {
+    --deckle-outer: rgba(4, 3, 2, 0.42);
+    --deckle-mid: rgba(10, 7, 4, 0.16);
+    --vignette-edge: inset 0 0 32px rgba(0, 0, 0, 0.42), inset 0 0 10px rgba(0, 0, 0, 0.24);
+  }
 }
 
 [data-volume='physics'] {

@@ -352,7 +352,7 @@ f_{x}(x_{0}, y_{0}) - \lambda g_{x}(x_{0}, y_{0}) = 0, \\
 f_{y}(x_{0}, y_{0}) - \lambda g_{y}(x_{0}, y_{0}) = 0.  
 \end{cases}
 $$
-由于 $(x_{0}, y_{0})$$是$$f$ 在 $D$ 上的极小值点，沿梯度 $\nabla g$ 方向
+由于 $(x_{0}, y_{0})$ 是 $f$ 在 $D$ 上的极小值点，沿梯度 $\nabla g$ 方向
 $$
 \nabla f \cdot \frac{\nabla g}{\|\nabla g\|} \geq 0.
 $$

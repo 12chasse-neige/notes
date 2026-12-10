@@ -75,6 +75,11 @@
   color: var(--ink-3);
 }
 
+.ledger-search__input::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
 .catalogue-workspace {
   display: grid;
   grid-template-columns: minmax(0, 1fr) clamp(295px, 32%, 520px);

@@ -149,6 +149,7 @@ export function createSectionOverviewLoader(section: string) {
       for (const page of raw) {
         const segments = page.url.split('/').filter(Boolean)
         if (segments.length < 2) continue
+        if (segments.some(seg => decode(seg).endsWith('.assets'))) continue
 
         const subjectName = decode(segments[1])
         if (!subjectName || subjectName === 'index.html') continue

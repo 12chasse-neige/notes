@@ -12,22 +12,27 @@ Vertically polarized monochromatic light is incident on a polaroid whose  axis f
 
 ### 70.6
 
-In the diffraction experiment shown in Fig. 70-2, the source emits particles of momentum $ p_0 $, mass $ m $, and velocity $ v $.
+In the diffraction experiment shown in Fig. 70-2, the source emits particles of momentum $p_0$, mass $m$, and velocity $v$.
 
 <img src="./Feynman Lectures on Physics (3) Homework.assets/image-20250922193135679.png" alt="image-20250922193135679">
-(a) What is the spacing $ a $ between the central maximum and the neighboring maxima? Assume $ L \gg d $, $ L \gg a $.
+
+(a) What is the spacing $a$ between the central maximum and the neighboring maxima? Assume $L \gg d$, $L \gg a$.
+
 $$
 d \sin \theta = \lambda \\
 \sin \theta = \frac{\lambda}{d} \\
 a \approx \frac{L \lambda}{d} = \frac{L h}{d p_{0}}
 $$
-(b) If some influence alters the phase for the upper path (1) by $ \delta \phi_1 $ and for the lower path (2) by $ \delta \phi_2 $, show that the central maximum is displaced by a distance $ S $ given by: 
+
+(b) If some influence alters the phase for the upper path (1) by $\delta \phi_1$ and for the lower path (2) by $\delta \phi_2$, show that the central maximum is displaced by a distance $S$ given by:
+
 $$
 S = + (\delta \phi_1 - \delta \phi_2) \frac{L}{d} \frac{\hbar}{p_0}
 $$
-Thus, if $ (\delta \phi_1 - \delta \phi_2) $ is the same for all paths giving rise to the interference pattern, then the whole pattern is displaced and we may say that the particles have been deflected upward a distance $ S $.
 
-在主极大处两粒子束相位相同，假设主极大在原来位置的基础上向上偏离了$ S $
+Thus, if $(\delta \phi_1 - \delta \phi_2)$ is the same for all paths giving rise to the interference pattern, then the whole pattern is displaced and we may say that the particles have been deflected upward a distance $S$.
+
+在主极大处两粒子束相位相同，假设主极大在原来位置的基础上向上偏离了 $S$
 $$
 \sin \theta = \frac{S}{L}
 $$
@@ -40,18 +45,18 @@ $$
 \delta \phi_{1} - \delta \phi_{2} = \frac{2 \pi d \sin \theta p_{0}}{h} \\
 S = (\delta \phi_1 - \delta \phi_2) \frac{L}{d} \frac{\hbar}{p_0}
 $$
-(c) Suppose that in Region $ A $ the particle has a small potential energy which is a function only of its vertical position. Then the momentum of a particle at height $ x $ above the center line, $ p(x) $, will differ slightly from $ p(0) $, its value on the center line. Show that 
+(c) Suppose that in Region $A$ the particle has a small potential energy which is a function only of its vertical position. Then the momentum of a particle at height $x$ above the center line, $p(x)$, will differ slightly from $p(0)$, its value on the center line. Show that
 $$
 p(x) = p(0) + \frac{m}{p(0)} (V(0) - V(x))
 $$
 
- or, for the case where $ V(x) $ varies slowly, 
+ or, for the case where $V(x)$ varies slowly,
 $$
 p(x) = p(0) + \frac{Fx}{v}
 $$
- where $ F $ is the negative of the gradient of the potential $ -{\partial V \over \partial x}$.
+ where $F$ is the negative of the gradient of the potential $-{\partial V \over \partial x}$.
 
-对于位置在$ x $ 处的粒子
+对于位置在 $x$ 处的粒子
 $$
 \frac{p(0)^{2}}{2m} + V(0) = \frac{p(x)^{2}}{2m} + V(x)
 $$
@@ -59,17 +64,17 @@ $$
 $$
 2 m (V(0) - V(x)) = p(0)^{2} - p(x)^{2} = (p(0) + p(x)) (p(0) - p(x))
 $$
-由于“differ slightly from $ p(0) $”，所以$ p(0) + p(x) \approx 2 p(0) $
+由于“differ slightly from $p(0)$”，所以 $p(0) + p(x) \approx 2 p(0)$
 
 所以
 $$
 p(x) \approx p(0) + \frac{m}{p(0)} (V(0) - V(x))
 $$
-当$ V(x) $变化缓慢时，可以将$V(0) - V(x)$ 近似为
+当 $V(x)$ 变化缓慢时，可以将 $V(0) - V(x)$ 近似为
 $$
 V(0) - V(x) \approx F x
 $$
-带入$ p(0) = mv $，得到
+带入 $p(0) = mv$，得到
 $$
 p(x) = p(0) + \frac{Fx}{v}
 $$
@@ -94,7 +99,7 @@ $$
 \delta \phi_{1} - \delta \phi_{2} = \frac{F}{2 \hbar v} \frac{d}{2} L \times 2 =\frac{d}{2v} \frac{F}{\hbar} L
 $$
 
-​	(2) Show that the pattern is displaced upwards by $ \frac{1}{2} \frac{F}{m} t^2 $, where $ t = \frac{L}{v} $ is the classical time to go from slit to screen. Comment.
+​	(2) Show that the pattern is displaced upwards by $\frac{1}{2} \frac{F}{m} t^2$, where $t = \frac{L}{v}$ is the classical time to go from slit to screen. Comment.
 
 ​	干涉图样上移
 $$
@@ -104,10 +109,12 @@ $$
 
 ### 70.7
 
-Electrons (spin one-half) are emitted from a source $ S $ placed in front of a screen which contains two slits as shown in Fig. 70-3. Assume that when an electron reaches a slit, it goes through with amplitude $\alpha$ for "unflipped" spin and amplitude $\beta$ for "flipped" spin. Assume further that it is impossible to distinguish which slit the electron passed through.
+Electrons (spin one-half) are emitted from a source $S$ placed in front of a screen which contains two slits as shown in Fig. 70-3. Assume that when an electron reaches a slit, it goes through with amplitude $\alpha$ for "unflipped" spin and amplitude $\beta$ for "flipped" spin. Assume further that it is impossible to distinguish which slit the electron passed through.
 
 <img src="./Feynman Lectures on Physics (3) Homework.assets/image-20250922193153937.png" alt="image-20250922193153937">
-(a) If all electrons are emitted with spin up, calculate the intensity distribution $P$ on the screen at point $ x $ in terms of $\alpha$, $\beta$, and amplitudes such as $\langle 1 \mid S\rangle$ and $\langle x \mid 1\rangle$.
+
+(a) If all electrons are emitted with spin up, calculate the intensity distribution $P$ on the screen at point $x$ in terms of $\alpha$, $\beta$, and amplitudes such as $\langle 1 \mid S\rangle$ and $\langle x \mid 1\rangle$.
+
 $$
 P(x) = \left| \langle x | 1 \rangle \langle 1 | S \rangle \alpha + \langle x | 2 \rangle \langle 2 | S \rangle \alpha \right|^{2} + \left| \langle x | 1 \rangle \langle 1 | S \rangle \beta + \langle x | 2 \rangle \langle 2 | S \rangle \beta \right|^{2} \\
 = \left| \langle x | 1 \rangle \langle 1 | S \rangle + \langle x | 2 \rangle \langle 2 | S \rangle \right|^{2} (|\alpha|^{2} + |\beta|^{2})
@@ -213,7 +220,7 @@ T \approx 5.8 \times 10^{3} K
 
 Before neutrons were discovered it was thought that nuclei contained protons and electrons. Show that the N14 atom (atom of nitrogen with nucleus of mass near 14 times the proton) would be a Bose particle. Experiments (spectrum of the N2 molecule) showed that this atom was a Fermi particle. This was the first evidence for a new nuclear particle. Show how the neutron hypothesis resolves the dilemma.  
 
-在不考虑中子的情况下 ${}^{14} N $ 原子核由14个质子与7个电子组成。此时核中总共21个费米子，再加上7个核外电子总共28个费米子，所以${}^{14} N $ 表现出玻色子的特征；在考虑中子的情况下 ${}^{14} N $ 原子核由7个质子与7个中子组成。此时核中总共14个费米子，再加上7个核外电子总共21个费米子，所以${}^{14} N $ 表现出费米子的特征。
+在不考虑中子的情况下 ${}^{14}N$ 原子核由14个质子与7个电子组成。此时核中总共21个费米子，再加上7个核外电子总共28个费米子，所以 ${}^{14}N$ 表现出玻色子的特征；在考虑中子的情况下 ${}^{14}N$ 原子核由7个质子与7个中子组成。此时核中总共14个费米子，再加上7个核外电子总共21个费米子，所以 ${}^{14}N$ 表现出费米子的特征。
 
 ### Problem 71.12
 
@@ -258,6 +265,7 @@ P V^{\frac{5}{3}} = (2 \pi \hbar)^{2} \frac{8 \pi}{15 m} \left(\frac{3N}{8 \pi }
 72.2 Three "improved" Stern-Gerlach apparatuses, described in Chapter 5 of Vol. III, which separate a beam according to the value of the z-component of spin but which bring the beam together spatially, are put in series with each other, and a beam of spin one particles is sent through. The first and third are lined up with the same orientation while the middle is set at an arbitrary angle. In the notation of Chapter 5, this would appear as shown in Fig. 72-1.
 
 <img src="./Feynman Lectures on Physics (3) Homework.assets/image-20251013201734492.png" alt="image-20251013201734492">
+
 Figure 72-1
 
 (a) If one slot of T is "open", does the proportion of the beam found in each of the three states of the final S system depend on the input state, i.e., on the proportion of the beam in $+S$, $0S$, or $-S$. Why?
@@ -281,6 +289,7 @@ Figure 72-1
 72.3 A set of three "improved-type" Stern-Gerlach experiments is set up for spin one particles as shown in as shown in Fig. 72-2. The three apparatuses are placed along a straight line, but the T apparatus is rotated about this line by an angle of $90^\circ$ with respect to the two S apparatuses. A beam of spin one particles enters from the left. The beam which leaves the first S apparatus has an intensity of $N_1$ particles per second.
 
 <img src="./Feynman Lectures on Physics (3) Homework.assets/image-20251013201751207.png" alt="image-20251013201751207">
+
 Figure 72-2
 
 (a) What is $N_2$, the intensity of the beam leaving the T apparatus?
@@ -351,6 +360,7 @@ N_{3} = 0
 73.1 Imagine that atoms with a spin of one-half are filtered by a sequence of two "improved" Stern-Gerlach apparatuses. It is supposed that each apparatus is arranged to permit only one beam to go through, as indicated in Fig. 73-1. For each of the eight arrangements shown in (a)-(h) consider that $N$ unpolarized atoms enter at $P$. Give the expected number of atoms to arrive at $Q$.
 
 <img src="./Feynman Lectures on Physics (3) Homework.assets/image-20251013201808908.png" alt="image-20251013201808908">
+
 Figure 73-1
 
 (a)
@@ -1214,7 +1224,7 @@ Consider the case when $A_{i j}=A_{j i}=-A$ and $A_{j j}=A_{i i}=-B$.
 
 (a) Follow the procedure described in Chapter 13 of Vol. III to find the allowed values of the energy of such a system.
 
-选取一组基 $\{ \ket{x_{n}, i}, \ket{x_{n}, j} \}$ 其中 $n = 1, 2, \cdots, N $，则 Schrödinger 方程可以表示为
+选取一组基 $\{ \ket{x_{n}, i}, \ket{x_{n}, j} \}$ 其中 $n = 1, 2, \cdots, N$，则 Schrödinger 方程可以表示为
 \[
 i \hbar \pdv{}{t} \ket{x_{n}, i} = E_{i} \ket{x_{n}, i} - B ( \ket{x_{n - 1}, i} - \ket{x_{n + 1}, i}) + A (\ket{x_{n - 1}, j} + \ket{x_{n + 1}, j})
 \]

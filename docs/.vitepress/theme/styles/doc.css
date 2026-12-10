@@ -135,10 +135,6 @@
   line-height: 0.98;
 }
 
-.VPDoc .vp-doc mjx-container[display='true']:not(.is-scrollable) {
-  filter: url(#quill-ink-body);
-}
-
 @media (max-width: 767px) {
   .VPDoc .vp-doc {
     font-size: 16.5px;
@@ -350,6 +346,10 @@
   box-shadow: var(--shadow-s);
 }
 
+.dark .VPDoc .vp-doc img {
+  filter: brightness(0.88) contrast(1.04);
+}
+
 .vp-doc figure {
   margin: 1.8rem 0;
   text-align: center;
@@ -471,7 +471,8 @@
 
 /* Mathematics ------------------------------------------------------------- */
 .vp-doc mjx-container {
-  color: var(--ink-1);
+  color: var(--ink);
+  mix-blend-mode: var(--ink-blend);
 }
 
 .vp-doc mjx-container:not([display='true']) {
@@ -576,11 +577,11 @@
 
 .vp-doc mjx-container.is-scrollable {
   scrollbar-width: thin;
-  scrollbar-color: var(--line-strong) transparent;
+  scrollbar-color: var(--rule) transparent;
 }
 
 .vp-doc mjx-container.is-scrollable::-webkit-scrollbar {
-  height: 5px;
+  height: 3px;
 }
 
 .vp-doc mjx-container.is-scrollable::-webkit-scrollbar-track {
@@ -589,7 +590,7 @@
 
 .vp-doc mjx-container.is-scrollable::-webkit-scrollbar-thumb {
   border-radius: 999px;
-  background: var(--line-strong);
+  background: var(--rule);
 }
 
 .vp-doc mjx-container.is-scrollable::-webkit-scrollbar-thumb:hover {
@@ -597,30 +598,59 @@
 }
 
 .vp-doc mjx-container.is-scrollable:not(.is-at-end) {
-  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
-  mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 22px), transparent);
+  mask-image: linear-gradient(to right, #000 calc(100% - 22px), transparent);
 }
 
 .vp-doc mjx-container.is-scrollable.is-at-end:not(.is-at-start) {
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 28px);
-  mask-image: linear-gradient(to right, transparent, #000 28px);
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 22px);
+  mask-image: linear-gradient(to right, transparent, #000 22px);
 }
 
 .vp-doc mjx-container.is-scrollable:not(.is-at-start):not(.is-at-end) {
   -webkit-mask-image: linear-gradient(
     to right,
     transparent,
-    #000 24px,
-    #000 calc(100% - 24px),
+    #000 20px,
+    #000 calc(100% - 20px),
     transparent
   );
   mask-image: linear-gradient(
     to right,
     transparent,
-    #000 24px,
-    #000 calc(100% - 24px),
+    #000 20px,
+    #000 calc(100% - 20px),
     transparent
   );
+}
+
+@media (max-width: 767px) {
+  .vp-doc mjx-container.is-scrollable:not(.is-at-end) {
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 14px), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 14px), transparent);
+  }
+
+  .vp-doc mjx-container.is-scrollable.is-at-end:not(.is-at-start) {
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 14px);
+    mask-image: linear-gradient(to right, transparent, #000 14px);
+  }
+
+  .vp-doc mjx-container.is-scrollable:not(.is-at-start):not(.is-at-end) {
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent,
+      #000 12px,
+      #000 calc(100% - 12px),
+      transparent
+    );
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      #000 12px,
+      #000 calc(100% - 12px),
+      transparent
+    );
+  }
 }
 
 .vp-doc mjx-container.is-scrollable:focus-visible {
@@ -647,9 +677,9 @@
   right: 42px;
   color: var(--ink-3);
   font-family: var(--font-mono);
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 500;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
 }
 
@@ -734,24 +764,20 @@
 
 .vp-doc details {
   margin: 1.6rem 0;
-  border: 0;
+  border: 1px solid var(--rule);
   border-radius: var(--radius-xs);
-  background: rgba(255, 255, 255, 0.15);
-  padding: 0.2rem 1.1rem;
-}
-
-.dark .vp-doc details {
-  background: rgba(255, 255, 255, 0.015);
+  background: var(--paper-surface);
+  padding: 0.25rem 1.15rem;
 }
 
 .vp-doc summary {
   cursor: pointer;
-  padding: 0.75rem 0;
-  color: var(--ink-1);
-  font-family: var(--font-sans);
-  font-size: 0.78rem;
-  font-weight: 650;
-  letter-spacing: 0.02em;
+  padding: 0.7rem 0;
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-size: 0.92rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
 }
 
 .vp-doc summary::marker {
@@ -771,9 +797,9 @@
 .VPDocFooter .last-updated,
 .VPDocFooter .edit-link-button {
   color: var(--ink-3);
-  font-family: var(--font-sans);
-  font-size: 11px;
-  letter-spacing: 0.03em;
+  font-family: var(--font-serif);
+  font-size: 0.8rem;
+  letter-spacing: 0.02em;
 }
 
 .VPDocFooter .prev-next {
@@ -796,11 +822,10 @@
 
 .VPDocFooter .pager-link .desc {
   color: var(--ink-3);
-  font-family: var(--font-sans);
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
+  font-family: var(--font-sc);
+  font-size: 0.78rem;
+  font-weight: 400;
+  letter-spacing: 0.08em;
 }
 
 .VPDocFooter .pager-link .title {

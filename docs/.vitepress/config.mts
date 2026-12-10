@@ -60,7 +60,7 @@ function getRecursiveSidebarItems(dirPath: string, urlPrefix: string) {
 
   // B. Process Sub-directories
   entries
-    .filter(e => e.isDirectory() && !e.name.startsWith('.'))
+    .filter(e => e.isDirectory() && !e.name.startsWith('.') && !e.name.endsWith('.assets'))
     .forEach(e => {
       const subDirPath = path.join(dirPath, e.name)
       const subUrlPrefix = path.join(urlPrefix, e.name).replace(/\\/g, '/') + '/'
@@ -97,7 +97,7 @@ function generateScopedSidebar() {
 
     // Get Subjects (e.g. 'Analytical Mechanics')
     const subjects = fs.readdirSync(sectionAbsolutePath).filter(f => {
-      return fs.statSync(path.join(sectionAbsolutePath, f)).isDirectory()
+      return !f.startsWith('.') && !f.endsWith('.assets') && fs.statSync(path.join(sectionAbsolutePath, f)).isDirectory()
     })
     subjects.sort(smartSort)
 
@@ -386,6 +386,7 @@ export default defineConfig({
   appearance: true,
   title: 'Chasse_neige',
   description: 'A personal notebook of physics, mathematics, and code.',
+  srcExclude: ['**/*.assets/**'],
   buildConcurrency: 8,
   // Notebooks are plain attachments, not pages: VitePress otherwise treats an
   // `.ipynb` target as a route and reports it as a dead link.
@@ -399,6 +400,8 @@ export default defineConfig({
 
   head: [
     ['link', { rel: 'icon', href: '/notes/favicon.ico' }],
+    ['meta', { name: 'theme-color', media: '(prefers-color-scheme: light)', content: '#e5d3b3' }],
+    ['meta', { name: 'theme-color', media: '(prefers-color-scheme: dark)', content: '#19130d' }],
     [
       'link',
       {

@@ -1,28 +1,29 @@
 <script setup lang="ts">
 import { useData, useRoute } from 'vitepress'
-import { ref, watch, nextTick } from 'vue'
+import { nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 
 const { isDark } = useData()
 const route = useRoute()
 
-// Container reference
 const commentContainer = ref<HTMLElement | null>(null)
+const giscusReady = ref(false)
 
-// Render Giscus
-const renderGiscus = () => {
+function currentTheme() {
+  return isDark.value ? 'transparent_dark' : 'noborder_light'
+}
+
+function renderGiscus() {
   if (!commentContainer.value) return
 
-  // Clear previous comments to avoid duplication
+  giscusReady.value = false
   commentContainer.value.innerHTML = ''
 
   const script = document.createElement('script')
-  
-  // --- GISCUS CONFIGURATION ---
   script.src = 'https://giscus.app/client.js'
   script.setAttribute('data-repo', '12chasse-neige/notes')
   script.setAttribute('data-repo-id', 'R_kgDONmGlrg')
-  script.setAttribute('data-category', 'Announcements') // REPLACE THIS
-  script.setAttribute('data-category-id', 'DIC_kwDONmGlrs4CtuTT') // REPLACE THIS
+  script.setAttribute('data-category', 'Announcements')
+  script.setAttribute('data-category-id', 'DIC_kwDONmGlrs4CtuTT')
   script.setAttribute('data-mapping', 'pathname')
   script.setAttribute('data-strict', '0')
   script.setAttribute('data-reactions-enabled', '1')
@@ -32,14 +33,26 @@ const renderGiscus = () => {
   script.setAttribute('data-loading', 'lazy')
   script.crossOrigin = 'anonymous'
   script.async = true
-
-  // Set theme based on current VitePress mode
-  script.setAttribute('data-theme', isDark.value ? 'transparent_dark' : 'light')
+  script.setAttribute('data-theme', currentTheme())
 
   commentContainer.value.appendChild(script)
 }
 
-// Reload Giscus when route changes (navigating between notes)
+function onGiscusMessage(event: MessageEvent) {
+  if (event.origin !== 'https://giscus.app') return
+  if (typeof event.data === 'object' && event.data !== null && 'giscus' in event.data) {
+    giscusReady.value = true
+  }
+}
+
+onMounted(() => {
+  window.addEventListener('message', onGiscusMessage)
+})
+
+onUnmounted(() => {
+  window.removeEventListener('message', onGiscusMessage)
+})
+
 watch(
   () => route.path,
   () => {
@@ -50,17 +63,16 @@ watch(
   { immediate: true }
 )
 
-// Update Giscus theme when dark mode toggles
-watch(isDark, (dark) => {
-  const iframe = document.querySelector('iframe.giscus-frame') as HTMLIFrameElement
-  if (!iframe) return
-  
-  const theme = dark ? 'transparent_dark' : 'light'
-  
-  iframe.contentWindow?.postMessage(
-    { giscus: { setConfig: { theme } } },
-    'https://giscus.app'
-  )
+watch(isDark, () => {
+  const iframe = commentContainer.value?.querySelector('iframe.giscus-frame') as HTMLIFrameElement | null
+  if (iframe && giscusReady.value && iframe.contentWindow) {
+    iframe.contentWindow.postMessage(
+      { giscus: { setConfig: { theme: currentTheme() } } },
+      'https://giscus.app'
+    )
+    return
+  }
+  renderGiscus()
 })
 </script>
 
@@ -73,8 +85,8 @@ watch(isDark, (dark) => {
       </div>
       <p class="comments-note">Discussion powered by GitHub</p>
     </header>
-    <div class="comments-frame">
-      <div ref="commentContainer" />
+    <div class="comments-frame" :class="{ 'is-ready': giscusReady }">
+      <div ref="commentContainer" class="comments-mount" />
     </div>
   </section>
 </template>
@@ -96,49 +108,72 @@ watch(isDark, (dark) => {
 }
 
 .comments-eyebrow {
-  margin: 0 0 0.4rem;
-  color: var(--gold);
-  font-family: var(--font-sans);
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 0.24em;
+  margin: 0 0 0.35rem;
+  color: var(--rubric);
+  font-family: var(--font-sc);
+  font-size: 0.88rem;
+  letter-spacing: 0.08em;
   line-height: 1.4;
-  text-transform: uppercase;
 }
 
 .comments-title {
   margin: 0;
-  color: var(--ink-1);
+  color: var(--ink);
   font-family: var(--font-display);
   font-size: 2rem;
-  font-weight: 500;
-  letter-spacing: -0.02em;
+  font-weight: 400;
   line-height: 1;
 }
 
 .comments-note {
   margin: 0 0 0.15rem;
   color: var(--ink-3);
-  font-family: var(--font-sans);
-  font-size: 9px;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 0.92rem;
 }
 
 .comments-frame {
   position: relative;
   min-height: 170px;
-  padding: 1rem 1.1rem;
-  border: 0;
+  padding: 1.05rem 1.15rem;
+  border: 1px solid var(--rule);
+  border-top: 1.5px solid var(--rule-strong);
   border-radius: var(--radius-xs);
-  background: rgba(255, 255, 255, 0.18);
+  background: var(--paper-surface);
+  color-scheme: light;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
-.comments-frame:not(:has(iframe))::before {
+.dark .comments-frame {
+  color-scheme: dark;
+}
+
+.comments-mount {
+  width: 100%;
+}
+
+.comments-frame:not(.is-ready) :deep(.giscus),
+.comments-frame:not(.is-ready) :deep(iframe.giscus-frame) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.comments-frame :deep(iframe.giscus-frame) {
+  color-scheme: light;
+}
+
+.dark .comments-frame :deep(iframe.giscus-frame) {
+  color-scheme: dark;
+}
+
+.comments-frame:not(.is-ready)::before {
   color: var(--ink-3);
   font-family: var(--font-serif);
   font-size: 0.95rem;
@@ -146,13 +181,9 @@ watch(isDark, (dark) => {
   content: 'Fetching the discussion from GitHub…';
 }
 
-.comments-frame:has(iframe) {
+.comments-frame.is-ready {
   display: block;
   min-height: 0;
-}
-
-.dark .comments-frame {
-  background: rgba(255, 255, 255, 0.015);
 }
 
 @media (max-width: 640px) {
