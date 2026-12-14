@@ -955,3 +955,52 @@ $$
 r_{\rm infl} \equiv \frac{GM_{\rm BH}}{\sigma^{2}} \approx 1 - 100 \, \rm pc
 \]
 需要极高的空间分辨率
+
+#### 银河系中心的 SMBH
+
+测量到广义相对论效应：引力红移效应；史瓦西进动。
+
+#### 河外星系的 SMBH 搜寻
+
+无碰撞体系的动力学方程
+
+$$
+\frac{\rho V^{2}}{r}=\frac{G M(r)\rho}{r^{2}}+\frac{d P_{\mathrm{e f f}}}{d r}
+$$
+
+$M(r)$：半径r以内的总质量（中心天体+恒星）
+
+ $\rho(r)$：半径r处的质量密度
+
+等效“压强” $P_{eff} = \rho \sigma_{r}^{2}$，其中 $\sigma_{r}$为沿径向的速度弥散（等效于热运动中的随机速度）
+
+考虑动力学系统的各向异性后，得Jeans方程
+
+$$
+M(r)=\frac{V^{2}r}{G}+\frac{\sigma_{r}^{2}r}{G}\left[-\frac{d\ln\rho_{t}}{d\ln r}-\frac{d\ln\sigma_{r}^{2}}{d\ln r}-\left(1-\frac{\sigma_{\theta}^{2}}{\sigma_{r}^{2}}\right)-\left(1-\frac{\sigma_{\phi}^{2}}{\sigma_{r}^{2}}\right)\right]
+$$
+利用速度弥散以及旋转曲线的特征来确定
+
+![image-20261207195522407](./Black%20Hole%20and%20Compact%20Objects.assets/image-20261207195522407.png)
+
+除恒星外，也可利用SMBH周围气体的运动来测量黑洞质量。
+
+#### 利用 maser 观测
+
+GC 4258水脉泽观测：
+
+脉泽是微波波段的激光，
+
+宽度窄，强度大，可以通过射电干涉阵列获得极高分辨率
+
+![image-20261207195728455](./Black%20Hole%20and%20Compact%20Objects.assets/image-20261207195728455.png)
+
+### SMBH 的形成和演化
+
+黑洞质量 $M_{BH}$与星系（或星系核）中恒星的速度弥散 $\sigma$强相关，即 $M - \sigma$关系
+
+$$
+\frac{M_{\mathrm{B H}}}{10^{8}M_{\odot}}=C\left(\frac{\sigma}{200\mathrm{k m/s}}\right)^{\alpha}
+$$
+
+比例系数 $C \approx 2-3$，幂指数 $\alpha \approx 5$。
