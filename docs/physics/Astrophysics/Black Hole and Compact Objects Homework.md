@@ -626,7 +626,7 @@ P \dd{P} = C \dd{t}
 \[
 T = \frac{P^{2} - P_{0}^{2}}{2 P \dot{P}}
 \]
-若 $P \gg P_{0}$，则有特征年龄 $T = \dfrac{P}{2\dot{P}}$。
+若 $P \gg P_{0}$，则有特征年龄 $T = \dfrac{P}{2\dot{P}}$
 
 
 
@@ -664,7 +664,7 @@ B_{\rm min} = \sqrt{\frac{3 c^{3}}{5}\frac{M P  \dot{P}}{4 \pi^{2} R^{4}}}
 
 ![脉冲星赫罗图上的等最低磁场强度线](./Black%20Hole%20and%20Compact%20Objects%20Homework.assets/pulsar-hr-minimum-magnetic-field.png)
 
-绘图代码见 [Jupyter Notebook](./Black%20Hole%20and%20Compact%20Objects%20Homework.assets/ns-HR-diagram.ipynb)。
+绘图代码见 [Jupyter Notebook](./Black%20Hole%20and%20Compact%20Objects%20Homework.assets/ns-HR-diagram.ipynb)
 
 
 
@@ -691,14 +691,71 @@ e) 夏皮罗时延形状参数：$s = T_{\odot}^{-1/3}\left(\dfrac{P_{b}}{2\pi}\
 
 其中 $P_{b}$ 是双星的轨道周期，$e$ 是轨道离心率。以上参数的定义与课程所介绍的形式不同，这是因为相关物理参数已重新定义。特别地，$x_{A}$ 是主星 A 的以光速测量的轨道半长轴（单位：秒），$M_{A}$ 和 $M_{B}$ 分别是以太阳质量测量的双星质量（单位：太阳质量 $M_{\odot}$），故而有常数
 $$
-T_{\odot} \equiv \frac{GM_{\odot}}{c^{3}} = 4.925490947\ \mu\mathrm{s}。
+T_{\odot} \equiv \frac{GM_{\odot}}{c^{3}} = 4.925490947\ \mu\mathrm{s}
 $$
 
 请参考 [Kramer et al. (2006)](./Black%20Hole%20and%20Compact%20Objects%20Homework.assets/kramer-2006-double-pulsar.pdf) 中表一给出的数值结果，在 $M_{A}$-$M_{B}$ 参数空间画出以上五个广义相对论参数的观测限制。最终结果应与 Kramer et al. (2006) 一文中的图一类似。
 
+Kramer et al. (2006) 一文中的表一给出的数值结果是
+
+| Timing parameter                                   | PSR J0737−3039A    | PSR J0737−3039B   |
+| :------------------------------------------------- | :----------------- | :---------------- |
+| Right Ascension \(\alpha\)                         | 07h37m51s.24927(3) | −                 |
+| Declination \(\delta\)                             | −30°39′40″.7195(5) | −                 |
+| Proper motion in the RA direction (mas yr⁻¹)       | −3.3(4)            | −                 |
+| Proper motion in Declination (mas yr⁻¹)            | 2.6(5)             | −                 |
+| Parallax, \(\pi\) (mas)                            | 3(2)               | −                 |
+| Spin frequency \(\nu\) (Hz)                        | 44.054069392744(2) | 0.36056035506(1)  |
+| Spin frequency derivative \(\dot{\nu}\) (s⁻²)      | −3.4156(1) × 10⁻¹⁵ | −0.116(1) × 10⁻¹⁵ |
+| Timing Epoch (MJD)                                 | 53156.0            | 53156.0           |
+| Dispersion measure DM (cm⁻³ pc)                    | 48.920(5)          | −                 |
+| Orbital period \(P_b\) (day)                       | 0.10225156248(5)   | −                 |
+| Eccentricity \(e\)                                 | 0.0877775(9)       | −                 |
+| Projected semi-major axis \(x = (a/c) \sin i\) (s) | 1.415032(1)        | 1.5161(16)        |
+| Longitude of periastron \(\omega\) (deg)           | 87.0331(8)         | 87.0331 + 180.0   |
+| Epoch of periastron \(T_0\) (MJD)                  | 53155.9074280(2)   | −                 |
+| Advance of periastron \(\dot{\omega}\) (deg/yr)    | 16.89947(68)       | [16.96(5)]        |
+| Gravitational redshift parameter \(\gamma\) (ms)   | 0.3856(26)         | −                 |
+| Shapiro delay parameter \(s\)                      | 0.99974(−39, +16)  | −                 |
+| Shapiro delay parameter \(r\) (\(\mu\)s)           | 6.21(33)           | −                 |
+| Orbital period derivative \(\dot{P}_b\)            | −1.252(17) × 10⁻¹² | −                 |
+| Timing data span (MJD)                             | 52760 – 53736      | 52760 – 53736     |
+| Number of time offsets fitted                      | 10                 | 12                |
+| RMS timing residual \(\sigma\) (\(\mu\)sec)        | 54                 | 2169              |
+| Total proper motion (mas yr⁻¹)                     | 4.2(4)             |                   |
+| Distance \(d\)(DM) (pc)                            | ~ 500              |                   |
+| Distance \(d(\pi)\) (pc)                           | 200 – 1000         |                   |
+| Transverse velocity (\(d\) = 500 pc) (km s⁻¹)      | 10(1)              |                   |
+| Orbital inclination angle (deg)                    | 88.69(−76, +50)    |                   |
+| Mass function (\(M_\odot\))                        | 0.29096571(87)     | 0.3579(11)        |
+| Mass ratio, \(R\)                                  | 1.0714(11)         |                   |
+| Total system mass (\(M_\odot\))                    | 2.58708(16)        |                   |
+| Neutron star mass (\(m_\odot\))                    | 1.3381(7)          | 1.2489(7)         |
+
+Kramer et al. (2006) 一文中的图一如下
+
+![image-20261208165210149](./Black%20Hole%20and%20Compact%20Objects%20Homework.assets/image-20261208165210149.png)
+
+我们从表中读出 5 个参数的上下界分别为
+
+|       参数       |   单位   |     观测值     |    1$\sigma$ 偏差    |     1$\sigma$ 上下界      |
+| :--------------: | :------: | :------------: | :------------------: | :-----------------------: |
+| \(\dot{\omega}\) | deg yr⁻¹ |    16.89947    |       0.00068        |    16.89879 – 16.90015    |
+|    \(\gamma\)    |    ms    |     0.3856     |        0.0026        |      0.3830 – 0.3882      |
+|      \(s\)       |    –     |    0.99974     | (−0.00039, +0.00016) |     0.99935 – 0.99990     |
+|      \(r\)       |    μs    |      6.21      |         0.33         |        5.88 – 6.54        |
+|  \(\dot{P}_b\)   |    –     | −1.252 × 10⁻¹² |    0.017 × 10⁻¹²     | (−1.269 – −1.235) × 10⁻¹² |
+
+表中括号内的数按 Kramer et al. (2006) 正文的说明，是 TEMPO 形式误差的两倍，作为 $1\sigma$ 不确定度的估计给出，在相空间中画图如下
+
+![image-20261209163358056](./Black%20Hole%20and%20Compact%20Objects%20Homework.assets/image-20261209163358056.png)
+
+绘图代码见 [Jupyter Notebook](./Black%20Hole%20and%20Compact%20Objects%20Homework.assets/parameter-constraint-for-BNS-system.ipynb)
+
 
 
 3. 已知黑洞温度
+
 $$
 T = \frac{\hbar c^{3}}{8\pi Gk}\frac{1}{M}
 $$
@@ -720,12 +777,23 @@ $$
 \[
 R_{\rm BH} = \frac{2 G M}{c^{2}}
 \]
-所以
+所以带入 $\sigma$ 的表达式可以得到
 \[
-\dot{M} = 
+\dot{M} = - \frac{\hbar c^{4}}{15360 \pi G^{2} M^{2}}
 \]
 
+\[
+\int_{M}^{0} M^{2} \dd{M} = - \frac{\hbar c^{4}}{15360 \pi G^{2}} t
+\]
 
+蒸发时间为
+\[
+t_{\rm ev} = 5120 \pi \frac{G^{2} M^{3}}{\hbar c^{4}}
+\]
+带入 $t_P=\sqrt{\frac{\hbar G}{c^5}},\quad m_P=\sqrt{\frac{\hbar c}{G}}$，得到
+\[
+t_{\rm ev} = 5120\pi t_{P}\left(\frac{M}{m_{P}}\right)^{3} 
+\]
 
 
 4. 处于稳态的黑洞吸积盘中，半径 $r$ 处的温度满足
@@ -734,10 +802,24 @@ $$
 $$
 数值计算一个从 $r_{\mathrm{in}}$ 延伸到 $1000r_{\mathrm{in}}$ 的吸积盘的黑体谱。请注意作图规范，并提供相关可执行的计算程序（如 Jupyter Notebook）。已知给定温度 $T_{\mathrm{eff}}$ 的黑体辐射率随频率的关系由普朗克公式给出
 $$
-B_{\nu} \propto \frac{\nu^{3}}{\exp\left(h\nu/kT_{\mathrm{eff}}\right) - 1}
+B_{\nu} \propto \frac{\nu^{3}}{\exp\!\left[h\nu/(k_{\rm B}T_{\mathrm{eff}})\right]-1}
 $$
 
+设每个环带以其局部有效温度辐射黑体谱。半径在 $r$ 到 $r+\dd{r}$ 之间的环带面积与 $r\,\dd r$ 成正比，因此全盘的单位频率光度为
+\[
+L_{\nu} \propto \int_{r_{\rm in}}^{1000r_{\rm in}} B_{\nu}[T_{\rm eff}(r)]\,r\,\dd r
+\propto \nu^{3}\int_{r_{\rm in}}^{1000r_{\rm in}}
+\frac{r\,\dd r}{\exp\!\left[h\nu/(k_{\rm B}T_{\rm eff}(r))\right]-1}
+\]
+温度在 $r=\frac{49}{36}r_{\rm in}$ 处达到最大值 $T_{\max}$
 
+取无量纲频率 $x=h\nu/(k_{\rm B}T_{\max})$，对半径作数值积分，并将 $L_\nu$ 除以其峰值进行归一化。
+
+可以看出，积分结果的低频端趋于瑞利–金斯斜率 $\nu^2$，中频段接近 $\nu^{1/3}$，高频端呈维恩截断。
+
+![薄吸积盘的多温黑体谱](./Black%20Hole%20and%20Compact%20Objects%20Homework.assets/accretion_disk_spectrum.png)
+
+计算与绘图代码见 [Jupyter Notebook](./Black%20Hole%20and%20Compact%20Objects%20Homework.assets/accretion-disk-spectrum.ipynb)
 
 
 
@@ -745,11 +827,60 @@ $$
 
 a) 考虑一开始有很多个小星系，其总质量满足 $10^{4}$–$10^{7}M_{\odot}$ 之间的对数平均分布（即质量取对数后满足平均分布）。这些小星系中心的黑洞初始质量与星系质量无关，满足 $10^{1}$–$10^{4}M_{\odot}$ 之间的对数平均分布。每次从全部星系中抽取一定量的星系对，每个星系对中的两个星系合并，且它们的中心黑洞也完全合并。重复这一随机过程多次后，可以得到最终星系和其中心黑洞的质量。试通过调整参数使得最终星系中可以观察到“星系质量-黑洞质量”相关性。作图对比初始生成的星系和多次合并后的星系的“星系质量-黑洞质量”关系，并请提供必要的解释说明。请注意作图规范。
 
+模拟采用 $N_0 = 2 \times 10^5$ 个种子星系，参数设置为 $\log_{10}(M_{\rm gal,0}/M_\odot) \sim \mathcal{U}(4, 7)$ 与 $\log_{10}(M_{\rm BH,0}/M_\odot) \sim \mathcal{U}(1, 4)$ ，每轮随机抽取当前星系总数的 $f = 20\%$ 配对并合，重复 $T = 50$ 轮后剩余 $N = 1{,}035$ 个星系，此时画出星系质量-黑洞质量的图能够看出明显关联
+
+![image-20261210234106749](./Black%20Hole%20and%20Compact%20Objects%20Homework.assets/image-20261210234106749.png)
+
+这个效应，简单说就是中心极限定理
+
+![image-20261210235121972](./Black%20Hole%20and%20Compact%20Objects%20Homework.assets/image-20261210235121972.png)
+
+从这张图可以非常容易得看出我的 $r$ 和 deviation 大概保持着总和不变的关系，并且 mass ratio 随着次数的增加会趋近于设置的期望，也就是 $10^{-3}$ ，这都是中心极限定理的表现
+
 
 
 b) 请结合课程讲授内容和你所了解的其他内容，简单列举并讨论以上模型所无法解释的观测现象。
+
+这个模型没法解释 missing IMBH，从模拟中我们可以看出对数平均分布经过多次并合之后星系质量和黑洞质量比会分布在初始期望附近，那么抛开观测能力的限制这就很难解释为什么不能在一些质量比较低的星系中心看到中等质量黑洞。
+
+还有就是对于不同红移区域的质量比并不相同，这个是上述这个无模型里假设星系以及黑洞质量正好相加所没有办法解释的。
 
 
 
 6. （附加题，+20 分）该 Jupyter Notebook（`ns-eos.ipynb`）给出了 cgs 单位制下中子星的“Sly”状态方程。其中采用了 [Read et al. (2009)](./Black%20Hole%20and%20Compact%20Objects%20Homework.assets/read-2009-eos-parametrization.pdf) 文章对中子星状态方程的参数化表达。请基于此程序并结合 PYTOV 程序（`PYTOV/PYTOV.py`），计算出四种状态方程（Sly, AP4, WFF3, WFF1）以及这些状态方程所对应的中子星质量-半径关系。相关参数见 Read et al. (2009) 文章的表格三。本题目的解答结果应以 Jupyter Notebook 形式提交。
 
+我使用这个程序加上 PYTOV 计算了这些状态方程以及这些 EOS+TOV 下的质量-半径关系，绘图如下
+
+SLy 的 EOS 曲线如下
+
+![image-20261210153216858](./Black%20Hole%20and%20Compact%20Objects%20Homework.assets/image-20261210153216858.png)
+
+计算得到的质量-半径关系是
+
+![image-20261210153247714](./Black%20Hole%20and%20Compact%20Objects%20Homework.assets/image-20261210153247714.png)
+
+AP4 的 EOS 曲线如下
+
+![image-20261210160336954](./Black%20Hole%20and%20Compact%20Objects%20Homework.assets/image-20261210160336954.png)
+
+计算得到的质量-半径关系是
+
+![image-20261210160354068](./Black%20Hole%20and%20Compact%20Objects%20Homework.assets/image-20261210160354068.png)
+
+WFF3 的 EOS 曲线如下
+
+![image-20261210160517159](./Black%20Hole%20and%20Compact%20Objects%20Homework.assets/image-20261210160517159.png)
+
+计算得到的质量-半径关系是
+
+![image-20261210160531545](./Black%20Hole%20and%20Compact%20Objects%20Homework.assets/image-20261210160531545.png)
+
+WFF1 的 EOS 曲线如下
+
+![image-20261210160701318](./Black%20Hole%20and%20Compact%20Objects%20Homework.assets/image-20261210160701318.png)
+
+计算得到的质量-半径关系是
+
+![image-20261210160714961](./Black%20Hole%20and%20Compact%20Objects%20Homework.assets/image-20261210160714961.png)
+
+计算和绘图脚本见 [Jupyter Notebook](./Black%20Hole%20and%20Compact%20Objects%20Homework.assets/ns-eos.ipynb)
