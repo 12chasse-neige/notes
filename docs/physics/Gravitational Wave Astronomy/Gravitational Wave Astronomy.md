@@ -397,3 +397,6 @@ h_{QNN}=A_{220}e^{-i\omega_{220}t}
 
 这一节对于随机过程，信噪比以及匹配滤波之类的分析也可以见[之前的笔记](./Gravitational%20Waves/Detecting%20Gravitiational%20Waves)
 
+
+
+## 引力波测量的经典和量子噪声
