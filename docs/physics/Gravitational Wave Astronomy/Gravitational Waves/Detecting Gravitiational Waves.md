@@ -441,16 +441,16 @@ $$
 \end{gathered}
 $$
 
-而我们的目的是选取合适的 $k(t)$ 使得 $S/\sqrt{\langle N^{2} \rangle}$ 最大化。使其最大化的滤波函数为
+而我们的目的是选取合适的 $k(t)$ 使得 $H/\sqrt{\langle N^{2} \rangle}$ 最大化。使其最大化的滤波函数为
 
 $$
-\tilde{k}(f) = \text{Const.} \times \frac{\tilde{h}^{*}(f)}{S_{n}(f)} \leftarrow \text{Wiener 滤波函数}
+\tilde{k}(f) = \text{Const.} \times \frac{\tilde{h}^{*}(f)}{S_{n}(f)}
 $$
 
-而将其代入对应的 $S/\sqrt{\langle N^{2} \rangle}$，我们得到
+而将其代入对应的 $H/\sqrt{\langle N^{2} \rangle}$，我们得到
 
 $$
-SNR = \frac{S}{\sqrt{\langle N^{2} \rangle}} = \sqrt{2 \int_{0}^{\infty} \frac{|\tilde{h}(f)|^{2}}{S_{n}(f)} df} \leftarrow \text{信噪比}
+SNR = \frac{H}{\sqrt{\langle N^{2} \rangle}} = \sqrt{2 \int_{0}^{\infty} \frac{|\tilde{h}(f)|^{2}}{S_{n}(f)} df} \leftarrow \text{信噪比}
 $$
 
 因此，对于给定波型，我们可以选取对应合适的滤波器使得期望的信号相对于期望的噪声达到最大。但实际情况中，我们虽然在理论中可以计算双黑洞和双中子星的波型 $h(\lambda)$（其中 $\lambda$ = {质量, 自旋, 偏心率, 各种角度}），但系统的内禀参数 $\lambda$ 却是未知的。因此，在实际操作时我们要要在内禀参数空间选取不同的点一次又一次的作滤波。每一次我们都将得到
@@ -508,7 +508,7 @@ $$
 而 $(\Gamma^{-1})_{ij}$ 这里是 Fisher 信息矩阵的逆。而上式其实也可以写作
 
 $$
-(\frac{\partial \tilde{h}}{\partial \lambda_{j}}, \frac{\partial \tilde{h}}{\partial \lambda_{i}}) \Delta \lambda_{j} = v_{i} \text{或} \Gamma_{ij} \Delta \lambda_{j} = v_{i}, \quad \Delta \lambda = \lambda_{0} - \lambda_{\max}
+\Gamma_{ij} \Delta \lambda_{j} = v_{i}, \quad \Delta \lambda = \lambda_{0} - \lambda_{\max}
 $$
 
 $$

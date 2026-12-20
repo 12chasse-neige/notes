@@ -383,7 +383,91 @@ h_{QNN}=A_{220}e^{-i\omega_{220}t}
 
 ## 双中子星系统
 
-如何区分双中子星系统？一种方法是利用中子星的潮汐形变
+如何区分双中子星系统？一种方法是利用中子星的潮汐形变，这是进入引力波相位修正最大的一项。
+
+假设外部潮汐力可以表示为
+\[
+U_{\rm tide} = \frac{1}{2} \mathcal{E}_{ij} x_{i} x_{j}
+\]
+在中子星的共动系中，我们需要再加上一项离心势
+\[
+\Phi_{\rm c} = \frac{1}{2} \omega^{2} (x^{2} + y^{2})
+\]
+在球坐标展开到第二阶，这个势能就是
+\[
+\Phi_{\rm c} = \frac{1}{3} \omega^{2} r^{2} + \frac{1}{6} \omega^{2} (x^{2} + y^{2} - 2 z^{2}) = \frac{1}{3} \omega^{2} r^{2} (1 - P_{2} (\cos \theta))
+\]
+
+受力平衡可以写作
+\[
+\nabla P + \rho \nabla \Phi = 0
+\]
+我们假设中子星为不可压缩流体，展开这个形式，就可以得到
+\[
+\nabla \delta P + \rho \nabla \delta \Phi + \delta \rho \nabla \Phi_{0} = 0
+\]
+
+\[
+\delta \Phi = \delta U + V = \delta U + U_{\rm tide} + \Phi_{c}
+\]
+
+其中
+\[
+U_{\rm tide} = \frac{1}{2} \mathcal{E}_{ij} x^{i} x^{j}
+\]
+我们假设在潮汐场的影响下星体的四极形变为
+\[
+Q_{ij} = - \lambda \mathcal{E}_{ij}
+\]
+并且引入 Love Number
+\[
+k_{2} = \frac{3}{2} G \lambda R^{-5}
+\]
+利用不可压缩流体的性质，假设每一个质量元相对于平衡位置的移动为 $\xi_{j}$
+\[
+\nabla \cdot \vec{\xi} = 0, \quad \delta \rho = - \vec{\xi} \cdot \nabla \rho_{0}, \quad \delta P = - \vec{\xi} \cdot \nabla P_{0}
+\]
+并且在球坐标下把这些一阶量展开
+\[
+\xi^{r} = r f_{lm} (r) Y_{lm} (\theta, \phi), \quad \delta P = P_{lm} (r) Y_{lm} (\theta, \phi) \\
+\delta \rho = \rho_{lm} (r) Y_{lm} (\theta, \phi), \quad \delta U = U_{lm} (r) Y_{lm} (\theta, \phi) \\
+V = V_{lm} (r) Y_{lm} (\theta, \phi)
+\]
+那么描述微扰的运动方程在牛顿近似下可以写为（平衡+泊松）
+\[
+\nabla \delta P + \rho \nabla \delta \Phi + \delta \rho \nabla \Phi_{0} = 0, \quad \nabla^{2} \delta \Phi = 4 \pi \delta \rho
+\]
+注意到所有零阶项都是球对称的，所以我们可以直接把它拆成角向和径向的
+\[
+P_{lm} + \rho (U_{lm} + V_{lm}) = 0, \quad P'_{lm} + \rho (U'_{lm} + V'_{lm}) + \rho_{lm} \partial_{r} \Phi_{0} = 0
+\]
+考虑不可压缩带来的限制
+\[
+\rho_{lm} = - r f_{lm} \rho'_{0}, \quad P_{lm} = - r f_{lm} P'_{0} = \frac{m_{0}}{r} f_{lm}
+\]
+带入这个限制，我们可以把 Poisson 方程化为
+\[
+\frac{1}{r^{2}} \partial_{r} (r^{2} \partial_{r} U_{lm}) - l(l + 1) U_{lm} = 4 \pi \rho_{lm}
+\]
+
+\[
+r^{2} U''_{lm} + 2r U'_{lm} - l (l + 1) U_{lm} = 4 \pi r^{2} \rho_{lm}
+\]
+
+\[
+r^{2} V''_{lm} + 2r V'_{lm} - l(l + 1) V_{lm} = 0
+\]
+
+所以这个方程是解显然为
+\[
+V_{lm} = \frac{4 \pi}{2l + 1} d_{lm} r^{l}
+\]
+并且在中子星外部
+\[
+U_{lm}^{\rm out} = \frac{4 \pi}{2 l + 1}  \frac{Q^{N}_{lm}}{r^{l+1}}
+\]
+
+
 
 
 
@@ -397,6 +481,21 @@ h_{QNN}=A_{220}e^{-i\omega_{220}t}
 
 这一节对于随机过程，信噪比以及匹配滤波之类的分析也可以见[之前的笔记](./Gravitational%20Waves/Detecting%20Gravitiational%20Waves)
 
+#### 贝叶斯分析
+
+根据贝叶斯定理
+\[
+P (A, B) = P(A | B) P(B)
+\]
+
+\[
+P(A | B ) = \frac{P (B | A) P(A)}{P(B)}
+\]
+
+已知数据，想要反推参数，假设 A 为参数，B 为数据，那么 $P(A)$ 在这里就是理论的先验参数分布。
+
 
 
 ## 引力波测量的经典和量子噪声
+
+见[之前的笔记](./Gravitational%20Waves/Quantum%20Noise.md)
