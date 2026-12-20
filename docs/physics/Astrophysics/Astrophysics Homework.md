@@ -683,5 +683,124 @@ L = \mu a \sqrt{\frac{G(M_{1} + M_{2})}{a}} = \mu \sqrt{G  (M_{1} + M_{2}) a}
    
    这个结果不能直接用来确定外围暗物质晕的密度分布。原因有几点：第一，只有两个点，$\beta$ 只是该区间的局部斜率，不能外推；第二，推导假设了球对称、圆轨道和动力学平衡，而外盘不是良好球队称的；第三，圆周速度给出的是总质量，包含恒星、气体和暗物质，必须先扣除重子才能得到暗物质质量分布。
 
+## 第七次作业
+
+1. 星系形态
+
+   为右图 A、B、C 分类并说明判据。若从侧面观测 C，哪些特征难以识别？哈勃分类图能否给出演化的先后顺序？
+
+   ![hw7-q1-galaxy-morphology](./Astrophysics%20Homework.assets/hw7-q1-galaxy-morphology.png)
+
+   分类与判据
+
+   A：椭圆星系（E），判据为光度分布平滑、等亮度轮廓近似椭圆，无明显的星系盘和旋臂结构。
+
+   B：透镜星系（S0），判据为同时具有明显的中心核球和扁平星系盘，但未见清晰的旋臂结构。
+
+   C：棒旋星系（SB），判据为具有星系盘与核球，中心存在显著的恒星棒结构，且旋臂从棒的两端向外伸出。
+
+   若从侧面观测 C，由于投影压缩和星系盘内尘埃带的消光遮挡，旋臂本身是否存在、形态及缠绕紧密度，以及中心是否存在恒星棒（Bar）都难以识别。
+
+   哈勃分类图不能给出演化的先后顺序。
+
    
+
+2. 从 $\mathrm{H}\alpha$ 谱线估算动力学质量
+
+   盘长轴两侧距中心 $10\,\mathrm{kpc}$ 处，$\mathrm{H}\alpha$ 的视向速度分别为 $\pm 150\,\mathrm{km/s}$。倾角 $i=60^\circ$（正面为 $0^\circ$），气体近似作圆周运动。求圆周速度和球对称近似下的包围质量。若同半径内恒星质量为 $3\times10^{10}\,M_\odot$，质量差能否全部归给暗物质？$G=4.30\times10^{-6}\,\mathrm{kpc}\,(\mathrm{km/s})^2\,M_\odot^{-1}$。
+
+   ![hw7-q2-rotation](./Astrophysics%20Homework.assets/hw7-q2-rotation.png)
+
+   倾角 $i=60^\circ$ 以正面为 $0^\circ$，即盘面法线与视线方向的夹角为 $i$。气体在盘面内作圆周运动，在投影长轴处半径无投影缩短（$r=10\,\mathrm{kpc}$），视向速度与圆周速度满足 $v_{\mathrm{los}} = v_c \sin i$，因此圆周速度为
+   $$
+   v_c = \frac{|v_{\mathrm{los}}|}{\sin i} = \frac{150\,\mathrm{km/s}}{\sin 60^\circ} = 100\sqrt{3}\,\mathrm{km/s} \approx 173.2\,\mathrm{km/s}
+   $$
+   在球对称引力场近似下，$10\,\mathrm{kpc}$ 以内的包围质量为
+   $$
+   M(<r) = \frac{v_c^2 r}{G} = \frac{(100\sqrt{3}\,\mathrm{km/s})^2 \times 10\,\mathrm{kpc}}{4.30\times 10^{-6}\,\mathrm{kpc}\,(\mathrm{km/s})^2\,M_\odot^{-1}} \approx 6.98\times 10^{10}\,M_\odot
+   $$
+   扣除同半径内的恒星质量 $M_* = 3\times 10^{10}\,M_\odot$，质量差为 $\Delta M = M(<r) - M_* \approx 3.98\times 10^{10}\,M_\odot$。
+
+   这部分质量差不能全部归给暗物质，因为第一，星系内还有星际物质以及致密恒星遗迹等其他重子成分；第二，恒星与气体分布在扁平星系盘中而非球对称分布，采用球对称公式 $M=v_c^2 r/G$ 会引入几何偏差。
+
+   
+
+3. 仙女座星系为何向我们靠近？
+
+   M31 距银河系 $0.78\,\mathrm{Mpc}$，径向速度为 $-110\,\mathrm{km/s}$。取 $H_0=70\,\mathrm{km\,s^{-1}\,Mpc^{-1}}$，求纯哈勃流速度与径向本动速度。接近运动与宇宙膨胀矛盾吗？仅凭径向速度能否断定两者会并合？
+
+   ![hw7-q3-m31](./Astrophysics%20Homework.assets/hw7-q3-m31.png)
+
+   纯哈勃流速度为
+   $$
+   v_H = H_0 d = 70\,\mathrm{km\,s^{-1}\,Mpc^{-1}} \times 0.78\,\mathrm{Mpc} = 54.6\,\mathrm{km/s}
+   $$
+   由 $v_{\mathrm{obs}} = v_H + v_{\mathrm{pec},r}$，径向本动速度为
+   $$
+   v_{\mathrm{pec},r} = v_{\mathrm{obs}} - v_H = -110\,\mathrm{km/s} - 54.6\,\mathrm{km/s} = -164.6\,\mathrm{km/s}
+   $$
+   负号表示朝向银河系运动。
+
+   接近运动和宇宙膨胀不矛盾，但是仅凭径向速度不能断定两者会并合。径向速度只给出三维相对速度沿视线方向的分量，缺少切向速度信息：若切向速度大到使总速度超过逃逸速度（总轨道能量 $E \ge 0$），两者不受引力束缚，会在掠过近心点后彼此远离；即使处于束缚轨道（$E < 0$），较大的切向速度也会带来较大的轨道角动量与近心距，使两者表现为偏心绕转或远距离飞掠而非直接并合。
+
+   
+
+4. AGN 有多亮？中心黑洞有多重？
+
+   某 AGN 的总辐射光度 $L=1.26\times10^{46}\,\mathrm{erg/s}$，宽 $\mathrm{H}\beta$ 时延 $\tau=30$ 天（源静止系），特征速度 $\Delta v=4{,}000\,\mathrm{km/s}$。取维里因子 $f=1$，辐射效率 $\eta=0.10$。
+
+   ① 求宽线区半径与中心黑洞质量。
+
+   ② 求爱丁顿比与质量吸积率。
+
+   ③ 若 $\tau$ 和 $L$ 相同，线宽减半，推得的质量和爱丁顿比如何变化？
+   $$
+   R \approx c\tau,\qquad M = \frac{fR\Delta v^2}{G},\qquad L=\eta\dot{M}c^2,\qquad L_{\mathrm{Edd}}=1.26\times10^{38}\,(M/M_\odot)\,\mathrm{erg/s}
+   $$
+   ![hw7-q4-reverberation](./Astrophysics%20Homework.assets/hw7-q4-reverberation.png)
+
+   ① 宽线区半径为
+   $$
+   R \approx c\tau = 2.998\times 10^{10}\,\mathrm{cm/s} \times (30 \times 86400\,\mathrm{s}) \approx 7.77\times 10^{16}\,\mathrm{cm} \approx 0.0252\,\mathrm{pc}
+   $$
+   取 $f=1$、$G=4.30\times 10^{-3}\,\mathrm{pc}\,(\mathrm{km/s})^2\,M_\odot^{-1}$，中心黑洞质量为
+   $$
+   M_\bullet = \frac{f R (\Delta v)^2}{G} = \frac{1 \times 0.02518\,\mathrm{pc} \times (4000\,\mathrm{km/s})^2}{4.30\times 10^{-3}\,\mathrm{pc}\,(\mathrm{km/s})^2\,M_\odot^{-1}} \approx 9.37\times 10^7\,M_\odot
+   $$
+
+   ② 爱丁顿光度为 $L_{\mathrm{Edd}} = 1.26\times 10^{38}\,(M_\bullet/M_\odot)\,\mathrm{erg/s} \approx 1.18\times 10^{46}\,\mathrm{erg/s}$，爱丁顿比为
+   $$
+   \frac{L}{L_{\mathrm{Edd}}} = \frac{1.26\times 10^{46}\,\mathrm{erg/s}}{1.26\times 10^{38} \times 9.37\times 10^7\,\mathrm{erg/s}} \approx 1.07
+   $$
+   质量吸积率为
+   $$
+   \dot{M} = \frac{L}{\eta c^2} = \frac{1.26\times 10^{46}\,\mathrm{erg/s}}{0.10 \times (2.998\times 10^{10}\,\mathrm{cm/s})^2} \approx 1.40\times 10^{26}\,\mathrm{g/s} \approx 2.22\,M_\odot/\mathrm{yr}
+   $$
+
+   ③ 当 $\tau$ 和 $L$ 不变、线宽减半时，宽线区半径 $R \approx c\tau$ 不变，特征速度 $\Delta v$ 减半。由 $M_\bullet = \frac{fR(\Delta v)^2}{G} \propto (\Delta v)^2$，推得的黑洞质量变为原来的 $\frac{1}{4}$；由于 $L_{\mathrm{Edd}} \propto M_\bullet$ 也变为原来的 $\frac{1}{4}$ 且 $L$ 不变，爱丁顿比 $L/L_{\mathrm{Edd}} \propto M_\bullet^{-1}$ 变为原来的 $4$ 倍。
+
+   
+
+5. 看不见宽线，宽线区就不存在吗？
+
+   某塞弗特星系的普通光谱只见窄线，偏振光谱却出现宽 $\mathrm{H}\alpha$，且 X 射线显示较强吸收。
+
+   ① 按普通光谱，它属于哪一型？
+
+   ② 用统一模型解释观测，在右图画散射区、观测者和光路。
+
+   ③ 另一座窄线塞弗特星系未检出偏振宽 $\mathrm{H}\alpha$，能否排除隐藏宽线区？列出两项影响因素。
+
+   ![hw7-q5-agn-torus](./Astrophysics%20Homework.assets/hw7-q5-agn-torus.png)
+
+   ① 按普通光谱只见窄发射线的特征，它属于塞弗特 II 型。
+
+   ② 在 AGN 统一模型中，中心黑洞、吸积盘和高速运动的宽线区被光学厚的轴对称尘埃环包围，而窄线区位于尘埃环之外更大尺度的极向电离锥内，极向区域还分布有由自由电子或尘埃组成的散射区。该源的观测者视线接近尘埃环赤道面，因此下图中的散射可以解释为什么可以看到隐藏的氢线
+
+   ![IMG_2478](./Astrophysics%20Homework.assets/IMG_2478.jpeg)
+   
+   ③ 不能排除隐藏宽线区的存在。主要影响因素包括
+
+   1. 散射区被遮挡或散射路径上的严重尘埃消光：例如尘埃环外缘遮挡了散射区，或宿主星系尘埃带沿视线方向产生严重消光，使散射出的宽 $\mathrm{H}\alpha$ 光大幅衰减；
+2. 宿主星系过亮造成星光稀释与掩盖：散射光只占宽线区本征流量的极小比例，明亮且非偏振的宿主星系连续谱会强烈稀释偏振度，将微弱的偏振宽 $\mathrm{H}\alpha$ 淹没在噪声之下。
 
