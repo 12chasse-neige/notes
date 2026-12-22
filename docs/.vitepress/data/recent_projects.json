@@ -1,7 +1,17 @@
 [
   {
+    "title": "Detecting Gravitational Waves",
+    "desc": "Interferometer response and frequency bands for gravitational wave detection.",
+    "tags": [
+      "gravitational waves",
+      "interferometer",
+      "data analysis"
+    ],
+    "link": "/physics/Gravitational Wave Astronomy/Gravitational Waves/Detecting Gravitiational Waves"
+  },
+  {
     "title": "Astrophysics Homework Solutions",
-    "desc": "Solutions covering hydrogen transitions, Sirius magnitudes, and Rayleigh-Jeans approximation.",
+    "desc": "Solutions on hydrogen spectra, Sirius magnitudes, and Rayleigh-Jeans approximation.",
     "tags": [
       "astrophysics",
       "Rydberg formula",
@@ -18,16 +28,6 @@
       "weak-field approximation"
     ],
     "link": "/physics/Gravitational Wave Astronomy/Gravitational Wave Astronomy"
-  },
-  {
-    "title": "Detecting Gravitational Waves and Data Analysis",
-    "desc": "Ground-based interferometer response to gravitational waves across frequency bands.",
-    "tags": [
-      "gravitational waves",
-      "interferometer",
-      "data analysis"
-    ],
-    "link": "/physics/Gravitational Wave Astronomy/Gravitational Waves/Detecting Gravitiational Waves"
   },
   {
     "title": "PYTOV: TOV Equation Solver",
@@ -55,25 +55,25 @@
     "tags": [
       "astrophysics",
       "stellar spectra",
-      "magnitude"
+      "Hertzsprung-Russell diagram"
     ],
     "link": "/physics/Astrophysics/Astrophysics"
   },
   {
     "title": "Black Holes and Compact Objects",
-    "desc": "Stellar structure, evolution, and compact remnants from hydrostatic equilibrium models.",
+    "desc": "Stellar structure, evolution, and compact remnants via hydrostatic equilibrium and polytropes.",
     "tags": [
       "astrophysics",
       "stellar structure",
-      "compact objects"
+      "polytropic model"
     ],
     "link": "/physics/Astrophysics/Black Hole and Compact Objects"
   },
   {
     "title": "Advanced Calculus Homework 7 Solutions",
-    "desc": "Critical points and extrema of multivariable functions via Hessian analysis",
+    "desc": "Critical points, Hessian classification, and extrema on a closed ball.",
     "tags": [
-      "multivariable calculus",
+      "advanced calculus",
       "critical points",
       "Hessian matrix"
     ],
@@ -81,7 +81,7 @@
   },
   {
     "title": "Feynman Lectures Physics Homework Solutions",
-    "desc": "Solutions to Feynman Lectures physics homework on polarization and particle diffraction.",
+    "desc": "Solutions to Feynman Lectures physics problems on polarization and particle diffraction.",
     "tags": [
       "quantum mechanics",
       "polarization",
@@ -91,7 +91,7 @@
   },
   {
     "title": "Gravitational Wave Astronomy Homework",
-    "desc": "Homework on non-orthogonal coordinates, metric, gradient, and Hessian calculations.",
+    "desc": "Exercises on non-orthogonal coordinates, metric, gradient, and Hessian in curved spacetime.",
     "tags": [
       "gravitational waves",
       "differential geometry",
@@ -111,21 +111,21 @@
   },
   {
     "title": "Atomic and Molecular Physics Homework",
-    "desc": "Hydrogen eigenfunction derivations using radial and spherical harmonic formulas.",
+    "desc": "Derives explicit hydrogen eigenfunctions using radial and angular wavefunctions.",
     "tags": [
       "atomic physics",
       "hydrogen eigenfunctions",
-      "spherical harmonics"
+      "quantum mechanics"
     ],
     "link": "/physics/Atomic and Molecular Physics/Atomic and Molecular Physics Homework"
   },
   {
     "title": "Electrodynamics Homework Vector Analysis",
-    "desc": "Proofs of Levi-Civita identities and vector triple product formulas.",
+    "desc": "Proofs of Levi-Civita identities and vector triple product formulas using Einstein summation.",
     "tags": [
       "electrodynamics",
       "vector analysis",
-      "Einstein summation"
+      "Levi-Civita symbol"
     ],
     "link": "/physics/Electrodynamics/Electrodynamics Homework"
   },
@@ -151,27 +151,27 @@
   },
   {
     "title": "Quantum Mechanics Homework Solutions",
-    "desc": "Worked problems on blackbody photons, Sommerfeld quantization, and de Broglie waves.",
+    "desc": "Solutions covering photon density, infinite well quantization, and de Broglie wave velocities.",
     "tags": [
       "quantum mechanics",
       "homework solutions",
-      "blackbody radiation"
+      "wave function"
     ],
     "link": "/physics/Quantum Physics/Quantum Mechanics/Quantum Mechanics Homework"
   },
   {
     "title": "Statistical Mechanics Homework Solutions",
-    "desc": "Derivations of equations of state and thermal expansion tension relations.",
+    "desc": "Derivations of equations of state and thermal stress in wires",
     "tags": [
       "statistical mechanics",
-      "thermodynamics",
-      "equation of state"
+      "equation of state",
+      "thermodynamics"
     ],
     "link": "/physics/Statistical Mechanics/Statistical Mechanics Homework"
   },
   {
     "title": "Early Universe Thermal History Timeline",
-    "desc": "Timeline of inflation, reheating, neutrino decoupling, and Big Bang nucleosynthesis.",
+    "desc": "Timeline of inflation, reheating, neutrino decoupling, and Big Bang nucleosynthesis epochs.",
     "tags": [
       "early universe",
       "cosmology",
@@ -181,11 +181,11 @@
   },
   {
     "title": "Interferometer Noise and Quantum Noise",
-    "desc": "Noise budget for Advanced LIGO including quantum, thermal, seismic, and residual gas noise.",
+    "desc": "Noise budget of Advanced LIGO interferometer including quantum, thermal, seismic, and residual gas noise.",
     "tags": [
       "gravitational waves",
       "quantum noise",
-      "interferometer sensitivity"
+      "interferometer"
     ],
     "link": "/physics/Gravitational Wave Astronomy/Gravitational Waves/Quantum Noise"
   },
@@ -201,17 +201,17 @@
   },
   {
     "title": "Advanced Calculus Homework 10 Solutions",
-    "desc": "Surface and line integrals solved via parametrization and winding number.",
+    "desc": "Surface and line integrals using parametrization and Green's theorem.",
     "tags": [
       "advanced calculus",
-      "surface integrals",
-      "line integrals"
+      "surface integral",
+      "line integral"
     ],
     "link": "/maths/Advanced Calculus/Advanced Calculus (2) Homework 10"
   },
   {
     "title": "Advanced Calculus Homework 4 Solutions",
-    "desc": "Proofs on minima, closed sets, and extrema on the unit circle.",
+    "desc": "Proofs on minimum existence, closed unit circle, and extrema on compact sets.",
     "tags": [
       "advanced calculus",
       "compactness",
@@ -221,17 +221,17 @@
   },
   {
     "title": "Advanced Calculus Homework 8 Solutions",
-    "desc": "Change of variables for double and triple integrals over curved regions",
+    "desc": "Change-of-variables solutions for double and triple integrals over curved regions.",
     "tags": [
       "advanced calculus",
       "change of variables",
-      "Jacobian"
+      "multiple integrals"
     ],
     "link": "/maths/Advanced Calculus/Advanced Calculus (2) Homework 8"
   },
   {
     "title": "Complex Analysis Homework 6 Solutions",
-    "desc": "Radius of convergence, discontinuity proof, and series summation exercises.",
+    "desc": "Radius of convergence, discontinuity of series sum, and trigonometric series evaluation.",
     "tags": [
       "complex analysis",
       "power series",
@@ -241,21 +241,21 @@
   },
   {
     "title": "Complex Analysis Homework 9 Solutions",
-    "desc": "Proofs on analytic continuation, series singularities, and lacunary power series.",
+    "desc": "Proofs on analytic continuation, singularities, and lacunary power series.",
     "tags": [
       "complex analysis",
       "analytic continuation",
-      "power series"
+      "singularities"
     ],
     "link": "/maths/Complex Analysis/Complex Analysis Homework 9"
   },
   {
     "title": "HLX-1 and Intermediate-Mass Black Holes",
-    "desc": "Literature review of HLX-1 as an intermediate-mass black hole candidate.",
+    "desc": "Review of ESO 243-49 HLX-1 as an intermediate-mass black hole candidate.",
     "tags": [
-      "HLX-1",
       "intermediate-mass black hole",
-      "ultraluminous X-ray source"
+      "hyper-luminous X-ray source",
+      "accretion"
     ],
     "link": "/physics/Astrophysics/X-ray and SMBH/Literature Review"
   },
@@ -290,8 +290,8 @@
     "link": "/physics/Gravitational Wave Astronomy/Gravitational Waves/Gravitational Waves Formation and Propagation"
   },
   {
-    "title": "Qt Basics",
-    "desc": "Introduction to Qt framework basics by Chasse_neige.",
+    "title": "Qt Basics Guide",
+    "desc": "Introduction to Qt framework fundamentals for C++ developers.",
     "tags": [
       "Qt",
       "C++",
