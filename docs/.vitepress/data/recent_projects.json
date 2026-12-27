@@ -1,7 +1,17 @@
 [
   {
-    "title": "Detecting Gravitational Waves",
-    "desc": "Interferometer response and frequency bands for gravitational wave detection.",
+    "title": "Gravitational Wave Astronomy Homework",
+    "desc": "Exercises on non-orthogonal coordinates, metric, connection, and Hessian.",
+    "tags": [
+      "gravitational waves",
+      "differential geometry",
+      "metric tensor"
+    ],
+    "link": "/physics/Gravitational Wave Astronomy/Gravitational Wave Astronomy Homework"
+  },
+  {
+    "title": "Detecting Gravitational Waves and Data Analysis",
+    "desc": "Interferometer response to gravitational waves across frequency bands and detector types.",
     "tags": [
       "gravitational waves",
       "interferometer",
@@ -11,7 +21,7 @@
   },
   {
     "title": "Astrophysics Homework Solutions",
-    "desc": "Solutions on hydrogen spectra, Sirius magnitudes, and Rayleigh-Jeans approximation.",
+    "desc": "Solutions on hydrogen spectra, Sirius distance modulus, and Rayleigh-Jeans approximation.",
     "tags": [
       "astrophysics",
       "Rydberg formula",
@@ -31,11 +41,11 @@
   },
   {
     "title": "PYTOV: TOV Equation Solver",
-    "desc": "Python solver integrating Tolman-Oppenheimer-Volkoff equations for compact star structure.",
+    "desc": "Python solver integrating TOV equations for compact star structure and mass-radius curves.",
     "tags": [
-      "astrophysics",
-      "TOV equations",
-      "compact stars"
+      "Tolman-Oppenheimer-Volkoff",
+      "compact stars",
+      "Runge-Kutta"
     ],
     "link": "/physics/Astrophysics/Black Hole and Compact Objects Homework.assets/PYTOV/INPUT"
   },
@@ -51,10 +61,10 @@
   },
   {
     "title": "Astrophysics Course Notes",
-    "desc": "Notes on astronomical measurements, stellar spectra, magnitudes, and the H-R diagram.",
+    "desc": "Notes on astronomical measurements, stellar spectra, magnitudes, and the Hertzsprung-Russell diagram.",
     "tags": [
       "astrophysics",
-      "stellar spectra",
+      "stellar astronomy",
       "Hertzsprung-Russell diagram"
     ],
     "link": "/physics/Astrophysics/Astrophysics"
@@ -71,7 +81,7 @@
   },
   {
     "title": "Advanced Calculus Homework 7 Solutions",
-    "desc": "Critical points, Hessian classification, and extrema on a closed ball.",
+    "desc": "Critical points and extrema of multivariable functions using Hessian tests",
     "tags": [
       "advanced calculus",
       "critical points",
@@ -81,23 +91,13 @@
   },
   {
     "title": "Feynman Lectures Physics Homework Solutions",
-    "desc": "Solutions to Feynman Lectures physics problems on polarization and particle diffraction.",
+    "desc": "Solutions to Feynman Lectures physics homework on polarization and particle diffraction.",
     "tags": [
       "quantum mechanics",
       "polarization",
       "diffraction"
     ],
     "link": "/physics/Feynman Lectures on Physics/Feynman Lectures on Physics (3) Homework"
-  },
-  {
-    "title": "Gravitational Wave Astronomy Homework",
-    "desc": "Exercises on non-orthogonal coordinates, metric, gradient, and Hessian in curved spacetime.",
-    "tags": [
-      "gravitational waves",
-      "differential geometry",
-      "metric tensor"
-    ],
-    "link": "/physics/Gravitational Wave Astronomy/Gravitational Wave Astronomy Homework"
   },
   {
     "title": "Analytical Mechanics Homework Solutions",
@@ -111,7 +111,7 @@
   },
   {
     "title": "Atomic and Molecular Physics Homework",
-    "desc": "Derives explicit hydrogen eigenfunctions using radial and angular wavefunctions.",
+    "desc": "Derives explicit hydrogen eigenfunctions for n=1 and n=2 states.",
     "tags": [
       "atomic physics",
       "hydrogen eigenfunctions",
@@ -130,18 +130,18 @@
     "link": "/physics/Electrodynamics/Electrodynamics Homework"
   },
   {
-    "title": "Feynman Lectures Physics Homework Solutions",
-    "desc": "Homework on exterior products, Hodge duality, and Einstein summation in vector analysis.",
+    "title": "Feynman Lectures Homework: Vector Analysis",
+    "desc": "Exercises on exterior products, Hodge duality, and Levi-Civita symbols in higher dimensions.",
     "tags": [
       "exterior algebra",
       "Hodge duality",
-      "vector analysis"
+      "Levi-Civita symbol"
     ],
     "link": "/physics/Feynman Lectures on Physics/Feynman Lectures on Physics (2) Homework"
   },
   {
     "title": "General Relativity Homework Solutions",
-    "desc": "Proves energy-momentum tensor is a tensor and derives geodesic equation.",
+    "desc": "Proofs of energy-momentum tensor covariance and geodesic equation derivation.",
     "tags": [
       "general relativity",
       "energy-momentum tensor",
@@ -161,7 +161,7 @@
   },
   {
     "title": "Statistical Mechanics Homework Solutions",
-    "desc": "Derivations of equations of state and thermal stress in wires",
+    "desc": "Derivations of equations of state and thermal stress in metals.",
     "tags": [
       "statistical mechanics",
       "equation of state",
@@ -181,7 +181,7 @@
   },
   {
     "title": "Interferometer Noise and Quantum Noise",
-    "desc": "Noise budget of Advanced LIGO interferometer including quantum, thermal, seismic, and residual gas noise.",
+    "desc": "Noise budget of Advanced LIGO interferometers, including quantum, thermal, seismic, and residual gas noise.",
     "tags": [
       "gravitational waves",
       "quantum noise",
@@ -191,7 +191,7 @@
   },
   {
     "title": "Advanced Calculus Final Review Notes",
-    "desc": "Review of Taylor's theorem with Peano, Lagrange, and Cauchy remainders.",
+    "desc": "Review notes on Taylor's theorem and remainder forms for calculus.",
     "tags": [
       "advanced calculus",
       "Taylor's theorem",
@@ -201,7 +201,7 @@
   },
   {
     "title": "Advanced Calculus Homework 10 Solutions",
-    "desc": "Surface and line integrals using parametrization and Green's theorem.",
+    "desc": "Surface and line integrals using parametrization and Stokes-type identities.",
     "tags": [
       "advanced calculus",
       "surface integral",
@@ -211,7 +211,7 @@
   },
   {
     "title": "Advanced Calculus Homework 4 Solutions",
-    "desc": "Proofs on minimum existence, closed unit circle, and extrema on compact sets.",
+    "desc": "Proofs on extrema, closed sets, and compactness in R2",
     "tags": [
       "advanced calculus",
       "compactness",
@@ -221,7 +221,7 @@
   },
   {
     "title": "Advanced Calculus Homework 8 Solutions",
-    "desc": "Change-of-variables solutions for double and triple integrals over curved regions.",
+    "desc": "Change of variables for double and triple integrals over curved regions",
     "tags": [
       "advanced calculus",
       "change of variables",
@@ -231,7 +231,7 @@
   },
   {
     "title": "Complex Analysis Homework 6 Solutions",
-    "desc": "Radius of convergence, discontinuity of series sum, and trigonometric series evaluation.",
+    "desc": "Radius of convergence, discontinuity proof, and series summation exercises.",
     "tags": [
       "complex analysis",
       "power series",
@@ -241,11 +241,11 @@
   },
   {
     "title": "Complex Analysis Homework 9 Solutions",
-    "desc": "Proofs on analytic continuation, singularities, and lacunary power series.",
+    "desc": "Proofs on analytic continuation, lacunary series, and natural boundary singularities.",
     "tags": [
       "complex analysis",
       "analytic continuation",
-      "singularities"
+      "lacunary series"
     ],
     "link": "/maths/Complex Analysis/Complex Analysis Homework 9"
   },
@@ -253,8 +253,8 @@
     "title": "HLX-1 and Intermediate-Mass Black Holes",
     "desc": "Review of ESO 243-49 HLX-1 as an intermediate-mass black hole candidate.",
     "tags": [
-      "intermediate-mass black hole",
       "hyper-luminous X-ray source",
+      "intermediate-mass black hole",
       "accretion"
     ],
     "link": "/physics/Astrophysics/X-ray and SMBH/Literature Review"
@@ -281,7 +281,7 @@
   },
   {
     "title": "Gravitational Wave Formation and Propagation",
-    "desc": "Linearized gravity derivation of gravitational wave metric perturbations and Einstein equations.",
+    "desc": "Linearized Einstein equations and metric perturbations for gravitational wave analysis.",
     "tags": [
       "gravitational waves",
       "linearized gravity",
