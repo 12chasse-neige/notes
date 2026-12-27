@@ -2095,3 +2095,690 @@ F_{2\Omega} = \frac{16G\mu^{2}\Omega^{6}a^{4}}{15c^{5}}, \quad
 
 
 
+## 第四次作业
+
+### 约定与要求
+
+> 第六章、第八章及探测器物理专题讲座。第 1–4 题必做（70 分），第 5 题选做（20 分）。可引用讲义中的通式，请写出关键推导。数值积分须附程序或算法说明，并通过加密网格或收紧容限检查结果。沿用第八章的傅里叶变换与单边谱约定：
+
+\[
+\tilde{x}(f)=\int_{-\infty}^{\infty}x(t)e^{2\pi i f t}\,\mathrm{d}t,\qquad
+(a|b)=4\operatorname{Re}\int_{\mathcal{B}}\frac{\tilde{a}^*(f)\tilde{b}(f)}{S_n(f)}\,\mathrm{d}f,
+\]
+
+其中 $\mathcal{B}$ 为正频率分析频带，$S_n(f)>0$ 为噪声的真实单边功率谱密度。
+
+### 噪声谱估错了，匹配滤波会损失多少信噪比？
+
+设 $d=h+n$，$h$ 已知，$n$ 为零均值平稳噪声。用给定的估计谱 $\hat{S}_n>0$ 构造统计量
+
+\[
+X=4\operatorname{Re}\int_{\mathcal{B}}\frac{\tilde{h}^*\tilde{d}}{\hat{S}_n}\,\mathrm{d}f,\qquad
+\rho_X=\frac{\langle X\rangle_{h+n}-\langle X\rangle_n}{\sqrt{\operatorname{Var}_n X}}.
+\]
+
+(a)（4分）用真实谱求 $\operatorname{Var}_n X$，证明 $\rho_X\le\rho_{\mathrm{opt}}=\sqrt{(h|h)}$。给出取等条件，并说明若 $\hat{S}_n=2S_n$ 在全频带成立，实际信噪比是否改变。
+
+由于噪声为零均值，在纯噪声假设下有
+
+\[
+\langle X\rangle_n = 4\operatorname{Re}\int_{\mathcal{B}}\frac{\tilde{h}^*(f)\langle\tilde{n}(f)\rangle}{\hat{S}_n(f)}\,\mathrm{d}f = 0,
+\]
+
+因此 $\operatorname{Var}_n X = \langle X^2\rangle_n$。将实部写成 $2\operatorname{Re} z = z + z^*$ 并展开得
+
+\[
+\langle X^2\rangle_n = 4\left\langle\int_{\mathcal{B}}\mathrm{d}f\int_{\mathcal{B}}\mathrm{d}f'\,\frac{\big(\tilde{h}^*(f)\tilde{n}(f)+\tilde{h}(f)\tilde{n}^*(f)\big)\big(\tilde{h}^*(f')\tilde{n}(f')+\tilde{h}(f')\tilde{n}^*(f')\big)}{\hat{S}_n(f)\hat{S}_n(f')}\right\rangle.
+\]
+
+在正频率分析频带 $\mathcal{B}\subset(0,\infty)$ 上，平稳实噪声满足
+
+\[
+\langle\tilde{n}(f)\tilde{n}^*(f')\rangle = \frac{1}{2}S_n(f)\delta(f-f'),\qquad
+\langle\tilde{n}(f)\tilde{n}(f')\rangle = \langle\tilde{n}(f)\tilde{n}^*(-f')\rangle = 0,
+\]
+
+其中第二个等式在 $f,f'>0$ 时因 $f+f'>0$ 严格成立。代入上式并利用 $\delta(f-f')$ 积分得到
+
+\[
+\operatorname{Var}_n X = 4\int_{\mathcal{B}}\mathrm{d}f\int_{\mathcal{B}}\mathrm{d}f'\,\frac{\frac{1}{2}\tilde{h}^*(f)\tilde{h}(f')S_n(f)\delta(f-f') + \mathrm{c.c.}}{\hat{S}_n(f)\hat{S}_n(f')} = 4\int_{\mathcal{B}}\frac{|\tilde{h}(f)|^2 S_n(f)}{\hat{S}_n(f)^2}\,\mathrm{d}f.
+\]
+
+在含信号假设 $d=h+n$ 下，均值之差为
+
+\[
+\langle X\rangle_{h+n} - \langle X\rangle_n = 4\operatorname{Re}\int_{\mathcal{B}}\frac{\tilde{h}^*(f)\tilde{h}(f)}{\hat{S}_n(f)}\,\mathrm{d}f = 4\int_{\mathcal{B}}\frac{|\tilde{h}(f)|^2}{\hat{S}_n(f)}\,\mathrm{d}f.
+\]
+
+记权重 $w(f) = S_n(f)/\hat{S}_n(f) > 0$，利用真实谱内积 $(a|b)$ 可将 $\rho_X$ 改写为
+
+\[
+\rho_X = \frac{\langle X\rangle_{h+n}-\langle X\rangle_n}{\sqrt{\operatorname{Var}_n X}} = \frac{(h\mid wh)}{\sqrt{(wh\mid wh)}}.
+\]
+
+由 Cauchy–Schwarz 不等式 $(h\mid wh)\le\sqrt{(h|h)}\sqrt{(wh\mid wh)}$，即得
+
+\[
+\rho_X \le \sqrt{(h|h)} = \rho_{\mathrm{opt}}.
+\]
+
+取等条件为 $h$ 与 $wh$ 在真实谱内积意义下正比例共线，即在 $\tilde{h}(f)\ne 0$ 的频段上存在常数 $\alpha>0$ 使得 $\hat{S}_n(f)=\alpha S_n(f)$（几乎处处成立）。若 $\hat{S}_n=2S_n$ 在全频带成立，对应 $\alpha=2$，分子与 $\sqrt{\operatorname{Var}_n X}$ 同时变为原来的 $1/2$，实际信噪比不变，仍有 $\rho_X=\rho_{\mathrm{opt}}$。
+
+
+
+(b)（3分）将 $\mathcal{B}$ 分为低、高两个频段。低频段贡献了 $\rho_{\mathrm{opt}}^2$ 的比例 $r$，该段 $\hat{S}_n=4S_n$，高频段 $\hat{S}_n=S_n$。求 $\rho_X/\rho_{\mathrm{opt}}$ 关于 $r$ 的表达式。
+
+将内积按低频段 $\ell$ 与高频段 $h$ 拆分为 $(a|b)=(a|b)_\ell+(a|b)_h$。低频段有 $w=1/4$ 且 $(h|h)_\ell=r(h|h)$，高频段有 $w=1$ 且 $(h|h)_h=(1-r)(h|h)$。代入 (a) 的表达式得到
+
+\[
+\frac{\rho_X}{\rho_{\mathrm{opt}}} = \frac{(h\mid wh)}{\sqrt{(h|h)\,(wh\mid wh)}} = \frac{\frac{1}{4}(h|h)_\ell + (h|h)_h}{\sqrt{(h|h)\left[\frac{1}{16}(h|h)_\ell + (h|h)_h\right]}} = \frac{1-\frac{3}{4}r}{\sqrt{1-\frac{15}{16}r}}.
+\]
+
+
+
+(c)（3分）求 $1-\rho_X/\rho_{\mathrm{opt}}$ 的最大值及相应的 $r$。解释为何 $r=0$ 和 $r=1$ 时损失相同。
+
+记损失函数
+
+\[
+f(r) = 1 - \frac{\rho_X}{\rho_{\mathrm{opt}}} = 1 - \frac{1-\frac{3}{4}r}{\sqrt{1-\frac{15}{16}r}},\qquad r\in[0,1].
+\]
+
+对 $r$ 求导并令 $f'(r)=0$：
+
+\[
+-\frac{-\frac{3}{4}\sqrt{1-\frac{15}{16}r} - \left(1-\frac{3}{4}r\right)\cdot\frac{1}{2}\cdot\frac{-\frac{15}{16}}{\sqrt{1-\frac{15}{16}r}}}{1-\frac{15}{16}r} = 0,
+\]
+
+化简得
+
+\[
+\frac{15}{32}\left(1-\frac{3}{4}r\right) = \frac{3}{4}\left(1-\frac{15}{16}r\right) \;\Longleftrightarrow\; 5\left(1-\frac{3}{4}r\right) = 8\left(1-\frac{15}{16}r\right) \;\Longleftrightarrow\; \frac{15}{4}r = 3,
+\]
+
+解得 $r = \frac{4}{5} = 0.8$。边界值满足 $f(0)=f(1)=0$，而内部 $f(r)\ge 0$，故在 $r=\frac{4}{5}$ 处取得最大值
+
+\[
+\left(1-\frac{\rho_X}{\rho_{\mathrm{opt}}}\right)_{\max} = f\!\left(\frac{4}{5}\right) = 1 - \frac{1-\frac{3}{5}}{\sqrt{1-\frac{3}{4}}} = 1 - \frac{2/5}{1/2} = \frac{1}{5} = 0.2.
+\]
+
+当 $r=0$ 时信号全部位于高频段，有 $\hat{S}_n=S_n$；当 $r=1$ 时信号全部位于低频段，有 $\hat{S}_n=4S_n$。两种情形下估计谱在信号支撑集上均与真实谱成固定正常数比例，由 (a) 的缩放不变性可知 $\rho_X=\rho_{\mathrm{opt}}$，损失均为 $0$。
+
+
+
+### 双中子星旋近的信噪比与啁啾质量测量
+
+一对中子星沿准圆轨道旋近，两星均无自旋，质量各为 $1.3M_\odot$，距离 $D=30\,\mathrm{Mpc}$。视线在轨道平面内，即与轨道角动量夹角 $\iota=\pi/2$。取单台探测器的天线因子 $F_+=1$、$F_\times=0$。忽略红移和潮汐效应。取 $\mathcal{B}=[20,1000]\,\mathrm{Hz}$，令 $x=f/(245.4\,\mathrm{Hz})$，探测器噪声谱取为
+
+\[
+S_n(f)=10^{-48}\,\mathrm{Hz}^{-1}\left[0.0152x^{-4}+0.2935x^{-9/4}+2.7951x^{3/2}-6.508x^{3/4}+17.7622\right].
+\]
+
+(a)（5分）用第六章的领先阶驻相近似写出 $\tilde{h}_{\det}(f)$ 的振幅和相位，计算啁啾质量 $\mathcal{M}$ 及 $|\tilde{h}_{\det}(100\,\mathrm{Hz})|$。若仅将倾角改为 $\iota=0$，振幅改变多少？
+
+由第六章领先阶驻相近似并恢复 SI 单位，正频率处两偏振波形为
+
+\[
+\tilde{h}_+(f) \simeq q_+\mathcal{A}_0 f^{-7/6}e^{i\Psi(f)},\qquad
+\tilde{h}_\times(f) \simeq iq_\times\mathcal{A}_0 f^{-7/6}e^{i\Psi(f)},
+\]
+
+其中几何因子、振幅系数与相位分别为
+
+\[
+q_+ = \frac{1+\cos^2\iota}{2},\qquad q_\times = \cos\iota,\qquad
+\mathcal{A}_0 = \sqrt{\frac{5}{24}}\,\pi^{-2/3}\,\frac{c}{D}\left(\frac{G\mathcal{M}}{c^3}\right)^{5/6},
+\]
+
+\[
+\Psi(f) = 2\pi f t_c - \varphi_c - \frac{\pi}{4} + \frac{3}{128}\left(\frac{\pi G\mathcal{M}f}{c^3}\right)^{-5/3}.
+\]
+
+传播时间 $D/c$ 已吸收进形式并合时刻 $t_c$。本题 $\iota=\pi/2$ 给出 $q_+=1/2$、$q_\times=0$，结合 $F_+=1$、$F_\times=0$，探测器记录的标量响应为
+
+\[
+\tilde{h}_{\det}(f) = F_+\tilde{h}_+(f) + F_\times\tilde{h}_\times(f) = \frac{1}{4}\sqrt{\frac{5}{6}}\,\pi^{-2/3}\,\frac{c}{D}\left(\frac{G\mathcal{M}}{c^3}\right)^{5/6} f^{-7/6}e^{i\Psi(f)}.
+\]
+
+由 $m_1=m_2=1.3M_\odot$ 得总质量 $M=2.6M_\odot$、对称质量比 $\eta=m_1m_2/M^2=1/4$，因此啁啾质量为
+
+\[
+\mathcal{M} = \eta^{3/5}M = 2.6\times\left(\frac{1}{4}\right)^{3/5}M_\odot = 1.1317\,M_\odot \approx 1.132\,M_\odot.
+\]
+
+代入 $G\mathcal{M}/c^3=5.57425\times10^{-6}\,\mathrm{s}$、$D/c=3.08781\times10^{15}\,\mathrm{s}$，得到振幅系数 $\mathcal{A}_{\det}=\frac{1}{2}\mathcal{A}_0=1.4424\times10^{-21}\,\mathrm{s}^{-1/6}$，在 $f=100\,\mathrm{Hz}$ 处
+
+\[
+|\tilde{h}_{\det}(100\,\mathrm{Hz})| = \mathcal{A}_{\det}\,(100\,\mathrm{Hz})^{-7/6} = 6.695\times10^{-24}\,\mathrm{Hz}^{-1}.
+\]
+
+若仅将倾角改为 $\iota=0$，则 $q_+$ 由 $1/2$ 增大为 $1$，$q_\times$ 由 $0$ 增大为 $1$。由于探测器天线因子为 $F_+=1$、$F_\times=0$，只响应 $+$ 偏振分量，因此 $|\tilde{h}_{\det}(f)|$ 变为原来的 $2$ 倍。
+
+
+
+(b)（7分）计算 $\rho_{\mathrm{opt}}$。以 $150\,\mathrm{Hz}$ 为分界，按第 1 题 (b) 的设定求 $r$ 和 $\rho_X$。将所得的信噪比损失与第 1 题的最大损失作比较，保留三位有效数字。
+
+数值计算与收敛性检验程序见同目录下的 `rho_opt.nb`
+
+\[
+\rho_{\mathrm{opt}} = \sqrt{4\int_{20}^{1000}\frac{\mathcal{A}_{\det}^2 f^{-7/3}}{S_n(f)}\,\mathrm{d}f} = 49.154 \approx 49.2.
+\]
+
+以 $150\,\mathrm{Hz}$ 为分界，低频段 $[20,150]\,\mathrm{Hz}$ 贡献的比例为
+
+\[
+r = \frac{4\int_{20}^{150}|\tilde{h}_{\det}(f)|^2/S_n(f)\,\mathrm{d}f}{\rho_{\mathrm{opt}}^2} = 0.80007 \approx 0.800.
+\]
+
+在低频段 $\hat{S}_n=4S_n$、高频段 $\hat{S}_n=S_n$ 的设定下，直接数值积分与第 1(b) 题解析式均给出
+
+\[
+\rho_X = \frac{4\int_{20}^{1000}|\tilde{h}_{\det}(f)|^2/\hat{S}_n(f)\,\mathrm{d}f}{\sqrt{4\int_{20}^{1000}|\tilde{h}_{\det}(f)|^2 S_n(f)/\hat{S}_n(f)^2\,\mathrm{d}f}} = 39.324 \approx 39.3,\qquad
+\frac{\rho_X}{\rho_{\mathrm{opt}}} = 0.80000 \approx 0.800.
+\]
+
+对应的信噪比损失为 $1-\rho_X/\rho_{\mathrm{opt}}=0.200$。因为 $r=0.80007$ 几乎恰好落在第 1(c) 题的最大损失点 $r=4/5=0.800$ 上，本次损失与第 1 题的最大损失 $1/5=0.200$ 在三位有效数字下完全一致。
+
+
+
+(c)（10分）暂时固定并合时刻 $t_c$ 和相位 $\varphi_c$，只拟合 $\ln(\mathcal{M}/M_\odot)$ 和 $\ln(D/\mathrm{Mpc})$。写出两个波形导数，用真实谱构造 Fisher 矩阵并由其逆求 $\sigma_{\mathcal{M}}/\mathcal{M}$ 和 $\sigma_D/D$。对质量求导时保留振幅和相位两项。
+
+记 $\lambda_1=\ln(\mathcal{M}/M_\odot)$、$\lambda_2=\ln(D/\mathrm{Mpc})$。对 $\tilde{h}_{\det}(f)$ 求偏导并保留振幅和相位两项：
+
+\[
+\frac{\partial\tilde{h}_{\det}}{\partial\ln\mathcal{M}} = \left[\frac{5}{6} - \frac{5i}{128}\left(\frac{\pi G\mathcal{M}f}{c^3}\right)^{-5/3}\right]\tilde{h}_{\det}(f),\qquad
+\frac{\partial\tilde{h}_{\det}}{\partial\ln D} = -\tilde{h}_{\det}(f).
+\]
+
+由 $\Gamma_{ij}=(\partial_i h\mid\partial_j h)$ 构造 $2\times2$ Fisher 矩阵（交叉虚部在取实部时消去）：
+
+\[
+\Gamma_{11} = 4\int_{20}^{1000}\frac{|\tilde{h}_{\det}(f)|^2}{S_n(f)}\left[\frac{25}{36}+\frac{25}{16384}\left(\frac{\pi G\mathcal{M}f}{c^3}\right)^{-10/3}\right]\mathrm{d}f,
+\]
+
+\[
+\Gamma_{12} = \Gamma_{21} = -\frac{5}{6}\cdot 4\int_{20}^{1000}\frac{|\tilde{h}_{\det}(f)|^2}{S_n(f)}\,\mathrm{d}f = -\frac{5}{6}\rho_{\mathrm{opt}}^2,\qquad
+\Gamma_{22} = 4\int_{20}^{1000}\frac{|\tilde{h}_{\det}(f)|^2}{S_n(f)}\,\mathrm{d}f = \rho_{\mathrm{opt}}^2.
+\]
+
+其中 $\Gamma_{11}$ 的振幅项仅贡献 $1677.89$，而相位项贡献 $9.4807\times10^{10}$，比振幅项大 $5.650\times10^7$ 倍。数值积分及其逆矩阵为
+
+\[
+\Gamma^{(2)} = \begin{pmatrix} 9.4807\times10^{10} & -2013.464 \\ -2013.464 & 2416.157 \end{pmatrix},\qquad
+\left(\Gamma^{(2)}\right)^{-1} = \begin{pmatrix} 1.0548\times10^{-11} & 8.7898\times10^{-12} \\ 8.7898\times10^{-12} & 4.1388\times10^{-4} \end{pmatrix}.
+\]
+
+由此得到两个相对误差
+
+\[
+\frac{\sigma_{\mathcal{M}}}{\mathcal{M}} = \sqrt{\left(\Gamma^{(2)}\right)^{-1}_{11}} = 3.248\times10^{-6},\qquad
+\frac{\sigma_D}{D} = \sqrt{\left(\Gamma^{(2)}\right)^{-1}_{22}} = 2.034\times10^{-2}.
+\]
+
+
+
+(d)（8分）将 $t_c$, $\varphi_c$ 也作为待估参数，重新求上述两项边缘化误差。再将频带下限提高到 $40\,\mathrm{Hz}$，比较 $\rho_{\mathrm{opt}}$ 与四参数拟合的 $\sigma_{\mathcal{M}}/\mathcal{M}$ 各自变化的倍数。结合相位导数的频率依赖，解释为何两者对低频数据的敏感程度不同。
+
+>  可取 $GM_\odot/c^3=4.92549\times10^{-6}\,\mathrm{s}$，$1\,\mathrm{Mpc}/c=1.02927\times10^{14}\,\mathrm{s}$。所有积分上下限均与参数无关。
+
+取参数顺序 $\big(\ln(\mathcal{M}/M_\odot),\,\ln(D/\mathrm{Mpc}),\,t_c,\,\varphi_c\big)$，补充导数
+
+\[
+\frac{\partial\tilde{h}_{\det}}{\partial t_c} = 2\pi i f\,\tilde{h}_{\det}(f),\qquad
+\frac{\partial\tilde{h}_{\det}}{\partial\varphi_c} = -i\,\tilde{h}_{\det}(f).
+\]
+
+因 $\partial_{\ln D}\tilde{h}_{\det}$ 与 $\partial_{t_c}\tilde{h}_{\det}$、$\partial_{\varphi_c}\tilde{h}_{\det}$ 的比值为纯虚数，故 $\Gamma_{23}=\Gamma_{24}=0$。在 $[20,1000]\,\mathrm{Hz}$ 下数值计算得完整 $4\times4$ Fisher 矩阵
+
+\[
+\Gamma^{(4)} = \begin{pmatrix}
+9.481\times10^{10} & -2013.464 & -3.075\times10^{9} & 1.042\times10^{7} \\
+-2013.464 & 2416.157 & 0 & 0 \\
+-3.075\times10^{9} & 0 & 2.635\times10^{9} & -1.711\times10^{6} \\
+1.042\times10^{7} & 0 & -1.711\times10^{6} & 2416.157
+\end{pmatrix}.
+\]
+
+求逆得到边缘化误差（同时有 $\sigma_{t_c}=3.081\times10^{-5}\,\mathrm{s}$、$\sigma_{\varphi_c}=4.352\times10^{-2}\,\mathrm{rad}$）
+
+\[
+\frac{\sigma_{\mathcal{M}}}{\mathcal{M}} = 5.208\times10^{-6},\qquad
+\frac{\sigma_D}{D} = 2.034\times10^{-2}.
+\]
+
+将频带下限提高到 $40\,\mathrm{Hz}$ 后，重新积分并求逆得到
+
+\[
+\rho_{\mathrm{opt}}^{40} = 43.938,\qquad
+\left(\frac{\sigma_{\mathcal{M}}}{\mathcal{M}}\right)^{40} = 1.545\times10^{-5},\qquad
+\left(\frac{\sigma_D}{D}\right)^{40} = 2.276\times10^{-2}.
+\]
+
+两者相对 $[20,1000]\,\mathrm{Hz}$ 结果的变化倍数为
+
+\[
+\frac{\rho_{\mathrm{opt}}^{40}}{\rho_{\mathrm{opt}}^{20}} = 0.894,\qquad
+\frac{(\sigma_{\mathcal{M}}/\mathcal{M})^{40}}{(\sigma_{\mathcal{M}}/\mathcal{M})^{20}} = 2.967.
+\]
+
+两者对低频数据敏感程度不同的原因来自两方面。第一，$\rho_{\mathrm{opt}}^2$ 的被积函数权重为 $|\tilde{h}_{\det}|^2/S_n\propto f^{-7/3}/S_n$，而质量参数的信息主要由相位导数 $\partial_{\ln\mathcal{M}}\Psi\propto f^{-5/3}$ 提供，它在 $\Gamma_{11}$ 中额外引入了 $f^{-10/3}$ 的强低频权重，使总权重变为 $f^{-17/3}/S_n$；去掉 $[20,40]\,\mathrm{Hz}$ 后，$\rho_{\mathrm{opt}}^2$ 仅下降 $20.1\%$（，而 $\Gamma_{11}$ 下降为原来的 $1/5.261$，单独由 $1/\sqrt{\Gamma_{11}}$ 给出的误差就放大了 $2.294$ 倍。第二，失去低频段的长期相位演化后，幂律项 $f^{-5/3}$ 与 $t_c$ 对应的线性项 $f$ 以及 $\varphi_c$ 对应的常数项在窄频带内更难区分，参数相关性增强，使边缘化放大因子 $\sqrt{(\Gamma^{-1})_{11}\Gamma_{11}}$ 从 $1.604$ 增大到 $2.074$。两个因素相乘恰给出 $2.294\times1.294=2.967$ 倍。
+
+
+
+### 从探测器数据中扣除相关噪声
+
+两个零均值、联合平稳的实过程 $u,v$ 分别表示主通道和辅助通道的噪声。按第八章约定，互谱中复共轭作用在第一个量上。对 $f>0$，
+
+\[
+S_{uv}(f)=\lim_{T\to\infty}\frac{2}{T}\big\langle \tilde{u}_T^*(f)\tilde{v}_T(f)\big\rangle,\qquad S_u=S_{uu}>0,\quad S_v=S_{vv}>0,
+\]
+
+其中下标 $T$ 表示时长为 $T$ 的数据段。允许离线滤波，各频率的复权重满足 $W(-f)=W^*(f)$。
+
+(a)（3分）从定义推导 $S_{u+v}$。如果 $S_{uv}$ 是非零纯虚数，直接将两路相加时，互谱对总功率有无贡献？能否据此断言两个过程在所有时延下均不相关？
+
+对 $f>0$，由互谱定义展开
+
+\[
+S_{u+v}(f) = \lim_{T\to\infty}\frac{2}{T}\left\langle\big(\tilde{u}_T^*(f)+\tilde{v}_T^*(f)\big)\big(\tilde{u}_T(f)+\tilde{v}_T(f)\big)\right\rangle = S_u(f) + S_v(f) + S_{uv}(f) + S_{vu}(f).
+\]
+
+因为 $S_{vu}(f)=S_{uv}^*(f)$，所以
+
+\[
+S_{u+v}(f) = S_u(f) + S_v(f) + 2\operatorname{Re} S_{uv}(f).
+\]
+
+如果 $S_{uv}$ 是非零纯虚数，则 $S_{uv}+S_{vu}=2\operatorname{Re}S_{uv}=0$，直接将两路相加时互谱对总功率没有贡献。
+
+但不能据此断言两个过程在所有时延下均不相关。
+
+记 $S_{uv}(f)=iF(f)$，由实过程的共轭对称性 $\tilde{u}_T(-f)=\tilde{u}_T^*(f)$、$\tilde{v}_T(-f)=\tilde{v}_T^*(f)$ 可知 $S_{uv}(-f)=S_{uv}^*(f)=-S_{uv}(f)$，即 $F(-f)=-F(f)$ 为奇函数。由  Wiener–Khintchine 定理
+\[
+C_{uv}(\tau) = \langle u(t)v(t+\tau)\rangle = \operatorname{Re}\int_0^\infty S_{uv}(f)e^{-2\pi i f\tau}\,\mathrm{d}f = \int_0^\infty F(f)\sin(2\pi f\tau)\,\mathrm{d}f.
+\]
+
+在 $\tau=0$ 时确有 $C_{uv}(0)=0$；而在 $\tau\ne 0$ 时，由于 $F(f)\not\equiv 0$，该正弦变换一般非零，两个过程在非零时延下仍可能存在相关。
+
+
+
+(b)（4分）对 $\tilde{r}=\tilde{u}-W\tilde{v}$，求使 $S_r$ 最小的 $W$，并用平方相干度 $\gamma^2=|S_{uv}|^2/(S_uS_v)$ 写出 $S_{r,\min}/S_u$。若只允许实权重，纯虚互谱还能用于降低噪声吗？
+
+残差的单边功率谱密度为
+
+\[
+S_r = \lim_{T\to\infty}\frac{2}{T}\left\langle(\tilde{u}_T^*-W^*\tilde{v}_T^*)(\tilde{u}_T-W\tilde{v}_T)\right\rangle = S_u - W^*S_{vu} - WS_{uv} + |W|^2 S_v.
+\]
+
+利用 $S_{vu}=S_{uv}^*$ 对复数 $W$ 配方
+
+\[
+S_r = S_v\left|W - \frac{S_{uv}^*}{S_v}\right|^2 + S_u - \frac{|S_{uv}|^2}{S_v}.
+\]
+
+第一项非负且仅在 $W=S_{uv}^*/S_v$ 处取零，故唯一最优复权重为
+
+\[
+W_{\mathrm{opt}}(f) = \frac{S_{uv}^*(f)}{S_v(f)},
+\]
+
+它也自动满足 $W_{\mathrm{opt}}(-f)=W_{\mathrm{opt}}^*(f)$。用平方相干度 $\gamma^2=|S_{uv}|^2/(S_uS_v)$ 表示最小残差谱之比
+
+\[
+\frac{S_{r,\min}}{S_u} = 1 - \gamma^2.
+\]
+
+若只允许实权重 $W\in\mathbb{R}$，在 $S_{uv}$ 为纯虚数时 $W^*S_{vu}+WS_{uv}=2W\operatorname{Re}S_{uv}=0$，于是
+
+\[
+S_r = S_u + W^2 S_v \ge S_u
+\]
+
+（仅在 $W=0$ 时取等），因此实权重不能利用纯虚互谱降低噪声。
+
+
+
+(c)（3分）在一个窄频带内，$S_u=S_v=S_0$，$S_{uv}=0.8iS_0$。主通道为 $\tilde{h}+\tilde{u}$，辅助通道却混入了信号，输出为 $i\tilde{h}/2+\tilde{v}$。仍用 (b) 的最优复权重相减。求信号振幅和噪声振幅谱密度各自变为原来的几倍。该频带内的信噪比提高了吗？
+
+由 (b) 得最优复权重为
+
+\[
+W_{\mathrm{opt}} = \frac{S_{uv}^*}{S_v} = \frac{-0.8iS_0}{S_0} = -0.8i.
+\]
+
+相减后的输出为
+
+\[
+(\tilde{h}+\tilde{u}) - (-0.8i)\left(\frac{i}{2}\tilde{h}+\tilde{v}\right) = (1-0.4)\tilde{h} + \tilde{u} + 0.8i\tilde{v} = 0.6\tilde{h} + \tilde{u} + 0.8i\tilde{v}.
+\]
+
+信号振幅由 $\tilde{h}$ 变为 $0.6\tilde{h}$，即变为原来的 $0.6$ 倍。残差噪声的功率谱密度为
+
+\[
+S_r = S_u - \frac{|S_{uv}|^2}{S_v} = S_0 - 0.64S_0 = 0.36S_0,
+\]
+
+因此噪声振幅谱密度 $\sqrt{S_r}=\sqrt{0.36S_0}=0.6\sqrt{S_0}$，也变为原来的 $0.6$ 倍。该频带内的信噪比 $\propto |\tilde{h}_{\mathrm{out}}|/\sqrt{S_r}$ 变为原来的 $0.6/0.6=1$ 倍，没有提高。
+
+
+
+### 干涉仪的量子噪声与读出方式
+
+提高激光功率能否同时改善低频和高频的灵敏度？考虑一个理想、无损的干涉仪，忽略经典噪声和臂腔的频率响应。臂长 $L=4\,\mathrm{km}$，四面镜子的质量均为 $M=40\,\mathrm{kg}$。以 $Lh$ 表示引力波引起的两臂长度差，差模有效质量为 $\mu=M/4$。设 $\Omega=2\pi f$，等效应变噪声为
+
+\[
+\tilde{n}_h=\frac{1}{L}\left(\tilde{Z}-\frac{\tilde{F}}{\mu\Omega^2}\right),
+\]
+
+其中 $Z$ 是折算到位移的读出噪声，$F$ 是辐射压力涨落产生的反作用力。下文均用每赫兹的单边对称化谱，互谱取实数，满足 $S_{ZZ}S_{FF}-S_{ZF}^2\ge\hbar^2$。令 $p=P/P_0>0$ 为光功率与参考功率之比，$f_0=100\,\mathrm{Hz}$，$K_0=\mu(2\pi f_0)^2$。对通常的相位读出，$Z=Z_0$ 为散粒噪声，且有
+
+\[
+S_{Z_0Z_0}=\frac{\hbar}{pK_0},\qquad S_{FF}=\hbar pK_0,\qquad S_{Z_0F}=0.
+\]
+
+(a)（5分）写出应变噪声功率谱 $S_h=S_{n_hn_h}$。在给定 $f$ 处调节 $p$，求最优功率比和噪声下限 $S_h^{\mathrm{SQL}}(f)$，即标准量子极限。说明此时两项噪声的贡献有何关系。
+
+应变噪声单边功率谱密度的一般形式为
+
+\[
+S_h(f) = S_{n_hn_h} = \frac{1}{L^2}\left[S_{ZZ} - \frac{1}{\mu\Omega^2}(S_{ZF}+S_{FZ}) + \frac{1}{\mu^2\Omega^4}S_{FF}\right].
+\]
+
+代入常规相位读出条件 $S_{Z_0Z_0}=\hbar/(pK_0)$、$S_{FF}=\hbar pK_0$、$S_{Z_0F}=0$，得
+
+\[
+S_h(f) = \frac{1}{L^2}\left(\frac{\hbar}{pK_0} + \frac{\hbar pK_0}{\mu^2\Omega^4}\right).
+\]
+
+在给定频率 $f$ 处，由均值不等式，当且仅当两项噪声相等时 $S_h(f)$ 取最小值：
+
+\[
+\frac{\hbar}{pK_0} = \frac{\hbar pK_0}{\mu^2\Omega^4} \;\Longrightarrow\; p_{\mathrm{opt}}(f) = \frac{\mu\Omega^2}{K_0} = \left(\frac{f}{f_0}\right)^2.
+\]
+
+对应的噪声下限即标准量子极限为
+
+\[
+S_h^{\mathrm{SQL}}(f) = \frac{2\hbar}{\mu\Omega^2 L^2}.
+\]
+
+此时散粒噪声与辐射压力反作用噪声的贡献恰好相等，各占总噪声功率谱的一半。
+
+
+
+(b)（4分）在 50 和 200 Hz 处，分别计算将 $p$ 从 1 提到 4 后 $\sqrt{S_h}$ 变为原来的几倍。结合自由质量的力学响应，解释这两个频率上的变化。
+
+利用 $K_0=\mu(2\pi f_0)^2$ 可将 $S_h(f)$ 写成
+
+\[
+S_h(f) = \frac{\hbar}{L^2 K_0}\left[\frac{1}{p} + p\left(\frac{f_0}{f}\right)^4\right].
+\]
+
+在 $f=50\,\mathrm{Hz}$ 处，$f_0/f=2$、$(f_0/f)^4=16$。$p=1$ 时括号内为 $1+16=17$，$p=4$ 时为 $\frac{1}{4}+64=\frac{257}{4}$，因此 $\sqrt{S_h}$ 变为原来的
+
+\[
+\sqrt{\frac{257/4}{17}} = \frac{\sqrt{257}}{2\sqrt{17}} \approx 1.944.
+\]
+
+在 $f=200\,\mathrm{Hz}$ 处，$f_0/f=1/2$、$(f_0/f)^4=1/16$。$p=1$ 时括号内为 $1+\frac{1}{16}=\frac{17}{16}$，$p=4$ 时为 $\frac{1}{4}+\frac{4}{16}=\frac{1}{2}=\frac{8}{16}$，因此 $\sqrt{S_h}$ 变为原来的
+
+\[
+\sqrt{\frac{8/16}{17/16}} = \sqrt{\frac{8}{17}} = 2\sqrt{\frac{2}{17}} \approx 0.686.
+\]
+
+物理上，自由质量在辐射压力 $\tilde{F}$ 下的位移响应为 $\tilde{x}=-\tilde{F}/(\mu\Omega^2)$，所以辐射压力噪声功率谱按 $p/\Omega^4$ 缩放，而散粒噪声功率谱按 $1/p$ 缩放。在 $50\,\mathrm{Hz}$ 处辐射压力噪声占绝对主导，增大光功率会放大反作用力涨落，使 $\sqrt{S_h}$ 接近按 $\sqrt{p}=2$ 倍变大；在 $200\,\mathrm{Hz}$ 处散粒噪声占主导，提高光功率有效抑制了散粒噪声，从而将 $\sqrt{S_h}$ 降至原来的 $0.686$ 倍。
+
+
+
+(c)（6分）以下固定 $p=1$。改变输出光场的读出角，使 $\tilde{Z}=\tilde{Z}_0+a\tilde{F}/K_0$，其中 $a$ 为实数，信号增益不变。这一关联来自对输出光场不同正交分量的组合，无须另行测量 $F$。验证 $S_{ZZ}S_{FF}-S_{ZF}^2=\hbar^2$。选取一个常数 $a$ 使 100 Hz 处的噪声最小，求这一读出设置下 $S_h<S_h^{\mathrm{SQL}}$ 的频率区间。
+
+固定 $p=1$ 并利用 $S_{Z_0F}=0$，计算各单边谱密度
+
+\[
+S_{ZZ} = S_{Z_0Z_0} + \frac{a}{K_0}(S_{Z_0F}+S_{FZ_0}) + \frac{a^2}{K_0^2}S_{FF} = \frac{\hbar}{K_0}(1+a^2),
+\]
+
+\[
+S_{ZF} = S_{Z_0F} + \frac{a}{K_0}S_{FF} = \hbar a,\qquad S_{FF} = \hbar K_0.
+\]
+
+因此
+
+\[
+S_{ZZ}S_{FF} - S_{ZF}^2 = \frac{\hbar}{K_0}(1+a^2)\cdot(\hbar K_0) - (\hbar a)^2 = \hbar^2,
+\]
+
+最小不确定关系严格成立。将其代入应变噪声谱
+
+\[
+S_h(f) = \frac{1}{L^2}\left[\frac{\hbar}{K_0}(1+a^2) - \frac{2\hbar a}{\mu\Omega^2} + \frac{\hbar K_0}{\mu^2\Omega^4}\right] = \frac{\hbar}{L^2 K_0}\left[1 + \left(a - \frac{f_0^2}{f^2}\right)^2\right].
+\]
+
+在 $f=f_0=100\,\mathrm{Hz}$ 处 $f_0^2/f^2=1$，故取常数 $a=1$ 时该频点噪声最小，为 $S_h^{\min}(100\,\mathrm{Hz})=\frac{\hbar}{L^2 K_0}=\frac{1}{2}S_h^{\mathrm{SQL}}(100\,\mathrm{Hz})$。固定 $a=1$ 时，条件 $S_h(f)<S_h^{\mathrm{SQL}}(f)$ 化为
+
+\[
+\frac{\hbar}{L^2 K_0}\left[2 - 2\left(\frac{f_0}{f}\right)^2 + \left(\frac{f_0}{f}\right)^4\right] < \frac{2\hbar}{L^2 K_0}\left(\frac{f_0}{f}\right)^2.
+\]
+
+令 $x=f/f_0>0$，即
+
+\[
+2x^2 + \frac{1}{x^2} < 4 \;\Longleftrightarrow\; 2x^4 - 4x^2 + 1 < 0 \;\Longleftrightarrow\; 1 - \frac{\sqrt{2}}{2} < x^2 < 1 + \frac{\sqrt{2}}{2}.
+\]
+
+因此 $S_h<S_h^{\mathrm{SQL}}$ 的频率区间为
+
+\[
+f \in \left(\sqrt{1-\frac{\sqrt{2}}{2}}\cdot 100\,\mathrm{Hz},\;\sqrt{1+\frac{\sqrt{2}}{2}}\cdot 100\,\mathrm{Hz}\right) \approx (54.12,\;130.66)\,\mathrm{Hz}.
+\]
+
+
+
+(d)（5分）若用理想滤波腔使读出角随频率变化，求逐频最优的 $a(f)$。列出该方案与 (c) 的固定读出在 50、100、200 Hz 处的 $S_h/S_h^{\mathrm{SQL}}$。指出推导标准量子极限时用到的哪一假设在此失效，并说明为什么噪声低于该极限仍满足不确定关系。
+
+由 (c) 的配方表达式 $S_h(f)=\frac{\hbar}{L^2 K_0}\left[1+\big(a(f)-f_0^2/f^2\big)^2\right]$ 可知，逐频最优读出参数为
+
+\[
+a(f) = \left(\frac{f_0}{f}\right)^2.
+\]
+
+此时反作用噪声被完全抵消，仅剩常值散粒噪声 $S_h^{\mathrm{opt}}(f)=\frac{\hbar}{L^2 K_0}$。与 $S_h^{\mathrm{SQL}}(f)=\frac{2\hbar}{L^2 K_0}\left(\frac{f_0}{f}\right)^2$ 相比得
+
+\[
+\frac{S_h^{\mathrm{opt}}(f)}{S_h^{\mathrm{SQL}}(f)} = \frac{1}{2}\left(\frac{f}{f_0}\right)^2,\qquad
+\frac{S_h^{a=1}(f)}{S_h^{\mathrm{SQL}}(f)} = \left(\frac{f}{f_0}\right)^2 - 1 + \frac{1}{2}\left(\frac{f_0}{f}\right)^2.
+\]
+
+在 50、100、200 Hz 处的比值为
+
+| 读出方案 | 50 Hz ($f/f_0=1/2$) | 100 Hz ($f/f_0=1$) | 200 Hz ($f/f_0=2$) |
+| :---: | :---: | :---: | :---: |
+| 逐频最优 $a(f)=(f_0/f)^2$ | $1/8$ | $1/2$ | $2$ |
+| 固定读出 $a=1$ | $5/4$ | $1/2$ | $25/8$ |
+
+推导标准量子极限时用到“读出噪声与反作用力互不相关”，即 $S_{ZF}=0$。引入变分读出角后 $S_{ZF}=\hbar a\ne 0$，该假设不再成立，所以交叉项 $-2S_{ZF}/(\mu\Omega^2)$ 不再为零。然而完整的 Heisenberg 不确定关系 $S_{ZZ}S_{FF}-S_{ZF}^2\ge\hbar^2$ 仍严格满足；正是利用正的互关联 $S_{ZF}>0$ 在输出端对辐射压力噪声产生相消干涉，才能在满足不确定关系的前提下突破标准量子极限。
+
+
+
+### 频率标准的稳定性与 Allan 方差
+
+测量一台钟的频率时，延长平均时间是否总能提高精度？设钟的相位为 $\phi(t)$，标称角频率为 $\omega_0$。定义无量纲的分数频率偏差 $y(t)$ 及其在一个时间段内的平均值
+
+\[
+y(t)=\frac{\dot{\phi}(t)-\omega_0}{\omega_0},\qquad
+\bar{y}_\tau(t)=\frac{1}{\tau}\int_t^{t+\tau}y(t')\,\mathrm{d}t'.
+\]
+
+将两段相邻、等长且互不重叠的平均值相减，定义
+
+\[
+z_\tau(t)=\frac{\bar{y}_\tau(t+\tau)-\bar{y}_\tau(t)}{\sqrt{2}},\qquad
+\sigma_y^2(\tau)=\langle z_\tau^2(t)\rangle.
+\]
+
+$\sigma_y^2(\tau)$ 称为 Allan 方差，$\sigma_y(\tau)$ 称为 Allan 偏差。在 (b)–(d) 中，假定 $y$ 的均值为零。
+
+**从相位记录到频率稳定性**
+
+(a)（4分）只用 $t, t+\tau, t+2\tau$ 三个时刻的相位读数写出 $z_\tau(t)$。若在随机噪声之外，$y(t)$ 还含有确定性的偏差 $b+kt$，分别求 $b$ 和 $k$ 对 $z_\tau$ 的贡献。
+
+直接积分得
+
+\[
+\bar{y}_\tau(t) = \frac{1}{\tau}\int_t^{t+\tau}\frac{\dot{\phi}(t')-\omega_0}{\omega_0}\,\mathrm{d}t' = \frac{\phi(t+\tau)-\phi(t)}{\omega_0\tau} - 1,
+\]
+
+\[
+\bar{y}_\tau(t+\tau) = \frac{\phi(t+2\tau)-\phi(t+\tau)}{\omega_0\tau} - 1.
+\]
+
+相减并除以 $\sqrt{2}$ 得到
+
+\[
+z_\tau(t) = \frac{\phi(t+2\tau) - 2\phi(t+\tau) + \phi(t)}{\sqrt{2}\,\omega_0\tau}.
+\]
+
+若在随机噪声之外附加确定性偏差 $y_{\mathrm{det}}(t)=b+kt$，则
+
+\[
+\bar{y}_{\tau,\mathrm{det}}(t) = \frac{1}{\tau}\int_t^{t+\tau}(b+kt')\,\mathrm{d}t' = b + k\left(t+\frac{\tau}{2}\right),
+\]
+
+\[
+z_{\tau,\mathrm{det}}(t) = \frac{\bar{y}_{\tau,\mathrm{det}}(t+\tau)-\bar{y}_{\tau,\mathrm{det}}(t)}{\sqrt{2}} = \frac{k\tau}{\sqrt{2}}.
+\]
+
+因此常值频偏 $b$ 对 $z_\tau$ 的贡献为 $0$，线性频漂 $kt$ 对 $z_\tau$ 的贡献为 $k\tau/\sqrt{2}$。
+
+
+
+(b)（6分）对有低、高频截止的平稳频率噪声，求从 $y$ 到 $z_\tau$ 的传递函数 $H_\tau(f)$，将 Allan 方差写为
+
+\[
+\sigma_y^2(\tau)=\int_0^\infty |H_\tau(f)|^2 S_y(f)\,\mathrm{d}f.
+\]
+
+给出 $|H_\tau(f)|^2$ 在 $f\tau\ll1$ 时的首项和 $f\tau\gg1$ 时的包络，找出它的第一个正频率零点。若 $S_y(f)\propto f^{-2}$，为什么去掉低频截止后，$y$ 的普通方差发散而 Allan 方差仍可有限？
+
+沿用正号傅里叶变换约定 $\tilde{x}(f)=\int_{-\infty}^\infty x(t)e^{2\pi i f t}\,\mathrm{d}t$。先对 $\bar{y}_\tau(t)$ 交换积分次序：
+
+\[
+\tilde{\bar{y}}_\tau(f) = \frac{1}{\tau}\int_{-\infty}^\infty y(t')\left(\int_{t'-\tau}^{t'} e^{2\pi i f t}\,\mathrm{d}t\right)\mathrm{d}t' = \frac{1-e^{-2\pi i f\tau}}{2\pi i f\tau}\,\tilde{y}(f).
+\]
+
+再对 $z_\tau(t)$ 利用时间平移 $\int\bar{y}_\tau(t+\tau)e^{2\pi i f t}\,\mathrm{d}t = e^{-2\pi i f\tau}\tilde{\bar{y}}_\tau(f)$
+
+\[
+\tilde{z}_\tau(f) = \frac{e^{-2\pi i f\tau}-1}{\sqrt{2}}\,\tilde{\bar{y}}_\tau(f) = -\frac{1-e^{-2\pi i f\tau}}{\sqrt{2}}\,\tilde{\bar{y}}_\tau(f).
+\]
+
+两者相乘并利用 $1-e^{-2i\theta}=2ie^{-i\theta}\sin\theta$ 得传递函数
+
+\[
+H_\tau(f) = \frac{\tilde{z}_\tau(f)}{\tilde{y}(f)} = -\frac{\left(1-e^{-2\pi i f\tau}\right)^2}{\sqrt{2}\,i(2\pi f\tau)} = -i\sqrt{2}\,e^{-2\pi i f\tau}\,\frac{\sin^2(\pi f\tau)}{\pi f\tau}.
+\]
+
+其模平方为
+
+\[
+|H_\tau(f)|^2 = 2\,\frac{\sin^4(\pi f\tau)}{(\pi f\tau)^2}.
+\]
+
+由于 $z_\tau$ 是零均值实平稳过程，其方差等于单边功率谱密度 $S_{z_\tau}(f)=|H_\tau(f)|^2 S_y(f)$ 在正频率上的积分，即
+
+\[
+\sigma_y^2(\tau) = \langle z_\tau^2(t)\rangle = \int_0^\infty |H_\tau(f)|^2 S_y(f)\,\mathrm{d}f.
+\]
+
+当 $f\tau\ll 1$ 时，$\sin(\pi f\tau)\simeq\pi f\tau$，首项为 $|H_\tau(f)|^2 \simeq 2\pi^2 f^2\tau^2$。当 $f\tau\gg 1$ 时，$\sin^4(\pi f\tau)\le 1$，高频端上包络为 $2/(\pi f\tau)^2\propto f^{-2}$。令 $\sin(\pi f\tau)=0$（$f>0$）得第一个正频率零点 $f_1=1/\tau$。
+
+若 $S_y(f)\propto f^{-2}$，去掉低频截止后 $y$ 的普通方差 $\int_0^\infty S_y(f)\,\mathrm{d}f$ 在 $f\to 0^+$ 处按 $1/f$ 发散；而在 Allan 方差积分中，低频极限下
+
+\[
+|H_\tau(f)|^2 S_y(f) \propto (\pi f\tau)^2\cdot f^{-2} = \text{C},
+\]
+
+传递函数的 $f^2$ 零点恰好抵消了 $f^{-2}$ 的红外发散，因此 Allan 方差仍保持有限。
+
+
+
+**白频率噪声与随机游走**
+
+设两类噪声彼此不相关，分数频率偏差的单边功率谱为
+
+\[
+S_y(f)=h_0+\frac{h_{-2}}{f^2}\quad (f_\ell<f<f_h),\qquad S_y(f)=0.
+\]
+
+取 $f_\ell\tau\ll1\ll f_h\tau$，先对差分后的量写出积分，再取宽频带极限。
+
+(c)（6分）分别求两部分对 $\sigma_y^2(\tau)$ 的贡献，包括数值系数。只保留 $h_{-2}$ 项时，若把平均时间延长为原来的四倍，Allan 偏差变为原来的多少倍？
+
+对白频率噪声部分作换元 $x=\pi f\tau$
+
+\[
+\left.\sigma_y^2(\tau)\right|_{h_0} = \int_{f_\ell}^{f_h}\frac{2\sin^4(\pi f\tau)}{(\pi f\tau)^2}\,h_0\,\mathrm{d}f = \frac{h_0}{\pi\tau}\int_{\pi f_\ell\tau}^{\pi f_h\tau}\frac{2\sin^4 x}{x^2}\,\mathrm{d}x.
+\]
+
+利用 $\int_0^\infty \frac{\sin^4 x}{x^2}\,\mathrm{d}x=\frac{\pi}{4}$，并在低频端用 $\frac{2\sin^4 x}{x^2}\simeq 2x^2$、在高频端换元 $u=1/x$ 得 $\int_{\pi f_h\tau}^\infty \frac{2\sin^4 x}{x^2}\,\mathrm{d}x = \int_0^{1/(\pi f_h\tau)} 2\sin^4(1/u)\,\mathrm{d}u \simeq \frac{3}{4\pi f_h\tau}$，于是
+
+\[
+\left.\sigma_y^2(\tau)\right|_{h_0} \simeq \frac{h_0}{\pi\tau}\left[\frac{\pi}{2} - \frac{2}{3}(\pi f_\ell\tau)^3 - \frac{3}{4\pi f_h\tau}\right] \xrightarrow{f_\ell\tau\ll 1\ll f_h\tau} \frac{h_0}{2\tau}.
+\]
+
+对随机游走频率噪声部分同样作换元 $x=\pi f\tau$
+
+\[
+\left.\sigma_y^2(\tau)\right|_{h_{-2}} = \int_{f_\ell}^{f_h}\frac{2\sin^4(\pi f\tau)}{(\pi f\tau)^2}\,\frac{h_{-2}}{f^2}\,\mathrm{d}f = 2h_{-2}\pi\tau\int_{\pi f_\ell\tau}^{\pi f_h\tau}\frac{\sin^4 x}{x^4}\,\mathrm{d}x.
+\]
+
+利用 $\int_0^\infty \frac{\sin^4 x}{x^4}\,\mathrm{d}x=\frac{\pi}{3}$，低频尾项 $\int_0^{\pi f_\ell\tau}\frac{\sin^4 x}{x^4}\,\mathrm{d}x\simeq\pi f_\ell\tau$，高频尾项 $\int_{\pi f_h\tau}^\infty\frac{\sin^4 x}{x^4}\,\mathrm{d}x\simeq\int_{\pi f_h\tau}^\infty\frac{3}{8x^4}\,\mathrm{d}x=\frac{1}{8(\pi f_h\tau)^3}$，得到
+
+\[
+\left.\sigma_y^2(\tau)\right|_{h_{-2}} \simeq 2h_{-2}\pi\tau\left[\frac{\pi}{3} - \pi f_\ell\tau - \frac{1}{8(\pi f_h\tau)^3}\right] \xrightarrow{f_\ell\tau\ll 1\ll f_h\tau} \frac{2}{3}\pi^2 h_{-2}\tau.
+\]
+
+只保留 $h_{-2}$ 项时，Allan 方差 $\sigma_y^2(\tau)=\frac{2}{3}\pi^2 h_{-2}\tau\propto\tau$ 在 $\tau$ 延长为原来的 $4$ 倍时变为原来的 $4$ 倍，因此 Allan 偏差 $\sigma_y(\tau)\propto\tau^{1/2}$ 变为原来的 $\sqrt{4}=2$ 倍。
+
+
+
+(d)（4分）取 $h_0=2.0\times10^{-24}\,\mathrm{Hz}^{-1}$，$h_{-2}=3.0\times10^{-29}\,\mathrm{Hz}$。在上述宽频带近似下，求使 Allan 偏差最小的平均时间及最小值。在双对数坐标中画出总 Allan 偏差及两种噪声各自的贡献，标出两侧的渐近斜率。在最优平均时间处，两类噪声对 Allan 方差的贡献之比是多少？
+
+积分提示：可直接使用
+
+\[
+\int_0^\infty\frac{\sin^4 x}{x^2}\,\mathrm{d}x=\frac{\pi}{4},\qquad
+\int_0^\infty\frac{\sin^4 x}{x^4}\,\mathrm{d}x=\frac{\pi}{3}.
+\]
+
+在宽频带近似下，总 Allan 方差为
+
+\[
+\sigma_y^2(\tau) = \frac{h_0}{2\tau} + \frac{2}{3}\pi^2 h_{-2}\tau.
+\]
+
+由均值不等式，当两项相等时 Allan 方差与 Allan 偏差同时取得最小值
+
+\[
+\frac{h_0}{2\tau_{\mathrm{opt}}} = \frac{2}{3}\pi^2 h_{-2}\tau_{\mathrm{opt}} \;\Longrightarrow\; \tau_{\mathrm{opt}}^2 = \frac{3h_0}{4\pi^2 h_{-2}} \;\Longrightarrow\; \tau_{\mathrm{opt}} = \frac{\sqrt{3}}{2\pi}\sqrt{\frac{h_0}{h_{-2}}}.
+\]
+
+代入 $h_0=2.0\times10^{-24}\,\mathrm{Hz}^{-1}$ 与 $h_{-2}=3.0\times10^{-29}\,\mathrm{Hz}$ 得
+
+\[
+\tau_{\mathrm{opt}} = \frac{\sqrt{3}}{2\pi}\sqrt{\frac{2.0\times10^{-24}}{3.0\times10^{-29}}}\,\mathrm{s} = \frac{100\sqrt{5}}{\pi}\,\mathrm{s} \approx 71.18\,\mathrm{s},
+\]
+
+对应的最小 Allan 方差与最小 Allan 偏差分别为
+
+\[
+\sigma_{y,\min}^2 = 2\pi\sqrt{\frac{h_0 h_{-2}}{3}} \approx 2.810\times10^{-26},\qquad
+\sigma_{y,\min} = \sqrt{2\pi}\left(\frac{h_0 h_{-2}}{3}\right)^{1/4} \approx 1.676\times10^{-13}.
+\]
+
+在最优平均时间 $\tau_{\mathrm{opt}}$ 处，白频率噪声与随机游走噪声对 Allan 方差的贡献之比为 $1:1$
+
+![allan-deviation](./Gravitational%20Wave%20Astronomy%20Homework.assets/allan-deviation.png)
+
+
+
